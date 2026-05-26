@@ -182,6 +182,7 @@ try {
                     $officeStatusList += [PSCustomObject]@{
                         ProductName = $licName
                         Description = $licDesc
+                        ProductId   = $prodId
                         Status      = $statusSummary
                         RawStatus   = $licStatus
                     }
@@ -198,6 +199,7 @@ try {
             foreach ($off in $officeStatusList) {
                 "Product: $($off.ProductName)" | Out-File $outputFile -Append -Encoding UTF8
                 "Description: $($off.Description)" | Out-File $outputFile -Append -Encoding UTF8
+                "Product ID: $($off.ProductId)" | Out-File $outputFile -Append -Encoding UTF8
                 "Status: $($off.Status)" | Out-File $outputFile -Append -Encoding UTF8
                 "Raw Status: $($off.RawStatus)" | Out-File $outputFile -Append -Encoding UTF8
                 "---" | Out-File $outputFile -Append -Encoding UTF8

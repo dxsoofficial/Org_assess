@@ -1,31 +1,55 @@
 ﻿==== VULNERABILITY AUDIT START ====
 Hostname: YOKESHRAJ
-Date: 05/26/2026 13:48:19
+Date: 05/26/2026 14:41:04
 ==== SYSTEM INFO ====
 
 
-WindowsBuildLabEx                                       : 26100.1.amd64fre.ge_rel
-                                                          ease.240331-1435
+WindowsBuildLabEx                                       : 26100.1
+                                                          .amd64f
+                                                          re.ge_r
+                                                          elease.
+                                                          240331-
+                                                          1435
 WindowsCurrentVersion                                   : 6.3
 WindowsEditionId                                        : Core
 WindowsInstallationType                                 : Client
-WindowsInstallDateFromRegistry                          : 03-08-2024 01:11:21
-WindowsProductId                                        : 00342-22365-46287-AAOEM
-WindowsProductName                                      : Windows 10 Home
+WindowsInstallDateFromRegistry                          : 03-08-2
+                                                          024 01:
+                                                          11:21
+WindowsProductId                                        : 00342-2
+                                                          2365-46
+                                                          287-AAO
+                                                          EM
+WindowsProductName                                      : Windows
+                                                           10 
+                                                          Home
 WindowsRegisteredOrganization                           : 
-WindowsRegisteredOwner                                  : sayokesh@outlook.com
-WindowsSystemRoot                                       : C:\Windows
+WindowsRegisteredOwner                                  : sayokes
+                                                          h@outlo
+                                                          ok.com
+WindowsSystemRoot                                       : C:\Wind
+                                                          ows
 WindowsVersion                                          : 2009
 OSDisplayVersion                                        : 25H2
-BiosCharacteristics                                     : {0, 1, 7, 8...}
-BiosBIOSVersion                                         : {LENOVO - 3, KYCN40WW, 
-                                                          Phoenix Technologies 
-                                                          Ltd. - 12345678}
+BiosCharacteristics                                     : {0, 1, 
+                                                          7, 
+                                                          8...}
+BiosBIOSVersion                                         : {LENOVO
+                                                           - 3, K
+                                                          YCN40WW
+                                                          , Phoen
+                                                          ix Tech
+                                                          nologie
+                                                          s Ltd. 
+                                                          - 12345
+                                                          678}
 BiosBuildNumber                                         : 
-BiosCaption                                             : KYCN40WW
+BiosCaption                                             : KYCN40W
+                                                          W
 BiosCodeSet                                             : 
 BiosCurrentLanguage                                     : en-US
-BiosDescription                                         : KYCN40WW
+BiosDescription                                         : KYCN40W
+                                                          W
 BiosEmbeddedControllerMajorVersion                      : 1
 BiosEmbeddedControllerMinorVersion                      : 32
 BiosFirmwareType                                        : Uefi
@@ -33,15 +57,24 @@ BiosIdentificationCode                                  :
 BiosInstallableLanguages                                : 6
 BiosInstallDate                                         : 
 BiosLanguageEdition                                     : 
-BiosListOfLanguages                                     : {en-US, fr-FR, ja-JP, 
-                                                          ko-KR...}
+BiosListOfLanguages                                     : {en-US,
+                                                           
+                                                          fr-FR, 
+                                                          ja-JP, 
+                                                          ko-KR..
+                                                          .}
 BiosManufacturer                                        : LENOVO
-BiosName                                                : KYCN40WW
+BiosName                                                : KYCN40W
+                                                          W
 BiosOtherTargetOS                                       : 
 BiosPrimaryBIOS                                         : True
-BiosReleaseDate                                         : 02-09-2025 05:30:00
-BiosSeralNumber                                         : PF55513Y
-BiosSMBIOSBIOSVersion                                   : KYCN40WW
+BiosReleaseDate                                         : 02-09-2
+                                                          025 05:
+                                                          30:00
+BiosSeralNumber                                         : PF55513
+                                                          Y
+BiosSMBIOSBIOSVersion                                   : KYCN40W
+                                                          W
 BiosSMBIOSMajorVersion                                  : 3
 BiosSMBIOSMinorVersion                                  : 3
 BiosSMBIOSPresent                                       : True
@@ -50,97 +83,172 @@ BiosStatus                                              : OK
 BiosSystemBiosMajorVersion                              : 1
 BiosSystemBiosMinorVersion                              : 40
 BiosTargetOperatingSystem                               : 0
-BiosVersion                                             : LENOVO - 3
-CsAdminPasswordStatus                                   : Disabled
+BiosVersion                                             : LENOVO 
+                                                          - 3
+CsAdminPasswordStatus                                   : Disable
+                                                          d
 CsAutomaticManagedPagefile                              : True
 CsAutomaticResetBootOption                              : True
 CsAutomaticResetCapability                              : True
 CsBootOptionOnLimit                                     : 
 CsBootOptionOnWatchDog                                  : 
 CsBootROMSupported                                      : True
-CsBootStatus                                            : {0, 0, 0, 222...}
-CsBootupState                                           : Normal boot
-CsCaption                                               : YOKESHRAJ
+CsBootStatus                                            : {0, 0, 
+                                                          0, 
+                                                          222...}
+CsBootupState                                           : Normal 
+                                                          boot
+CsCaption                                               : YOKESHR
+                                                          AJ
 CsChassisBootupState                                    : Safe
 CsChassisSKUNumber                                      : 
 CsCurrentTimeZone                                       : 330
 CsDaylightInEffect                                      : 
-CsDescription                                           : AT/AT COMPATIBLE
-CsDNSHostName                                           : Yokeshraj
-CsDomain                                                : WORKGROUP
-CsDomainRole                                            : StandaloneWorkstation
+CsDescription                                           : AT/AT C
+                                                          OMPATIB
+                                                          LE
+CsDNSHostName                                           : Yokeshr
+                                                          aj
+CsDomain                                                : WORKGRO
+                                                          UP
+CsDomainRole                                            : Standal
+                                                          oneWork
+                                                          station
 CsEnableDaylightSavingsTime                             : True
-CsFrontPanelResetStatus                                 : Disabled
+CsFrontPanelResetStatus                                 : Disable
+                                                          d
 CsHypervisorPresent                                     : True
 CsInfraredSupported                                     : False
 CsInitialLoadInfo                                       : 
 CsInstallDate                                           : 
-CsKeyboardPasswordStatus                                : Disabled
+CsKeyboardPasswordStatus                                : Disable
+                                                          d
 CsLastLoadInfo                                          : 
 CsManufacturer                                          : LENOVO
 CsModel                                                 : 82XL
-CsName                                                  : YOKESHRAJ
-CsNetworkAdapters                                       : {Wi-Fi, Bluetooth 
-                                                          Network Connection, 
-                                                          Ethernet 2, Tailscale}
+CsName                                                  : YOKESHR
+                                                          AJ
+CsNetworkAdapters                                       : {Wi-Fi,
+                                                           Blueto
+                                                          oth Net
+                                                          work Co
+                                                          nnectio
+                                                          n, Ethe
+                                                          rnet 
+                                                          2, Tail
+                                                          scale}
 CsNetworkServerModeEnabled                              : True
 CsNumberOfLogicalProcessors                             : 16
 CsNumberOfProcessors                                    : 1
-CsProcessors                                            : {AMD Ryzen 7 7730U 
-                                                          with Radeon Graphics   
-                                                                }
-CsOEMStringArray                                        : {Modern Preload}
+CsProcessors                                            : {AMD 
+                                                          Ryzen 
+                                                          7 
+                                                          7730U 
+                                                          with 
+                                                          Radeon 
+                                                          Graphic
+                                                          s      
+                                                             }
+CsOEMStringArray                                        : {Modern
+                                                           Preloa
+                                                          d}
 CsPartOfDomain                                          : False
 CsPauseAfterReset                                       : -1
 CsPCSystemType                                          : Mobile
 CsPCSystemTypeEx                                        : Mobile
 CsPowerManagementCapabilities                           : 
 CsPowerManagementSupported                              : 
-CsPowerOnPasswordStatus                                 : Disabled
+CsPowerOnPasswordStatus                                 : Disable
+                                                          d
 CsPowerState                                            : Unknown
 CsPowerSupplyState                                      : Safe
 CsPrimaryOwnerContact                                   : 
-CsPrimaryOwnerName                                      : sayokesh@outlook.com
+CsPrimaryOwnerName                                      : sayokes
+                                                          h@outlo
+                                                          ok.com
 CsResetCapability                                       : Other
 CsResetCount                                            : -1
 CsResetLimit                                            : -1
-CsRoles                                                 : {LM_Workstation, 
-                                                          LM_Server, NT}
+CsRoles                                                 : {LM_Wor
+                                                          kstatio
+                                                          n, LM_S
+                                                          erver, 
+                                                          NT}
 CsStatus                                                : OK
 CsSupportContactDescription                             : 
-CsSystemFamily                                          : IdeaPad Slim 3 14ABR8
-CsSystemSKUNumber                                       : LENOVO_MT_82XL_BU_idea_
-                                                          FM_IdeaPad Slim 3 
+CsSystemFamily                                          : IdeaPad
+                                                           Slim 
+                                                          3 
                                                           14ABR8
-CsSystemType                                            : x64-based PC
+CsSystemSKUNumber                                       : LENOVO_
+                                                          MT_82XL
+                                                          _BU_ide
+                                                          a_FM_Id
+                                                          eaPad 
+                                                          Slim 3 
+                                                          14ABR8
+CsSystemType                                            : x64-bas
+                                                          ed PC
 CsThermalState                                          : Other
-CsTotalPhysicalMemory                                   : 14861852672
-CsPhyicallyInstalledMemory                              : 16777216
-CsUserName                                              : YOKESHRAJ\sayok
-CsWakeUpType                                            : PowerSwitch
-CsWorkgroup                                             : WORKGROUP
-OsName                                                  : Microsoft Windows 11 
+CsTotalPhysicalMemory                                   : 1486185
+                                                          2672
+CsPhyicallyInstalledMemory                              : 1677721
+                                                          6
+CsUserName                                              : YOKESHR
+                                                          AJ\sayo
+                                                          k
+CsWakeUpType                                            : PowerSw
+                                                          itch
+CsWorkgroup                                             : WORKGRO
+                                                          UP
+OsName                                                  : Microso
+                                                          ft Wind
+                                                          ows 11 
                                                           Home
 OsType                                                  : WINNT
-OsOperatingSystemSKU                                    : WindowsHome
-OsVersion                                               : 10.0.26200
+OsOperatingSystemSKU                                    : Windows
+                                                          Home
+OsVersion                                               : 10.0.26
+                                                          200
 OsCSDVersion                                            : 
 OsBuildNumber                                           : 26200
-OsHotFixes                                              : {KB5087051, KB5054156, 
-                                                          KB5089549, KB5092762}
-OsBootDevice                                            : \Device\HarddiskVolume1
-OsSystemDevice                                          : \Device\HarddiskVolume3
-OsSystemDirectory                                       : C:\Windows\system32
+OsHotFixes                                              : {KB5087
+                                                          051, KB
+                                                          5054156
+                                                          , KB508
+                                                          9549, K
+                                                          B509276
+                                                          2}
+OsBootDevice                                            : \Device
+                                                          \Harddi
+                                                          skVolum
+                                                          e1
+OsSystemDevice                                          : \Device
+                                                          \Harddi
+                                                          skVolum
+                                                          e3
+OsSystemDirectory                                       : C:\Wind
+                                                          ows\sys
+                                                          tem32
 OsSystemDrive                                           : C:
-OsWindowsDirectory                                      : C:\Windows
+OsWindowsDirectory                                      : C:\Wind
+                                                          ows
 OsCountryCode                                           : 1
 OsCurrentTimeZone                                       : 330
 OsLocaleID                                              : 0409
 OsLocale                                                : en-US
-OsLocalDateTime                                         : 26-05-2026 13:48:19
-OsLastBootUpTime                                        : 25-05-2026 11:57:02
-OsUptime                                                : 1.01:51:17.2633723
-OsBuildType                                             : Multiprocessor Free
+OsLocalDateTime                                         : 26-05-2
+                                                          026 14:
+                                                          41:04
+OsLastBootUpTime                                        : 25-05-2
+                                                          026 11:
+                                                          57:02
+OsUptime                                                : 1.02:44
+                                                          :02.471
+                                                          6181
+OsBuildType                                             : Multipr
+                                                          ocessor
+                                                           Free
 OsCodeSet                                               : 1252
 OsDataExecutionPreventionAvailable                      : True
 OsDataExecutionPrevention32BitApplications              : True
@@ -150,48 +258,84 @@ OsDebug                                                 : False
 OsDistributed                                           : False
 OsEncryptionLevel                                       : 256
 OsForegroundApplicationBoost                            : Maximum
-OsTotalVisibleMemorySize                                : 14513528
-OsFreePhysicalMemory                                    : 2552192
-OsTotalVirtualMemorySize                                : 27096440
-OsFreeVirtualMemory                                     : 7426268
-OsInUseVirtualMemory                                    : 19670172
+OsTotalVisibleMemorySize                                : 1451352
+                                                          8
+OsFreePhysicalMemory                                    : 3296540
+OsTotalVirtualMemorySize                                : 2709644
+                                                          0
+OsFreeVirtualMemory                                     : 6287484
+OsInUseVirtualMemory                                    : 2080895
+                                                          6
 OsTotalSwapSpaceSize                                    : 
-OsSizeStoredInPagingFiles                               : 12582912
-OsFreeSpaceInPagingFiles                                : 12383848
-OsPagingFiles                                           : {C:\pagefile.sys}
-OsHardwareAbstractionLayer                              : 10.0.26100.1
-OsInstallDate                                           : 03-08-2024 06:41:21
-OsManufacturer                                          : Microsoft Corporation
-OsMaxNumberOfProcesses                                  : 4294967295
-OsMaxProcessMemorySize                                  : 137438953344
+OsSizeStoredInPagingFiles                               : 1258291
+                                                          2
+OsFreeSpaceInPagingFiles                                : 1112834
+                                                          0
+OsPagingFiles                                           : {C:\pag
+                                                          efile.s
+                                                          ys}
+OsHardwareAbstractionLayer                              : 10.0.26
+                                                          100.1
+OsInstallDate                                           : 03-08-2
+                                                          024 06:
+                                                          41:21
+OsManufacturer                                          : Microso
+                                                          ft Corp
+                                                          oration
+OsMaxNumberOfProcesses                                  : 4294967
+                                                          295
+OsMaxProcessMemorySize                                  : 1374389
+                                                          53344
 OsMuiLanguages                                          : {en-US}
 OsNumberOfLicensedUsers                                 : 
-OsNumberOfProcesses                                     : 335
+OsNumberOfProcesses                                     : 346
 OsNumberOfUsers                                         : 2
 OsOrganization                                          : 
 OsArchitecture                                          : 64-bit
 OsLanguage                                              : en-US
-OsProductSuites                                         : {TerminalServicesSingle
-                                                          Session, HomeEdition}
+OsProductSuites                                         : {Termin
+                                                          alServi
+                                                          cesSing
+                                                          leSessi
+                                                          on, Hom
+                                                          eEditio
+                                                          n}
 OsOtherTypeDescription                                  : 
 OsPAEEnabled                                            : 
 OsPortableOperatingSystem                               : False
 OsPrimary                                               : True
-OsProductType                                           : WorkStation
-OsRegisteredUser                                        : sayokesh@outlook.com
-OsSerialNumber                                          : 00342-22365-46287-AAOEM
+OsProductType                                           : WorkSta
+                                                          tion
+OsRegisteredUser                                        : sayokes
+                                                          h@outlo
+                                                          ok.com
+OsSerialNumber                                          : 00342-2
+                                                          2365-46
+                                                          287-AAO
+                                                          EM
 OsServicePackMajorVersion                               : 0
 OsServicePackMinorVersion                               : 0
 OsStatus                                                : OK
-OsSuites                                                : {TerminalServices, Term
-                                                          inalServicesSingleSessi
-                                                          on, HomeEdition}
+OsSuites                                                : {Termin
+                                                          alServi
+                                                          ces, Te
+                                                          rminalS
+                                                          ervices
+                                                          SingleS
+                                                          ession,
+                                                           HomeEd
+                                                          ition}
 OsServerLevel                                           : 
 KeyboardLayout                                          : en-IN
-TimeZone                                                : (UTC+05:30) Chennai, 
-                                                          Kolkata, Mumbai, New 
+TimeZone                                                : (UTC+05
+                                                          :30) Ch
+                                                          ennai, 
+                                                          Kolkata
+                                                          , Mumba
+                                                          i, New 
                                                           Delhi
-LogonServer                                             : \\YOKESHRAJ
+LogonServer                                             : \\YOKES
+                                                          HRAJ
 PowerPlatformRole                                       : Mobile
 HyperVisorPresent                                       : True
 HyperVRequirementDataExecutionPreventionAvailable       : 
@@ -199,16 +343,32 @@ HyperVRequirementSecondLevelAddressTranslation          :
 HyperVRequirementVirtualizationFirmwareEnabled          : 
 HyperVRequirementVMMonitorModeExtensions                : 
 DeviceGuardSmartStatus                                  : Off
-DeviceGuardRequiredSecurityProperties                   : {BaseVirtualizationSupp
-                                                          ort}
-DeviceGuardAvailableSecurityProperties                  : {BaseVirtualizationSupp
-                                                          ort, SecureBoot, 
-                                                          DMAProtection, 5...}
-DeviceGuardSecurityServicesConfigured                   : {HypervisorEnforcedCode
-                                                          Integrity}
-DeviceGuardSecurityServicesRunning                      : {HypervisorEnforcedCode
-                                                          Integrity}
-DeviceGuardCodeIntegrityPolicyEnforcementStatus         : EnforcementMode
+DeviceGuardRequiredSecurityProperties                   : {BaseVi
+                                                          rtualiz
+                                                          ationSu
+                                                          pport}
+DeviceGuardAvailableSecurityProperties                  : {BaseVi
+                                                          rtualiz
+                                                          ationSu
+                                                          pport, 
+                                                          SecureB
+                                                          oot, DM
+                                                          AProtec
+                                                          tion, 
+                                                          5...}
+DeviceGuardSecurityServicesConfigured                   : {Hyperv
+                                                          isorEnf
+                                                          orcedCo
+                                                          deInteg
+                                                          rity}
+DeviceGuardSecurityServicesRunning                      : {Hyperv
+                                                          isorEnf
+                                                          orcedCo
+                                                          deInteg
+                                                          rity}
+DeviceGuardCodeIntegrityPolicyEnforcementStatus         : Enforce
+                                                          mentMod
+                                                          e
 DeviceGuardUserModeCodeIntegrityPolicyEnforcementStatus : Off
 
 
@@ -225,30 +385,31 @@ Partial Product Key: CPQPJ
 Office Activation Status:
 Product: Office 24, Office24ProPlus2024PreviewVL_MAK_AE edition
 Description: Office 24, RETAIL(MAK) channel
+Product ID: 00504-40000-00000-AA369
 Status: Original / Official (Retail/OEM Channel)
 Raw Status: ---LICENSED---
 ---
 ----------------------------------------
 ==== PATCHES ====
 
-Source        Description      HotFixID      InstalledBy          InstalledOn    
-------        -----------      --------      -----------          -----------    
-YOKESHRAJ     Update           KB5087051     NT AUTHORITY\SYSTEM  13-05-2026 0...
-YOKESHRAJ     Update           KB5054156     NT AUTHORITY\SYSTEM  26-02-2026 0...
-YOKESHRAJ     Security Update  KB5089549     NT AUTHORITY\SYSTEM  13-05-2026 0...
-YOKESHRAJ     Security Update  KB5092762     NT AUTHORITY\SYSTEM  13-05-2026 0...
+Source        Description      HotFixID      InstalledBy         
+------        -----------      --------      -----------         
+YOKESHRAJ     Update           KB5087051     NT AUTHORITY\SYSTEM 
+YOKESHRAJ     Update           KB5054156     NT AUTHORITY\SYSTEM 
+YOKESHRAJ     Security Update  KB5089549     NT AUTHORITY\SYSTEM 
+YOKESHRAJ     Security Update  KB5092762     NT AUTHORITY\SYSTEM 
 
 
 ==== USERS ====
 
-Name               Enabled Description                                           
-----               ------- -----------                                           
-Administrator      False   Built-in account for administering the computer/domain
-DefaultAccount     False   A user account managed by the system.                 
-Guest              False   Built-in account for guest access to the computer/d...
-sayok              True                                                          
-WDAGUtilityAccount False   A user account managed and used by the system for W...
-WsiAccount         False   A user account managed and used by the system for W...
+Name               Enabled Description                           
+----               ------- -----------                           
+Administrator      False   Built-in account for administering ...
+DefaultAccount     False   A user account managed by the system. 
+Guest              False   Built-in account for guest access t...
+sayok              True                                          
+WDAGUtilityAccount False   A user account managed and used by ...
+WsiAccount         False   A user account managed and used by ...
 
 
 ==== ADMINISTRATORS ====
@@ -274,8 +435,8 @@ AllowUserPorts                  : NotConfigured
 AllowUnicastResponseToMulticast : NotConfigured
 NotifyOnListen                  : True
 EnableStealthModeForIPsec       : NotConfigured
-LogFileName                     : %systemroot%\system32\LogFiles\Firewall\pfirewa
-                                  ll.log
+LogFileName                     : %systemroot%\system32\LogFiles\
+                                  Firewall\pfirewall.log
 LogMaxSizeKilobytes             : 4096
 LogAllowed                      : False
 LogBlocked                      : False
@@ -294,8 +455,8 @@ AllowUserPorts                  : NotConfigured
 AllowUnicastResponseToMulticast : NotConfigured
 NotifyOnListen                  : True
 EnableStealthModeForIPsec       : NotConfigured
-LogFileName                     : %systemroot%\system32\LogFiles\Firewall\pfirewa
-                                  ll.log
+LogFileName                     : %systemroot%\system32\LogFiles\
+                                  Firewall\pfirewall.log
 LogMaxSizeKilobytes             : 4096
 LogAllowed                      : False
 LogBlocked                      : False
@@ -314,8 +475,8 @@ AllowUserPorts                  : NotConfigured
 AllowUnicastResponseToMulticast : NotConfigured
 NotifyOnListen                  : True
 EnableStealthModeForIPsec       : NotConfigured
-LogFileName                     : %systemroot%\system32\LogFiles\Firewall\pfirewa
-                                  ll.log
+LogFileName                     : %systemroot%\system32\LogFiles\
+                                  Firewall\pfirewall.log
 LogMaxSizeKilobytes             : 4096
 LogAllowed                      : False
 LogBlocked                      : False
@@ -341,7 +502,8 @@ AntivirusSignatureAge            : 1
 AntivirusSignatureLastUpdated    : 25-05-2026 03:41:15
 AntivirusSignatureVersion        : 1.451.87.0
 BehaviorMonitorEnabled           : True
-ComputerID                       : E01AB593-3053-4A02-A12B-86303B5A82A7
+ComputerID                       : E01AB593-3053-4A02-A12B-86303B
+                                   5A82A7
 ComputerState                    : 0
 ControlledConfigurationState     : 0
 DefenderSignaturesOutOfDate      : False
@@ -423,7 +585,7 @@ Microsoft Edge | Version: 148.0.3967.83 | Publisher: Microsoft Corporation
 Microsoft Edge WebView2 Runtime | Version: 148.0.3967.83 | Publisher: Microsoft Corporation
 Microsoft GameInput | Version: 3.3.221.0 | Publisher: Microsoft Corporation
 Microsoft Office LTSC Professional Plus 2024 - en-us | Version: 16.0.17932.20790 | Publisher: Microsoft Corporation
-Microsoft OneDrive | Version: 26.074.0420.0001 | Publisher: Microsoft Corporation
+Microsoft OneDrive | Version: 26.078.0426.0002 | Publisher: Microsoft Corporation
 Microsoft Teams Meeting Add-in for Microsoft Office | Version: 1.24.13006 | Publisher: Microsoft
 Microsoft Visual C++ 2008 Redistributable - x64 9.0.30729.17 | Version: 9.0.30729 | Publisher: Microsoft Corporation
 Microsoft Visual C++ 2010  x64 Redistributable - 10.0.40219 | Version: 10.0.40219 | Publisher: Microsoft Corporation
@@ -528,704 +690,705 @@ NetAdapter.Status    : Disconnected
 
 ==== ACTIVE CONNECTIONS ====
 
-LocalAddress                        LocalPort RemoteAddress                      
-------------                        --------- -------------                      
-::                                  63507     ::                                 
-::                                  62688     ::                                 
-::                                  62628     ::                                 
-::                                  62594     ::                                 
-::                                  62593     ::                                 
-::                                  62592     ::                                 
-::                                  62481     ::                                 
-::                                  62476     ::                                 
-::                                  62474     ::                                 
-::                                  62472     ::                                 
-::                                  62394     ::                                 
-::                                  62197     ::                                 
-::                                  59390     ::                                 
-::                                  58873     ::                                 
-::                                  57448     ::                                 
-::                                  56377     ::                                 
-::                                  55904     ::                                 
-::                                  55578     ::                                 
-::                                  55576     ::                                 
-::                                  55575     ::                                 
-::                                  53835     ::                                 
-::                                  52963     ::                                 
-::                                  52049     ::                                 
-::                                  51053     ::                                 
-::                                  50217     ::                                 
-::                                  50092     ::                                 
-::                                  49875     ::                                 
-::                                  49423     ::                                 
-::                                  49337     ::                                 
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63507     2404:6800:4003:c05::bc             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62688     2606:b740:1:20::102                
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62628     2a03:2880:f354:120:face:b00c:0:167 
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62594     2603:1063:2001:1d35::365:ff1       
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62593     2603:1063:2001:1d2b::365:ff1       
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62592     2603:1063:2001:1d2b::365:ff1       
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62481     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62480     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62477     2404:6800:4007:833::2001           
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62476     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62475     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62474     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62473     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62472     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62470     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62469     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62394     2603:1063:5:110::365:7ea3          
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62197     2001:4860:4802:34::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 57448     2603:1040:401:e::1f1               
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56494     2001:4860:4802:36::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56492     2001:4860:4802:36::223             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56377     2606:b740:49::101                  
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55578     2603:1046:c06:d::2                 
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55576     2603:1046:c06:c70::2               
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55575     2603:1046:c06:c70::2               
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 54872     2001:4860:4802:34::223             
-::                                  53377     ::                                 
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 51053     2404:6800:4003:c05::bc             
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 50217     2001:4860:4802:36::223             
-::                                  49672     ::                                 
-::                                  49668     ::                                 
-::                                  49667     ::                                 
-::                                  49666     ::                                 
-::                                  49665     ::                                 
-::                                  49664     ::                                 
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 49423     2603:1040:a06:6::1                 
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 49337     2a06:98c1:3108::ac40:94eb          
-::1                                 42050     ::                                 
-fd7a:115c:a1e0::b237:6f61           36001     ::                                 
-::                                  7680      ::                                 
-::                                  7070      ::                                 
-::                                  5357      ::                                 
-::                                  445       ::                                 
-::                                  135       ::                                 
-0.0.0.0                             63465     0.0.0.0                            
-0.0.0.0                             62996     0.0.0.0                            
-0.0.0.0                             62508     0.0.0.0                            
-0.0.0.0                             62466     0.0.0.0                            
-0.0.0.0                             62403     0.0.0.0                            
-0.0.0.0                             62402     0.0.0.0                            
-0.0.0.0                             62134     0.0.0.0                            
-0.0.0.0                             61066     0.0.0.0                            
-0.0.0.0                             57686     0.0.0.0                            
-0.0.0.0                             57379     0.0.0.0                            
-0.0.0.0                             57134     0.0.0.0                            
-0.0.0.0                             56496     0.0.0.0                            
-0.0.0.0                             56495     0.0.0.0                            
-0.0.0.0                             56490     0.0.0.0                            
-0.0.0.0                             53513     0.0.0.0                            
-0.0.0.0                             53382     0.0.0.0                            
-0.0.0.0                             53377     0.0.0.0                            
-0.0.0.0                             52836     0.0.0.0                            
-0.0.0.0                             52338     0.0.0.0                            
-0.0.0.0                             51716     0.0.0.0                            
-0.0.0.0                             51109     0.0.0.0                            
-0.0.0.0                             50497     0.0.0.0                            
-0.0.0.0                             50496     0.0.0.0                            
-0.0.0.0                             50493     0.0.0.0                            
-0.0.0.0                             50492     0.0.0.0                            
-0.0.0.0                             50211     0.0.0.0                            
-0.0.0.0                             49694     0.0.0.0                            
-0.0.0.0                             49693     0.0.0.0                            
-0.0.0.0                             49682     0.0.0.0                            
-0.0.0.0                             49681     0.0.0.0                            
-0.0.0.0                             49678     0.0.0.0                            
-0.0.0.0                             49677     0.0.0.0                            
-192.168.1.41                        63465     4.195.14.14                        
-192.168.1.41                        62996     13.89.178.27                       
-127.0.0.1                           62508     127.0.0.1                          
-127.0.0.1                           62403     127.0.0.1                          
-127.0.0.1                           62402     127.0.0.1                          
-192.168.1.41                        62134     68.183.90.120                      
-127.0.0.1                           58648     0.0.0.0                            
-127.0.0.1                           58647     127.0.0.1                          
-127.0.0.1                           58647     127.0.0.1                          
-127.0.0.1                           58647     127.0.0.1                          
-127.0.0.1                           58647     127.0.0.1                          
-127.0.0.1                           58647     127.0.0.1                          
-127.0.0.1                           58647     127.0.0.1                          
-127.0.0.1                           58647     0.0.0.0                            
-127.0.0.1                           58647     127.0.0.1                          
-127.0.0.1                           58647     127.0.0.1                          
-127.0.0.1                           57686     127.0.0.1                          
-192.168.1.41                        57379     34.54.84.110                       
-100.72.111.97                       56496     100.124.133.75                     
-192.168.1.41                        56495     100.84.76.3                        
-192.168.1.41                        56490     169.148.149.132                    
-127.0.0.1                           53513     127.0.0.1                          
-100.72.111.97                       53382     100.126.48.39                      
-192.168.1.41                        53377     148.113.9.223                      
-0.0.0.0                             53377     0.0.0.0                            
-192.168.1.41                        52836     34.54.84.110                       
-192.168.1.41                        52338     148.113.20.116                     
-192.168.1.41                        51716     169.148.149.218                    
-127.0.0.1                           50497     127.0.0.1                          
-127.0.0.1                           50496     127.0.0.1                          
-127.0.0.1                           50493     127.0.0.1                          
-127.0.0.1                           50492     127.0.0.1                          
-127.0.0.1                           50489     0.0.0.0                            
-127.0.0.1                           50488     127.0.0.1                          
-127.0.0.1                           50488     127.0.0.1                          
-127.0.0.1                           50488     0.0.0.0                            
-127.0.0.1                           50488     127.0.0.1                          
-127.0.0.1                           50211     127.0.0.1                          
-127.0.0.1                           49694     127.0.0.1                          
-127.0.0.1                           49693     127.0.0.1                          
-127.0.0.1                           49691     0.0.0.0                            
-127.0.0.1                           49691     127.0.0.1                          
-127.0.0.1                           49682     127.0.0.1                          
-127.0.0.1                           49681     127.0.0.1                          
-127.0.0.1                           49678     127.0.0.1                          
-127.0.0.1                           49677     127.0.0.1                          
-127.0.0.1                           49674     0.0.0.0                            
-127.0.0.1                           49673     0.0.0.0                            
-127.0.0.1                           49673     127.0.0.1                          
-0.0.0.0                             49672     0.0.0.0                            
-127.0.0.1                           49671     0.0.0.0                            
-127.0.0.1                           49671     127.0.0.1                          
-127.0.0.1                           49671     127.0.0.1                          
-127.0.0.1                           49671     127.0.0.1                          
-127.0.0.1                           49671     127.0.0.1                          
-127.0.0.1                           49670     0.0.0.0                            
-0.0.0.0                             49668     0.0.0.0                            
-0.0.0.0                             49667     0.0.0.0                            
-0.0.0.0                             49666     0.0.0.0                            
-0.0.0.0                             49665     0.0.0.0                            
-0.0.0.0                             49664     0.0.0.0                            
-100.72.111.97                       41932     0.0.0.0                            
-127.0.0.1                           27017     0.0.0.0                            
-0.0.0.0                             7070      0.0.0.0                            
-0.0.0.0                             5040      0.0.0.0                            
-192.168.56.1                        139       0.0.0.0                            
-192.168.1.41                        139       0.0.0.0                            
-0.0.0.0                             135       0.0.0.0                            
+LocalAddress                        LocalPort RemoteAddress      
+------------                        --------- -------------      
+::                                  63507     ::                 
+::                                  63299     ::                 
+::                                  63082     ::                 
+::                                  62893     ::                 
+::                                  62688     ::                 
+::                                  62628     ::                 
+::                                  62594     ::                 
+::                                  62593     ::                 
+::                                  62592     ::                 
+::                                  60321     ::                 
+::                                  57448     ::                 
+::                                  56377     ::                 
+::                                  56077     ::                 
+::                                  55578     ::                 
+::                                  55576     ::                 
+::                                  55575     ::                 
+::                                  52486     ::                 
+::                                  52485     ::                 
+::                                  51817     ::                 
+::                                  51053     ::                 
+::                                  50790     ::                 
+::                                  50786     ::                 
+::                                  49423     ::                 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63507     2404:6800:4003:c...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63299     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63082     2a06:98c1:3108::...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62688     2606:b740:1:20::102
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62628     2a03:2880:f354:1...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62594     2603:1063:2001:1...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62593     2603:1063:2001:1...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62592     2603:1063:2001:1...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 60321     2603:1063:5:111:...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 59731     2a03:2880:f354:1...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 59320     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 57448     2603:1040:401:e:...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56377     2606:b740:49::101  
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56077     2606:4700:10::ac...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55578     2603:1046:c06:d::2 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55576     2603:1046:c06:c7...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55575     2603:1046:c06:c7...
+::                                  53377     ::                 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 52486     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 52485     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 51817     2606:4700:10::68...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 51053     2404:6800:4003:c...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 50790     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 50786     2001:4860:4802:3...
+::                                  49672     ::                 
+::                                  49668     ::                 
+::                                  49667     ::                 
+::                                  49666     ::                 
+::                                  49665     ::                 
+::                                  49664     ::                 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 49423     2603:1040:a06:6::1 
+::1                                 42050     ::                 
+fd7a:115c:a1e0::b237:6f61           36001     ::                 
+::                                  7680      ::                 
+::                                  7070      ::                 
+::                                  5357      ::                 
+::                                  445       ::                 
+::                                  135       ::                 
+0.0.0.0                             63465     0.0.0.0            
+0.0.0.0                             63297     0.0.0.0            
+0.0.0.0                             62508     0.0.0.0            
+0.0.0.0                             62403     0.0.0.0            
+0.0.0.0                             62402     0.0.0.0            
+0.0.0.0                             62134     0.0.0.0            
+0.0.0.0                             61639     0.0.0.0            
+0.0.0.0                             61298     0.0.0.0            
+0.0.0.0                             60789     0.0.0.0            
+0.0.0.0                             59733     0.0.0.0            
+0.0.0.0                             59323     0.0.0.0            
+0.0.0.0                             59322     0.0.0.0            
+0.0.0.0                             59319     0.0.0.0            
+0.0.0.0                             57985     0.0.0.0            
+0.0.0.0                             57686     0.0.0.0            
+0.0.0.0                             57221     0.0.0.0            
+0.0.0.0                             57134     0.0.0.0            
+0.0.0.0                             57074     0.0.0.0            
+0.0.0.0                             54472     0.0.0.0            
+0.0.0.0                             53513     0.0.0.0            
+0.0.0.0                             53382     0.0.0.0            
+0.0.0.0                             53377     0.0.0.0            
+0.0.0.0                             52338     0.0.0.0            
+0.0.0.0                             51716     0.0.0.0            
+0.0.0.0                             50783     0.0.0.0            
+0.0.0.0                             50497     0.0.0.0            
+0.0.0.0                             50496     0.0.0.0            
+0.0.0.0                             50493     0.0.0.0            
+0.0.0.0                             50492     0.0.0.0            
+0.0.0.0                             49923     0.0.0.0            
+0.0.0.0                             49694     0.0.0.0            
+0.0.0.0                             49693     0.0.0.0            
+0.0.0.0                             49682     0.0.0.0            
+0.0.0.0                             49681     0.0.0.0            
+0.0.0.0                             49678     0.0.0.0            
+0.0.0.0                             49677     0.0.0.0            
+192.168.1.41                        63465     4.195.14.14        
+127.0.0.1                           63297     127.0.0.1          
+127.0.0.1                           62508     127.0.0.1          
+127.0.0.1                           62403     127.0.0.1          
+127.0.0.1                           62402     127.0.0.1          
+192.168.1.41                        62134     68.183.90.120      
+192.168.1.41                        61639     140.82.114.25      
+192.168.1.41                        61298     13.89.179.10       
+192.168.1.41                        60789     151.101.157.91     
+192.168.1.41                        59733     57.155.142.113     
+192.168.1.41                        59323     100.84.76.3        
+100.72.111.97                       59322     100.124.133.75     
+192.168.1.41                        59319     169.148.149.132    
+127.0.0.1                           58648     0.0.0.0            
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     0.0.0.0            
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+192.168.1.41                        57985     34.54.84.110       
+127.0.0.1                           57686     127.0.0.1          
+192.168.1.41                        57221     151.101.193.242    
+192.168.1.41                        54472     18.97.36.53        
+127.0.0.1                           53513     127.0.0.1          
+100.72.111.97                       53382     100.126.48.39      
+192.168.1.41                        53377     148.113.9.223      
+0.0.0.0                             53377     0.0.0.0            
+192.168.1.41                        52338     148.113.20.116     
+192.168.1.41                        51716     169.148.149.218    
+127.0.0.1                           50497     127.0.0.1          
+127.0.0.1                           50496     127.0.0.1          
+127.0.0.1                           50493     127.0.0.1          
+127.0.0.1                           50492     127.0.0.1          
+127.0.0.1                           50489     0.0.0.0            
+127.0.0.1                           50488     127.0.0.1          
+127.0.0.1                           50488     127.0.0.1          
+127.0.0.1                           50488     127.0.0.1          
+127.0.0.1                           50488     0.0.0.0            
+192.168.1.41                        49923     15.206.85.233      
+127.0.0.1                           49694     127.0.0.1          
+127.0.0.1                           49693     127.0.0.1          
+127.0.0.1                           49691     127.0.0.1          
+127.0.0.1                           49691     0.0.0.0            
+127.0.0.1                           49682     127.0.0.1          
+127.0.0.1                           49681     127.0.0.1          
+127.0.0.1                           49678     127.0.0.1          
+127.0.0.1                           49677     127.0.0.1          
+127.0.0.1                           49674     0.0.0.0            
+127.0.0.1                           49673     127.0.0.1          
+127.0.0.1                           49673     0.0.0.0            
+0.0.0.0                             49672     0.0.0.0            
+127.0.0.1                           49671     127.0.0.1          
+127.0.0.1                           49671     0.0.0.0            
+127.0.0.1                           49671     127.0.0.1          
+127.0.0.1                           49671     127.0.0.1          
+127.0.0.1                           49671     127.0.0.1          
+127.0.0.1                           49670     0.0.0.0            
+0.0.0.0                             49668     0.0.0.0            
+0.0.0.0                             49667     0.0.0.0            
+0.0.0.0                             49666     0.0.0.0            
+0.0.0.0                             49665     0.0.0.0            
+0.0.0.0                             49664     0.0.0.0            
+100.72.111.97                       41932     0.0.0.0            
+127.0.0.1                           27017     0.0.0.0            
+0.0.0.0                             7070      0.0.0.0            
+0.0.0.0                             5040      0.0.0.0            
+192.168.56.1                        139       0.0.0.0            
+192.168.1.41                        139       0.0.0.0            
+0.0.0.0                             135       0.0.0.0            
 
 
 ==== SERVICES ====
 
-Status   Name               DisplayName                           
-------   ----               -----------                           
-Stopped  AarSvc_11a1fb      Agent Activation Runtime_11a1fb       
-Stopped  ADPSvc             Aggregated Data Platform Service      
-Stopped  ALG                Application Layer Gateway Service     
-Running  AMD Crash Defen... AMD Crash Defender Service            
-Running  AMD External Ev... AMD External Events Utility           
-Stopped  AppIDSvc           Application Identity                  
-Running  Appinfo            Application Information               
-Stopped  AppReadiness       App Readiness                         
-Running  AppXSvc            AppX Deployment Service (AppXSVC)     
-Stopped  ApxSvc             Windows Virtual Audio Device Proxy ...
-Running  AudioEndpointBu... Windows Audio Endpoint Builder        
-Running  Audiosrv           Windows Audio                         
-Stopped  autotimesvc        Cellular Time                         
-Stopped  AxInstSV           ActiveX Installer (AxInstSV)          
-Stopped  BcastDVRUserSer... GameDVR and Broadcast User Service_...
-Running  BDESVC             BitLocker Drive Encryption Service    
-Running  BFE                Base Filtering Engine                 
-Running  BITS               Background Intelligent Transfer Ser...
-Running  BluetoothUserSe... Bluetooth User Support Service_11a1fb 
-Stopped  brave              Brave Update Service (brave)          
-Stopped  BraveElevationS... Brave Elevation Service (BraveEleva...
-Stopped  bravem             Brave Update Service (bravem)         
-Running  BrokerInfrastru... Background Tasks Infrastructure Ser...
-Running  BTAGService        Bluetooth Audio Gateway Service       
-Running  BthAvctpSvc        AVCTP service                         
-Running  bthserv            Bluetooth Support Service             
-Running  camsvc             Capability Access Manager Service     
-Stopped  CaptureService_... CaptureService_11a1fb                 
-Running  cbdhsvc_11a1fb     Clipboard User Service_11a1fb         
-Running  CDPSvc             Connected Devices Platform Service    
-Running  CDPUserSvc_11a1fb  Connected Devices Platform User Ser...
-Stopped  CertPropSvc        Certificate Propagation               
-Running  ClickToRunSvc      Microsoft Office Click-to-Run Service 
-Stopped  ClipSVC            Client License Service (ClipSVC)      
-Stopped  CloudBackupRest... Cloud Backup and Restore Service_11...
-Stopped  COMSysApp          COM+ System Application               
-Stopped  ConsentUxUserSv... ConsentUX User Service_11a1fb         
-Running  CoreMessagingRe... CoreMessaging                         
-Stopped  CredentialEnrol... CredentialEnrollmentManagerUserSvc_...
-Running  CryptSvc           Cryptographic Services                
-Running  DcomLaunch         DCOM Server Process Launcher          
-Stopped  dcsvc              Declared Configuration(DC) service    
-Stopped  defragsvc          Optimize drives                       
-Stopped  DeviceAssociati... DeviceAssociationBroker_11a1fb        
-Running  DeviceAssociati... Device Association Service            
-Running  DeviceInstall      Device Install Service                
-Stopped  DevicePickerUse... DevicePicker_11a1fb                   
-Running  DevicesFlowUser... DevicesFlow_11a1fb                    
-Running  DevQueryBroker     DevQuery Background Discovery Broker  
-Running  Dhcp               DHCP Client                           
-Stopped  diagsvc            Diagnostic Execution Service          
-Running  DiagTrack          Connected User Experiences and Tele...
-Running  DispBrokerDeskt... Display Policy Service                
-Running  DisplayEnhancem... Display Enhancement Service           
-Stopped  DmEnrollmentSvc    Device Management Enrollment Service  
-Stopped  dmwappushservice   Device Management Wireless Applicat...
-Running  Dnscache           DNS Client                            
-Running  DolbyDAXAPI        Dolby DAX API Service                 
-Running  DoSvc              Delivery Optimization                 
-Stopped  dot3svc            Wired AutoConfig                      
-Running  DPS                Diagnostic Policy Service             
-Stopped  DsmSvc             Device Setup Manager                  
-Stopped  DsSvc              Data Sharing Service                  
-Running  DusmSvc            Data Usage                            
-Stopped  EapHost            Extensible Authentication Protocol    
-Stopped  edgeupdate         Microsoft Edge Update Service (edge...
-Stopped  edgeupdatem        Microsoft Edge Update Service (edge...
-Stopped  EFS                Encrypting File System (EFS)          
-Running  ElevocService      Elevoc Control Service                
-Stopped  embeddedmode       Embedded Mode                         
-Stopped  EntAppSvc          Enterprise App Management Service     
-Running  EventLog           Windows Event Log                     
-Running  EventSystem        COM+ Event System                     
-Running  fdPHost            Function Discovery Provider Host      
-Running  FDResPub           Function Discovery Resource Publica...
-Stopped  fhsvc              File History Service                  
-Stopped  FileSyncHelper     FileSyncHelper                        
-Running  FontCache          Windows Font Cache Service            
-Stopped  FontCache3.0.0.0   Windows Presentation Foundation Fon...
-Running  FrameServer        Windows Camera Frame Server           
-Stopped  FrameServerMonitor Windows Camera Frame Server Monitor   
-Running  GameInputRedist... GameInput Redist Service              
-Running  GameInputSvc       GameInput Service                     
-Running  GamingServices     Gaming Services                       
-Running  GamingServicesNet  Gaming Services                       
-Stopped  GoogleChromeEle... Google Chrome Elevation Service (Go...
-Stopped  GoogleUpdaterIn... Google Updater Internal Service (Go...
-Stopped  GoogleUpdaterSe... Google Updater Service (GoogleUpdat...
-Running  gpsvc              Group Policy Client                   
-Stopped  GraphicsPerfSvc    GraphicsPerfSvc                       
-Stopped  hidserv            Human Interface Device Service        
-Running  hns                Host Network Service                  
-Stopped  hpatchmon          Hotpatch Monitoring Service           
-Running  HvHost             HV Host Service                       
-Stopped  icssvc             Windows Mobile Hotspot Service        
-Running  IKEEXT             IKE and AuthIP IPsec Keying Modules   
-Running  ImControllerSer... System Interface Foundation Service   
-Running  InstallService     Microsoft Store Install Service       
-Running  InventorySvc       Inventory and Compatibility Apprais...
-Running  iphlpsvc           IP Helper                             
-Stopped  IpxlatCfgSvc       IP Translation Configuration Service  
-Running  KeyIso             CNG Key Isolation                     
-Stopped  KtmRm              KtmRm for Distributed Transaction C...
-Running  LanmanServer       Server                                
-Running  LanmanWorkstation  Workstation                           
-Running  LenovoFnAndFunc... Lenovo Fn and function keys service   
-Running  LenovoVantageSe... Critical Service for Lenovo Vantage   
-Running  lfsvc              Geolocation Service                   
-Running  LicenseManager     Windows License Manager Service       
-Running  LITSSVC            Lenovo Notebook ITS Service           
-Stopped  lltdsvc            Link-Layer Topology Discovery Mapper  
-Running  lmhosts            TCP/IP NetBIOS Helper                 
-Stopped  LocalKdc           Kerberos Local Key Distribution Center
-Running  LSM                Local Session Manager                 
-Stopped  LxpSvc             Language Experience Service           
-Stopped  MapsBroker         Downloaded Maps Manager               
-Running  McAfee WebAdvisor  McAfee WebAdvisor                     
-Stopped  McmSvc             Mobile Connectivity Management Service
-Stopped  McpManagementSe... McpManagementService                  
-Running  MDCoreSvc          Microsoft Defender Core Service       
-Stopped  MessagingServic... MessagingService_11a1fb               
-Stopped  MicrosoftCopilo... Microsoft Copilot Elevation Service...
-Stopped  MicrosoftEdgeEl... Microsoft Edge Elevation Service (M...
-Stopped  midisrv            Windows MIDI Service                  
-Running  MongoDB            MongoDB Server (MongoDB)              
-Running  mpssvc             Windows Defender Firewall             
-Stopped  MSDTC              Distributed Transaction Coordinator   
-Stopped  MSiSCSI            Microsoft iSCSI Initiator Service     
-Stopped  msiserver          Windows Installer                     
-Stopped  NaturalAuthenti... Natural Authentication                
-Stopped  NcaSvc             Network Connectivity Assistant        
-Running  NcbService         Network Connection Broker             
-Running  NcdAutoSetup       Network Connected Devices Auto-Setup  
-Stopped  Netlogon           Netlogon                              
-Running  Netman             Network Connections                   
-Running  netprofm           Network List Service                  
-Running  NetSetupSvc        Network Setup Service                 
-Stopped  NetTcpPortSharing  Net.Tcp Port Sharing Service          
-Running  NgcCtnrSvc         Microsoft Passport Container          
-Running  NgcSvc             Microsoft Passport                    
-Stopped  NlaSvc             Network Location Awareness            
-Running  NPSMSvc_11a1fb     Now Playing Session Manager Service...
-Running  nsi                Network Store Interface Service       
-Running  nvagent            Network Virtualization Service        
-Stopped  OneDrive Update... OneDrive Updater Service              
-Running  OneSyncSvc_11a1fb  Sync Host_11a1fb                      
-Stopped  P9RdrService_11... P9RdrService_11a1fb                   
-Running  PcaSvc             Program Compatibility Assistant Ser...
-Stopped  PenService_11a1fb  PenService_11a1fb                     
-Stopped  perceptionsimul... Windows Perception Simulation Service 
-Stopped  PerfHost           Performance Counter DLL Host          
-Running  PhoneSvc           Phone Service                         
-Stopped  PimIndexMainten... Contact Data_11a1fb                   
-Stopped  pla                Performance Logs & Alerts             
-Running  PlugPlay           Plug and Play                         
-Running  PolicyAgent        IPsec Policy Agent                    
-Running  Power              Power                                 
-Stopped  PrintDeviceConf... Print Device Configuration Service    
-Stopped  PrintNotify        Printer Extensions and Notifications  
-Stopped  PrintScanBroker... PrintScanBrokerService                
-Stopped  PrintWorkflowUs... PrintWorkflow_11a1fb                  
-Running  ProfSvc            User Profile Service                  
-Stopped  PushToInstall      Windows PushToInstall Service         
-Stopped  QWAVE              Quality Windows Audio Video Experience
-Stopped  RasAuto            Remote Access Auto Connection Manager 
-Running  RasMan             Remote Access Connection Manager      
-Stopped  refsdedupsvc       ReFS Dedup Service                    
-Stopped  RemoteAccess       Routing and Remote Access             
-Stopped  RemoteRegistry     Remote Registry                       
-Stopped  RetailDemo         Retail Demo Service                   
-Running  RmSvc              Radio Management Service              
-Running  RpcEptMapper       RPC Endpoint Mapper                   
-Running  RpcLocator         Remote Procedure Call (RPC) Locator   
-Running  RpcSs              Remote Procedure Call (RPC)           
-Running  RtkAudioUnivers... Realtek Audio Universal Service       
-Running  SamSs              Security Accounts Manager             
-Stopped  SCardSvr           Smart Card                            
-Stopped  ScDeviceEnum       Smart Card Device Enumeration Service 
-Running  Schedule           Task Scheduler                        
-Stopped  SCPolicySvc        Smart Card Removal Policy             
-Stopped  SDRSVC             Windows Backup                        
-Stopped  seclogon           Secondary Logon                       
-Running  SecurityHealthS... Windows Security Service              
-Stopped  SEMgrSvc           Payments and NFC/SE Manager           
-Running  SENS               System Event Notification Service     
-Stopped  SensorDataService  Sensor Data Service                   
-Stopped  SensorService      Sensor Service                        
-Stopped  SensrSvc           Sensor Monitoring Service             
-Stopped  SessionEnv         Remote Desktop Configuration          
-Running  SharedAccess       Internet Connection Sharing (ICS)     
-Running  ShellHWDetection   Shell Hardware Detection              
-Stopped  shpamsvc           Shared PC Account Manager             
-Stopped  smphost            Microsoft Storage Spaces SMP          
-Stopped  SmsRouter          Microsoft Windows SMS Router Service. 
-Stopped  SNMPTrap           SNMP Trap                             
-Running  Spooler            Print Spooler                         
-Running  sppsvc             Software Protection                   
-Running  SSDPSRV            SSDP Discovery                        
-Stopped  ssh-agent          OpenSSH Authentication Agent          
-Running  SstpSvc            Secure Socket Tunneling Protocol Se...
-Running  StateRepository    State Repository Service              
-Running  StiSvc             Windows Image Acquisition (WIA)       
-Running  StorSvc            Storage Service                       
-Stopped  svsvc              Spot Verifier                         
-Stopped  swprv              Microsoft Software Shadow Copy Prov...
-Running  SysMain            SysMain                               
-Running  Sysmon64           Sysmon64                              
-Running  SystemEventsBroker System Events Broker                  
-Running  Tailscale          Tailscale                             
-Running  TapiSrv            Telephony                             
-Stopped  TermService        Remote Desktop Services               
-Running  TextInputManage... Text Input Management Service         
-Running  Themes             Themes                                
-Stopped  TieringEngineSe... Storage Tiers Management              
-Running  TimeBrokerSvc      Time Broker                           
-Running  TokenBroker        Web Account Manager                   
-Stopped  TrkWks             Distributed Link Tracking Client      
-Stopped  TroubleshootingSvc Recommended Troubleshooting Service   
-Running  TrustedInstaller   Windows Modules Installer             
-Stopped  tzautoupdate       Auto Time Zone Updater                
-Running  UDCService         Universal Device Client Service       
-Running  UdkUserSvc_11a1fb  Udk User Service_11a1fb               
-Running  UltraViewService   UltraViewer Service                   
-Stopped  UmRdpService       Remote Desktop Services UserMode Po...
-Stopped  UnistoreSvc_11a1fb User Data Storage_11a1fb              
-Stopped  upnphost           UPnP Device Host                      
-Stopped  UserDataSvc_11a1fb User Data Access_11a1fb               
-Running  UserManager        User Manager                          
-Running  UsoSvc             Update Orchestrator Service           
-Running  VaultSvc           Credential Manager                    
-Stopped  VBoxSDS            VirtualBox system service             
-Stopped  vds                Virtual Disk                          
-Stopped  vmcompute          Hyper-V Host Compute Service          
-Stopped  vmicguestinterface Hyper-V Guest Service Interface       
-Stopped  vmicheartbeat      Hyper-V Heartbeat Service             
-Stopped  vmickvpexchange    Hyper-V Data Exchange Service         
-Stopped  vmicrdv            Hyper-V Remote Desktop Virtualizati...
-Stopped  vmicshutdown       Hyper-V Guest Shutdown Service        
-Stopped  vmictimesync       Hyper-V Time Synchronization Service  
-Stopped  vmicvmsession      Hyper-V PowerShell Direct Service     
-Stopped  vmicvss            Hyper-V Volume Shadow Copy Requestor  
-Stopped  VSS                Volume Shadow Copy                    
-Stopped  W32Time            Windows Time                          
-Stopped  WaaSMedicSvc       WaaSMedicSvc                          
-Stopped  WalletService      WalletService                         
-Stopped  WarpJITSvc         Warp JIT Service                      
-Running  WazuhSvc           Wazuh                                 
-Stopped  wbengine           Block Level Backup Engine Service     
-Stopped  WbioSrvc           Windows Biometric Service             
-Running  Wcmsvc             Windows Connection Manager            
-Running  wcncsvc            Windows Connect Now - Config Registrar
-Stopped  WdiServiceHost     Diagnostic Service Host               
-Stopped  WdiSystemHost      Diagnostic System Host                
-Running  WdNisSvc           Microsoft Defender Antivirus Networ...
-Stopped  WebClient          WebClient                             
-Running  webthreatdefsvc    Web Threat Defense Service            
-Running  webthreatdefuse... Web Threat Defense User Service_11a1fb
-Stopped  Wecsvc             Windows Event Collector               
-Stopped  WEPHOSTSVC         Windows Encryption Provider Host Se...
-Stopped  wercplsupport      Problem Reports Control Panel Support 
-Stopped  WerSvc             Windows Error Reporting Service       
-Stopped  WFDSConMgrSvc      Wi-Fi Direct Services Connection Ma...
-Running  whesvc             Windows Health and Optimized Experi...
-Stopped  WiaRpc             Still Image Acquisition Events        
-Running  WinDefend          Microsoft Defender Antivirus Service  
-Running  WinHttpAutoProx... WinHTTP Web Proxy Auto-Discovery Se...
-Running  winlogbeat         winlogbeat                            
-Running  Winmgmt            Windows Management Instrumentation    
-Stopped  WinRM              Windows Remote Management (WS-Manag...
-Stopped  wisvc              Windows Insider Service               
-Running  WlanSvc            WLAN AutoConfig                       
-Stopped  wlidsvc            Microsoft Account Sign-in Assistant   
-Stopped  wlpasvc            Local Profile Assistant Service       
-Stopped  WManSvc            Windows Management Service            
-Running  wmiApSrv           WMI Performance Adapter               
-Stopped  WMPNetworkSvc      Windows Media Player Network Sharin...
-Stopped  workfolderssvc     Work Folders                          
-Stopped  WpcMonSvc          Parental Controls                     
-Stopped  WPDBusEnum         Portable Device Enumerator Service    
-Running  WpnService         Windows Push Notifications System S...
-Running  WpnUserService_... Windows Push Notifications User Ser...
-Running  WSAIFabricSvc      WSAIFabricSvc                         
-Running  wscsvc             Security Center                       
-Running  WSearch            Windows Search                        
-Running  WSLService         WSL Service                           
-Stopped  wuauserv           Windows Update                        
-Stopped  wuqisvc            Microsoft Usage and Quality Insights  
-Stopped  WwanSvc            WWAN AutoConfig                       
-Running  XblAuthManager     Xbox Live Auth Manager                
-Stopped  XblGameSave        Xbox Live Game Save                   
-Stopped  XboxGipSvc         Xbox Accessory Management Service     
-Stopped  XboxNetApiSvc      Xbox Live Networking Service          
+Status   Name               DisplayName                          
+------   ----               -----------                          
+Stopped  AarSvc_11a1fb      Agent Activation Runtime_11a1fb      
+Stopped  ADPSvc             Aggregated Data Platform Service     
+Stopped  ALG                Application Layer Gateway Service    
+Running  AMD Crash Defen... AMD Crash Defender Service           
+Running  AMD External Ev... AMD External Events Utility          
+Stopped  AppIDSvc           Application Identity                 
+Running  Appinfo            Application Information              
+Stopped  AppReadiness       App Readiness                        
+Running  AppXSvc            AppX Deployment Service (AppXSVC)    
+Stopped  ApxSvc             Windows Virtual Audio Device Proxy...
+Running  AudioEndpointBu... Windows Audio Endpoint Builder       
+Running  Audiosrv           Windows Audio                        
+Stopped  autotimesvc        Cellular Time                        
+Stopped  AxInstSV           ActiveX Installer (AxInstSV)         
+Stopped  BcastDVRUserSer... GameDVR and Broadcast User Service...
+Running  BDESVC             BitLocker Drive Encryption Service   
+Running  BFE                Base Filtering Engine                
+Running  BITS               Background Intelligent Transfer Se...
+Running  BluetoothUserSe... Bluetooth User Support Service_11a1fb
+Stopped  brave              Brave Update Service (brave)         
+Stopped  BraveElevationS... Brave Elevation Service (BraveElev...
+Stopped  bravem             Brave Update Service (bravem)        
+Running  BrokerInfrastru... Background Tasks Infrastructure Se...
+Running  BTAGService        Bluetooth Audio Gateway Service      
+Running  BthAvctpSvc        AVCTP service                        
+Running  bthserv            Bluetooth Support Service            
+Running  camsvc             Capability Access Manager Service    
+Stopped  CaptureService_... CaptureService_11a1fb                
+Running  cbdhsvc_11a1fb     Clipboard User Service_11a1fb        
+Running  CDPSvc             Connected Devices Platform Service   
+Running  CDPUserSvc_11a1fb  Connected Devices Platform User Se...
+Stopped  CertPropSvc        Certificate Propagation              
+Running  ClickToRunSvc      Microsoft Office Click-to-Run Service
+Running  ClipSVC            Client License Service (ClipSVC)     
+Stopped  CloudBackupRest... Cloud Backup and Restore Service_1...
+Stopped  COMSysApp          COM+ System Application              
+Stopped  ConsentUxUserSv... ConsentUX User Service_11a1fb        
+Running  CoreMessagingRe... CoreMessaging                        
+Stopped  CredentialEnrol... CredentialEnrollmentManagerUserSvc...
+Running  CryptSvc           Cryptographic Services               
+Running  DcomLaunch         DCOM Server Process Launcher         
+Stopped  dcsvc              Declared Configuration(DC) service   
+Stopped  defragsvc          Optimize drives                      
+Stopped  DeviceAssociati... DeviceAssociationBroker_11a1fb       
+Running  DeviceAssociati... Device Association Service           
+Running  DeviceInstall      Device Install Service               
+Stopped  DevicePickerUse... DevicePicker_11a1fb                  
+Running  DevicesFlowUser... DevicesFlow_11a1fb                   
+Running  DevQueryBroker     DevQuery Background Discovery Broker 
+Running  Dhcp               DHCP Client                          
+Stopped  diagsvc            Diagnostic Execution Service         
+Running  DiagTrack          Connected User Experiences and Tel...
+Running  DispBrokerDeskt... Display Policy Service               
+Running  DisplayEnhancem... Display Enhancement Service          
+Stopped  DmEnrollmentSvc    Device Management Enrollment Service 
+Stopped  dmwappushservice   Device Management Wireless Applica...
+Running  Dnscache           DNS Client                           
+Running  DolbyDAXAPI        Dolby DAX API Service                
+Running  DoSvc              Delivery Optimization                
+Stopped  dot3svc            Wired AutoConfig                     
+Running  DPS                Diagnostic Policy Service            
+Stopped  DsmSvc             Device Setup Manager                 
+Stopped  DsSvc              Data Sharing Service                 
+Running  DusmSvc            Data Usage                           
+Stopped  EapHost            Extensible Authentication Protocol   
+Stopped  edgeupdate         Microsoft Edge Update Service (edg...
+Stopped  edgeupdatem        Microsoft Edge Update Service (edg...
+Stopped  EFS                Encrypting File System (EFS)         
+Running  ElevocService      Elevoc Control Service               
+Stopped  embeddedmode       Embedded Mode                        
+Stopped  EntAppSvc          Enterprise App Management Service    
+Running  EventLog           Windows Event Log                    
+Running  EventSystem        COM+ Event System                    
+Running  fdPHost            Function Discovery Provider Host     
+Running  FDResPub           Function Discovery Resource Public...
+Stopped  fhsvc              File History Service                 
+Stopped  FileSyncHelper     FileSyncHelper                       
+Running  FontCache          Windows Font Cache Service           
+Stopped  FontCache3.0.0.0   Windows Presentation Foundation Fo...
+Running  FrameServer        Windows Camera Frame Server          
+Stopped  FrameServerMonitor Windows Camera Frame Server Monitor  
+Running  GameInputRedist... GameInput Redist Service             
+Running  GameInputSvc       GameInput Service                    
+Running  GamingServices     Gaming Services                      
+Running  GamingServicesNet  Gaming Services                      
+Stopped  GoogleChromeEle... Google Chrome Elevation Service (G...
+Stopped  GoogleUpdaterIn... Google Updater Internal Service (G...
+Stopped  GoogleUpdaterSe... Google Updater Service (GoogleUpda...
+Running  gpsvc              Group Policy Client                  
+Stopped  GraphicsPerfSvc    GraphicsPerfSvc                      
+Stopped  hidserv            Human Interface Device Service       
+Running  hns                Host Network Service                 
+Stopped  hpatchmon          Hotpatch Monitoring Service          
+Running  HvHost             HV Host Service                      
+Stopped  icssvc             Windows Mobile Hotspot Service       
+Running  IKEEXT             IKE and AuthIP IPsec Keying Modules  
+Running  ImControllerSer... System Interface Foundation Service  
+Running  InstallService     Microsoft Store Install Service      
+Running  InventorySvc       Inventory and Compatibility Apprai...
+Running  iphlpsvc           IP Helper                            
+Stopped  IpxlatCfgSvc       IP Translation Configuration Service 
+Running  KeyIso             CNG Key Isolation                    
+Stopped  KtmRm              KtmRm for Distributed Transaction ...
+Running  LanmanServer       Server                               
+Running  LanmanWorkstation  Workstation                          
+Running  LenovoFnAndFunc... Lenovo Fn and function keys service  
+Running  LenovoVantageSe... Critical Service for Lenovo Vantage  
+Running  lfsvc              Geolocation Service                  
+Running  LicenseManager     Windows License Manager Service      
+Running  LITSSVC            Lenovo Notebook ITS Service          
+Stopped  lltdsvc            Link-Layer Topology Discovery Mapper 
+Running  lmhosts            TCP/IP NetBIOS Helper                
+Stopped  LocalKdc           Kerberos Local Key Distribution Ce...
+Running  LSM                Local Session Manager                
+Stopped  LxpSvc             Language Experience Service          
+Stopped  MapsBroker         Downloaded Maps Manager              
+Running  McAfee WebAdvisor  McAfee WebAdvisor                    
+Stopped  McmSvc             Mobile Connectivity Management Ser...
+Stopped  McpManagementSe... McpManagementService                 
+Running  MDCoreSvc          Microsoft Defender Core Service      
+Stopped  MessagingServic... MessagingService_11a1fb              
+Stopped  MicrosoftCopilo... Microsoft Copilot Elevation Servic...
+Stopped  MicrosoftEdgeEl... Microsoft Edge Elevation Service (...
+Stopped  midisrv            Windows MIDI Service                 
+Running  MongoDB            MongoDB Server (MongoDB)             
+Running  mpssvc             Windows Defender Firewall            
+Stopped  MSDTC              Distributed Transaction Coordinator  
+Stopped  MSiSCSI            Microsoft iSCSI Initiator Service    
+Stopped  msiserver          Windows Installer                    
+Stopped  NaturalAuthenti... Natural Authentication               
+Stopped  NcaSvc             Network Connectivity Assistant       
+Running  NcbService         Network Connection Broker            
+Running  NcdAutoSetup       Network Connected Devices Auto-Setup 
+Stopped  Netlogon           Netlogon                             
+Running  Netman             Network Connections                  
+Running  netprofm           Network List Service                 
+Running  NetSetupSvc        Network Setup Service                
+Stopped  NetTcpPortSharing  Net.Tcp Port Sharing Service         
+Running  NgcCtnrSvc         Microsoft Passport Container         
+Running  NgcSvc             Microsoft Passport                   
+Stopped  NlaSvc             Network Location Awareness           
+Running  NPSMSvc_11a1fb     Now Playing Session Manager Servic...
+Running  nsi                Network Store Interface Service      
+Running  nvagent            Network Virtualization Service       
+Stopped  OneDrive Update... OneDrive Updater Service             
+Running  OneSyncSvc_11a1fb  Sync Host_11a1fb                     
+Stopped  P9RdrService_11... P9RdrService_11a1fb                  
+Running  PcaSvc             Program Compatibility Assistant Se...
+Stopped  PenService_11a1fb  PenService_11a1fb                    
+Stopped  perceptionsimul... Windows Perception Simulation Service
+Stopped  PerfHost           Performance Counter DLL Host         
+Running  PhoneSvc           Phone Service                        
+Stopped  PimIndexMainten... Contact Data_11a1fb                  
+Stopped  pla                Performance Logs & Alerts            
+Running  PlugPlay           Plug and Play                        
+Running  PolicyAgent        IPsec Policy Agent                   
+Running  Power              Power                                
+Stopped  PrintDeviceConf... Print Device Configuration Service   
+Stopped  PrintNotify        Printer Extensions and Notifications 
+Stopped  PrintScanBroker... PrintScanBrokerService               
+Stopped  PrintWorkflowUs... PrintWorkflow_11a1fb                 
+Running  ProfSvc            User Profile Service                 
+Stopped  PushToInstall      Windows PushToInstall Service        
+Stopped  QWAVE              Quality Windows Audio Video Experi...
+Stopped  RasAuto            Remote Access Auto Connection Manager
+Running  RasMan             Remote Access Connection Manager     
+Stopped  refsdedupsvc       ReFS Dedup Service                   
+Stopped  RemoteAccess       Routing and Remote Access            
+Stopped  RemoteRegistry     Remote Registry                      
+Stopped  RetailDemo         Retail Demo Service                  
+Running  RmSvc              Radio Management Service             
+Running  RpcEptMapper       RPC Endpoint Mapper                  
+Running  RpcLocator         Remote Procedure Call (RPC) Locator  
+Running  RpcSs              Remote Procedure Call (RPC)          
+Running  RtkAudioUnivers... Realtek Audio Universal Service      
+Running  SamSs              Security Accounts Manager            
+Stopped  SCardSvr           Smart Card                           
+Stopped  ScDeviceEnum       Smart Card Device Enumeration Service
+Running  Schedule           Task Scheduler                       
+Stopped  SCPolicySvc        Smart Card Removal Policy            
+Stopped  SDRSVC             Windows Backup                       
+Stopped  seclogon           Secondary Logon                      
+Running  SecurityHealthS... Windows Security Service             
+Stopped  SEMgrSvc           Payments and NFC/SE Manager          
+Running  SENS               System Event Notification Service    
+Stopped  SensorDataService  Sensor Data Service                  
+Stopped  SensorService      Sensor Service                       
+Stopped  SensrSvc           Sensor Monitoring Service            
+Stopped  SessionEnv         Remote Desktop Configuration         
+Running  SharedAccess       Internet Connection Sharing (ICS)    
+Running  ShellHWDetection   Shell Hardware Detection             
+Stopped  shpamsvc           Shared PC Account Manager            
+Stopped  smphost            Microsoft Storage Spaces SMP         
+Stopped  SmsRouter          Microsoft Windows SMS Router Service.
+Stopped  SNMPTrap           SNMP Trap                            
+Running  Spooler            Print Spooler                        
+Running  sppsvc             Software Protection                  
+Running  SSDPSRV            SSDP Discovery                       
+Stopped  ssh-agent          OpenSSH Authentication Agent         
+Running  SstpSvc            Secure Socket Tunneling Protocol S...
+Running  StateRepository    State Repository Service             
+Running  StiSvc             Windows Image Acquisition (WIA)      
+Running  StorSvc            Storage Service                      
+Stopped  svsvc              Spot Verifier                        
+Stopped  swprv              Microsoft Software Shadow Copy Pro...
+Running  SysMain            SysMain                              
+Running  Sysmon64           Sysmon64                             
+Running  SystemEventsBroker System Events Broker                 
+Running  Tailscale          Tailscale                            
+Running  TapiSrv            Telephony                            
+Stopped  TermService        Remote Desktop Services              
+Running  TextInputManage... Text Input Management Service        
+Running  Themes             Themes                               
+Stopped  TieringEngineSe... Storage Tiers Management             
+Running  TimeBrokerSvc      Time Broker                          
+Running  TokenBroker        Web Account Manager                  
+Stopped  TrkWks             Distributed Link Tracking Client     
+Stopped  TroubleshootingSvc Recommended Troubleshooting Service  
+Running  TrustedInstaller   Windows Modules Installer            
+Stopped  tzautoupdate       Auto Time Zone Updater               
+Running  UDCService         Universal Device Client Service      
+Running  UdkUserSvc_11a1fb  Udk User Service_11a1fb              
+Running  UltraViewService   UltraViewer Service                  
+Stopped  UmRdpService       Remote Desktop Services UserMode P...
+Stopped  UnistoreSvc_11a1fb User Data Storage_11a1fb             
+Stopped  upnphost           UPnP Device Host                     
+Stopped  UserDataSvc_11a1fb User Data Access_11a1fb              
+Running  UserManager        User Manager                         
+Running  UsoSvc             Update Orchestrator Service          
+Running  VaultSvc           Credential Manager                   
+Stopped  VBoxSDS            VirtualBox system service            
+Stopped  vds                Virtual Disk                         
+Stopped  vmcompute          Hyper-V Host Compute Service         
+Stopped  vmicguestinterface Hyper-V Guest Service Interface      
+Stopped  vmicheartbeat      Hyper-V Heartbeat Service            
+Stopped  vmickvpexchange    Hyper-V Data Exchange Service        
+Stopped  vmicrdv            Hyper-V Remote Desktop Virtualizat...
+Stopped  vmicshutdown       Hyper-V Guest Shutdown Service       
+Stopped  vmictimesync       Hyper-V Time Synchronization Service 
+Stopped  vmicvmsession      Hyper-V PowerShell Direct Service    
+Stopped  vmicvss            Hyper-V Volume Shadow Copy Requestor 
+Stopped  VSS                Volume Shadow Copy                   
+Stopped  W32Time            Windows Time                         
+Stopped  WaaSMedicSvc       WaaSMedicSvc                         
+Stopped  WalletService      WalletService                        
+Stopped  WarpJITSvc         Warp JIT Service                     
+Running  WazuhSvc           Wazuh                                
+Stopped  wbengine           Block Level Backup Engine Service    
+Stopped  WbioSrvc           Windows Biometric Service            
+Running  Wcmsvc             Windows Connection Manager           
+Running  wcncsvc            Windows Connect Now - Config Regis...
+Stopped  WdiServiceHost     Diagnostic Service Host              
+Stopped  WdiSystemHost      Diagnostic System Host               
+Running  WdNisSvc           Microsoft Defender Antivirus Netwo...
+Stopped  WebClient          WebClient                            
+Running  webthreatdefsvc    Web Threat Defense Service           
+Running  webthreatdefuse... Web Threat Defense User Service_11...
+Stopped  Wecsvc             Windows Event Collector              
+Stopped  WEPHOSTSVC         Windows Encryption Provider Host S...
+Stopped  wercplsupport      Problem Reports Control Panel Support
+Stopped  WerSvc             Windows Error Reporting Service      
+Stopped  WFDSConMgrSvc      Wi-Fi Direct Services Connection M...
+Running  whesvc             Windows Health and Optimized Exper...
+Stopped  WiaRpc             Still Image Acquisition Events       
+Running  WinDefend          Microsoft Defender Antivirus Service 
+Running  WinHttpAutoProx... WinHTTP Web Proxy Auto-Discovery S...
+Running  winlogbeat         winlogbeat                           
+Running  Winmgmt            Windows Management Instrumentation   
+Stopped  WinRM              Windows Remote Management (WS-Mana...
+Stopped  wisvc              Windows Insider Service              
+Running  WlanSvc            WLAN AutoConfig                      
+Stopped  wlidsvc            Microsoft Account Sign-in Assistant  
+Stopped  wlpasvc            Local Profile Assistant Service      
+Stopped  WManSvc            Windows Management Service           
+Running  wmiApSrv           WMI Performance Adapter              
+Stopped  WMPNetworkSvc      Windows Media Player Network Shari...
+Stopped  workfolderssvc     Work Folders                         
+Stopped  WpcMonSvc          Parental Controls                    
+Stopped  WPDBusEnum         Portable Device Enumerator Service   
+Running  WpnService         Windows Push Notifications System ...
+Running  WpnUserService_... Windows Push Notifications User Se...
+Running  WSAIFabricSvc      WSAIFabricSvc                        
+Running  wscsvc             Security Center                      
+Running  WSearch            Windows Search                       
+Running  WSLService         WSL Service                          
+Stopped  wuauserv           Windows Update                       
+Stopped  wuqisvc            Microsoft Usage and Quality Insights 
+Stopped  WwanSvc            WWAN AutoConfig                      
+Running  XblAuthManager     Xbox Live Auth Manager               
+Stopped  XblGameSave        Xbox Live Game Save                  
+Stopped  XboxGipSvc         Xbox Accessory Management Service    
+Stopped  XboxNetApiSvc      Xbox Live Networking Service         
 
 
 ==== STARTUP PROGRAMS ====
 
-Command                                                                          
--------                                                                          
-Comet.lnk                                                                        
-Rainmeter.lnk                                                                    
-Send to OneNote.lnk                                                              
-Wispr Flow.lnk                                                                   
-"C:\Program Files\Microsoft OneDrive\OneDrive.exe" /background                   
-"C:\Users\sayok\AppData\Local\FigmaAgent\figma_agent.exe"                        
-"C:\Users\sayok\AppData\Local\Discord\Update.exe" --processStart Discord.exe     
-"D:\Program Files\Nox\bin\MultiPlayerManager.exe" -startSource:auto_start        
-"C:\Users\sayok\AppData\Local\Microsoft\WindowsApps\MSTeams_8wekyb3d8bbwe\ms-t...
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --no-startup-window /p...
-"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --win-session-s...
-"C:\Users\sayok\AppData\Local\Programs\Canva\Canva.exe" --start-availability-c...
-C:\PROGRA~1\Tailscale\tailscale-ipn.exe                                          
-%windir%\system32\SecurityHealthSystray.exe                                      
-"C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64_8af21...
-"C:\Program Files\Google\NearbyShare\nearby_share_launcher.exe" --delayed_start  
+Command                                                          
+-------                                                          
+Comet.lnk                                                        
+Rainmeter.lnk                                                    
+Send to OneNote.lnk                                              
+Wispr Flow.lnk                                                   
+"C:\Program Files\Microsoft OneDrive\OneDrive.exe" /background   
+"C:\Users\sayok\AppData\Local\FigmaAgent\figma_agent.exe"        
+"C:\Users\sayok\AppData\Local\Discord\Update.exe" --processSta...
+"D:\Program Files\Nox\bin\MultiPlayerManager.exe" -startSource...
+"C:\Users\sayok\AppData\Local\Microsoft\WindowsApps\MSTeams_8w...
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --no-s...
+"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"...
+"C:\Users\sayok\AppData\Local\Programs\Canva\Canva.exe" --star...
+C:\PROGRA~1\Tailscale\tailscale-ipn.exe                          
+%windir%\system32\SecurityHealthSystray.exe                      
+"C:\Windows\System32\DriverStore\FileRepository\realtekservice...
+"C:\Program Files\Google\NearbyShare\nearby_share_launcher.exe...
 
 
 ==== SCHEDULED TASKS ====
 
-TaskPath                                       TaskName                         
---------                                       --------                         
-\                                              Launch Adobe CCXProcess          
-\                                              OneDrive Per-Machine Standalon...
-\                                              OneDrive Reporting Task-S-1-5-...
-\                                              OneDrive Startup Task-S-1-5-21...
-\                                              ZoomUpdateTaskUser-S-1-5-21-23...
-\Google\                                       Quick Share Relaunch             
-\Lenovo\                                       LenovoNowLauncher                
-\Lenovo\                                       LenovoNowQuarterlyLaunch         
-\Lenovo\                                       LenovoNowTask                    
-\Lenovo\UDC\                                   Lenovo UDC Diagnostic Scan       
-\Microsoft\Office\                             Office Automatic Updates 2.0     
-\Microsoft\Office\                             Office ClickToRun Service Monitor
-\Microsoft\Office\                             Office Feature Updates           
-\Microsoft\Office\                             Office Feature Updates Logon     
-\Microsoft\Office\                             Office Performance Monitor       
-\Microsoft\Windows\.NET Framework\             .NET Framework NGEN v4.0.30319   
-\Microsoft\Windows\.NET Framework\             .NET Framework NGEN v4.0.30319 64
-\Microsoft\Windows\.NET Framework\             .NET Framework NGEN v4.0.30319...
-\Microsoft\Windows\.NET Framework\             .NET Framework NGEN v4.0.30319...
-\Microsoft\Windows\AccountHealth\              RecoverabilityToastTask          
-\Microsoft\Windows\Active Directory Rights ... AD RMS Rights Policy Template ...
-\Microsoft\Windows\Active Directory Rights ... AD RMS Rights Policy Template ...
-\Microsoft\Windows\AppID\                      PolicyConverter                  
-\Microsoft\Windows\AppID\                      VerifiedPublisherCertStoreCheck  
-\Microsoft\Windows\Application Experience\     MareBackup                       
-\Microsoft\Windows\Application Experience\     Microsoft Compatibility Apprai...
-\Microsoft\Windows\Application Experience\     PcaPatchDbTask                   
-\Microsoft\Windows\Application Experience\     SdbinstMergeDbTask               
-\Microsoft\Windows\Application Experience\     StartupAppTask                   
-\Microsoft\Windows\ApplicationData\            appuriverifierdaily              
-\Microsoft\Windows\ApplicationData\            appuriverifierinstall            
-\Microsoft\Windows\ApplicationData\            CleanupTemporaryState            
-\Microsoft\Windows\ApplicationData\            DsSvcCleanup                     
-\Microsoft\Windows\AppListBackup\              Backup                           
-\Microsoft\Windows\AppListBackup\              BackupNonMaintenance             
-\Microsoft\Windows\AppxDeploymentClient\       Pre-staged app cleanup           
-\Microsoft\Windows\Autochk\                    Proxy                            
-\Microsoft\Windows\BitLocker\                  BitLocker Encrypt All Drives     
-\Microsoft\Windows\BitLocker\                  BitLocker MDM policy Refresh     
-\Microsoft\Windows\Bluetooth\                  UninstallDeviceTask              
-\Microsoft\Windows\BrokerInfrastructure\       BgTaskRegistrationMaintenanceTask
-\Microsoft\Windows\capabilityaccessmanager\    maintenancetasks                 
-\Microsoft\Windows\CertificateServicesClient\  UserTask                         
-\Microsoft\Windows\CertificateServicesClient\  UserTask-Roam                    
-\Microsoft\Windows\Chkdsk\                     ProactiveScan                    
-\Microsoft\Windows\Chkdsk\                     SyspartRepair                    
-\Microsoft\Windows\CloudExperienceHost\        CreateObjectTask                 
-\Microsoft\Windows\CloudRestore\               Backup                           
-\Microsoft\Windows\CloudRestore\               Restore                          
-\Microsoft\Windows\ConsentUX\UnifiedConsent\   UnifiedConsentSyncTask           
-\Microsoft\Windows\Customer Experience Impr... Consolidator                     
-\Microsoft\Windows\Customer Experience Impr... UsbCeip                          
-\Microsoft\Windows\Data Integrity Scan\        Data Integrity Check And Scan    
-\Microsoft\Windows\Data Integrity Scan\        Data Integrity Scan              
-\Microsoft\Windows\Data Integrity Scan\        Data Integrity Scan for Crash ...
-\Microsoft\Windows\Defrag\                     ScheduledDefrag                  
-\Microsoft\Windows\Device Information\         Device                           
-\Microsoft\Windows\Device Information\         Device User                      
-\Microsoft\Windows\Device Setup\               Driver Recovery on Reboot        
-\Microsoft\Windows\Diagnosis\                  RecommendedTroubleshootingScanner
-\Microsoft\Windows\Diagnosis\                  Scheduled                        
-\Microsoft\Windows\Diagnosis\                  UnexpectedCodepath               
-\Microsoft\Windows\DirectX\                    DirectXDatabaseUpdater           
-\Microsoft\Windows\DirectX\                    DXGIAdapterCache                 
-\Microsoft\Windows\DiskCleanup\                SilentCleanup                    
-\Microsoft\Windows\DiskDiagnostic\             Microsoft-Windows-DiskDiagnost...
-\Microsoft\Windows\DiskDiagnostic\             Microsoft-Windows-DiskDiagnost...
-\Microsoft\Windows\DiskFootprint\              Diagnostics                      
-\Microsoft\Windows\DiskFootprint\              StorageSense                     
-\Microsoft\Windows\DUSM\                       dusmtask                         
-\Microsoft\Windows\EDP\                        EDP App Launch Task              
-\Microsoft\Windows\EDP\                        EDP Auth Task                    
-\Microsoft\Windows\EDP\                        EDP Inaccessible Credentials Task
-\Microsoft\Windows\EDP\                        StorageCardEncryption Task       
-\Microsoft\Windows\ExploitGuard\               ExploitGuard MDM policy Refresh  
-\Microsoft\Windows\Feedback\Siuf\              DmClient                         
-\Microsoft\Windows\Feedback\Siuf\              DmClientOnScenarioDownload       
-\Microsoft\Windows\FileHistory\                File History (maintenance mode)  
-\Microsoft\Windows\Flighting\FeatureConfig\    BootstrapUsageDataReporting      
-\Microsoft\Windows\Flighting\FeatureConfig\    GovernedFeatureUsageProcessing   
-\Microsoft\Windows\Flighting\FeatureConfig\    ReconcileConfigs                 
-\Microsoft\Windows\Flighting\FeatureConfig\    ReconcileFeatures                
-\Microsoft\Windows\Flighting\FeatureConfig\    SafeguardsReconciliation         
-\Microsoft\Windows\Flighting\FeatureConfig\    UsageDataFlushing                
-\Microsoft\Windows\Flighting\FeatureConfig\    UsageDataReceiver                
-\Microsoft\Windows\Flighting\FeatureConfig\    UsageDataReporting               
-\Microsoft\Windows\Flighting\OneSettings\      RefreshCache                     
-\Microsoft\Windows\Hotpatch\                   Monitoring                       
-\Microsoft\Windows\input\                      InputSettingsRestoreDataAvailable
-\Microsoft\Windows\input\                      LocalUserSyncDataAvailable       
-\Microsoft\Windows\input\                      MouseSyncDataAvailable           
-\Microsoft\Windows\input\                      PenSyncDataAvailable             
-\Microsoft\Windows\input\                      RemoteMouseSyncDataAvailable     
-\Microsoft\Windows\input\                      RemotePenSyncDataAvailable       
-\Microsoft\Windows\input\                      RemoteTouchpadSyncDataAvailable  
-\Microsoft\Windows\input\                      syncpensettings                  
-\Microsoft\Windows\input\                      TouchpadSyncDataAvailable        
-\Microsoft\Windows\InstallService\             RestoreDevice                    
-\Microsoft\Windows\InstallService\             ScanForUpdates                   
-\Microsoft\Windows\InstallService\             ScanForUpdatesAsUser             
-\Microsoft\Windows\InstallService\             WakeUpAndContinueUpdates         
-\Microsoft\Windows\InstallService\             WakeUpAndScanForUpdates          
-\Microsoft\Windows\International\              Synchronize Language Settings    
-\Microsoft\Windows\Kernel\                     La57Cleanup                      
-\Microsoft\Windows\LanguageComponentsInstal... Installation                     
-\Microsoft\Windows\LanguageComponentsInstal... ReconcileLanguageResources       
-\Microsoft\Windows\Location\                   WindowsActionDialog              
-\Microsoft\Windows\Maintenance\                WinSAT                           
-\Microsoft\Windows\Management\Autopilot\       DetectHardwareChange             
-\Microsoft\Windows\Management\Autopilot\       RemediateHardwareChange          
-\Microsoft\Windows\Management\Provisioning\    Cellular                         
-\Microsoft\Windows\Management\Provisioning\    Logon                            
-\Microsoft\Windows\Management\Provisioning\    MdmDiagnosticsCleanup            
-\Microsoft\Windows\Management\Provisioning\    Retry                            
-\Microsoft\Windows\Management\Provisioning\    RunOnReboot                      
-\Microsoft\Windows\Maps\                       MapsToastTask                    
-\Microsoft\Windows\Maps\                       MapsUpdateTask                   
-\Microsoft\Windows\MemoryDiagnostic\           AutomaticOfflineMemoryDiagnostic 
-\Microsoft\Windows\MemoryDiagnostic\           ProcessMemoryDiagnosticEvents    
-\Microsoft\Windows\MemoryDiagnostic\           RunFullMemoryDiagnostic          
-\Microsoft\Windows\MUI\                        LPRemove                         
-\Microsoft\Windows\Multimedia\                 SystemSoundsService              
-\Microsoft\Windows\Network Connectivity Sta... NcsiIdentifyUserProxies          
-\Microsoft\Windows\NlaSvc\                     WiFiTask                         
-\Microsoft\Windows\PCRPF\                      PCR Prediction Framework Firmw...
-\Microsoft\Windows\PerformanceTrace\           RequestTrace                     
-\Microsoft\Windows\PerformanceTrace\           ShowFeedbackToast                
-\Microsoft\Windows\PerformanceTrace\           WhesvcToast                      
-\Microsoft\Windows\Plug and Play\              Device Install Group Policy      
-\Microsoft\Windows\Plug and Play\              Device Install Reboot Required   
-\Microsoft\Windows\Plug and Play\              Sysprep Generalize Drivers       
-\Microsoft\Windows\Power Efficiency Diagnos... AnalyzeSystem                    
-\Microsoft\Windows\Printing\                   EduPrintProv                     
-\Microsoft\Windows\Printing\                   PrinterCleanupTask               
-\Microsoft\Windows\Printing\                   PrintJobCleanupTask              
-\Microsoft\Windows\RecoveryEnvironment\        VerifyWinRE                      
-\Microsoft\Windows\ReFsDedupSvc\               Initialization                   
-\Microsoft\Windows\Registry\                   RegIdleBackup                    
-\Microsoft\Windows\Servicing\                  OOBEFodSetup                     
-\Microsoft\Windows\Servicing\                  StartComponentCleanup            
-\Microsoft\Windows\Setup\                      PITRTask                         
-\Microsoft\Windows\Setup\                      SetupRecoveryDataTask            
-\Microsoft\Windows\SharedPC\                   Account Cleanup                  
-\Microsoft\Windows\Shell\                      CreateObjectTask                 
-\Microsoft\Windows\Shell\                      FamilySafetyMonitor              
-\Microsoft\Windows\Shell\                      FamilySafetyRefreshTask          
-\Microsoft\Windows\Shell\                      IndexerAutomaticMaintenance      
-\Microsoft\Windows\Shell\                      ThemesSyncedImageDownload        
-\Microsoft\Windows\Shell\                      UpdateUserPictureTask            
-\Microsoft\Windows\Shell\                      UpdateUserPictureTaskContained   
-\Microsoft\Windows\SoftwareProtectionPlatform\ SvcRestartTaskLogon              
-\Microsoft\Windows\SpacePort\                  SpaceAgentTask                   
-\Microsoft\Windows\SpacePort\                  SpaceManagerTask                 
-\Microsoft\Windows\StateRepository\            MaintenanceTasks                 
-\Microsoft\Windows\Storage Tiers Management\   Storage Tiers Management Initi...
-\Microsoft\Windows\Storage Tiers Management\   Storage Tiers Optimization       
-\Microsoft\Windows\Subscription\               EnableLicenseAcquisition         
-\Microsoft\Windows\Subscription\               LicenseAcquisition               
-\Microsoft\Windows\Sustainability\             PowerGridForecastTask            
-\Microsoft\Windows\Sustainability\             SustainabilityTelemetry          
-\Microsoft\Windows\Sysmain\                    HybridDriveCachePrepopulate      
-\Microsoft\Windows\Sysmain\                    HybridDriveCacheRebalance        
-\Microsoft\Windows\Sysmain\                    ResPriStaticDbSync               
-\Microsoft\Windows\Sysmain\                    WsSwapAssessmentTask             
-\Microsoft\Windows\SystemRestore\              SR                               
-\Microsoft\Windows\Task Manager\               Interactive                      
-\Microsoft\Windows\TextServicesFramework\      MsCtfMonitor                     
-\Microsoft\Windows\Time Synchronization\       ForceSynchronizeTime             
-\Microsoft\Windows\Time Synchronization\       SynchronizeTime                  
-\Microsoft\Windows\Time Zone\                  SynchronizeTimeZone              
-\Microsoft\Windows\UPnP\                       UPnPHostConfig                   
-\Microsoft\Windows\USB\                        Usb-Notifications                
-\Microsoft\Windows\WCM\                        WiFiTask                         
-\Microsoft\Windows\WDI\                        ResolutionHost                   
-\Microsoft\Windows\Windows Defender\           Windows Defender Cache Mainten...
-\Microsoft\Windows\Windows Defender\           Windows Defender Cleanup         
-\Microsoft\Windows\Windows Defender\           Windows Defender Scheduled Scan  
-\Microsoft\Windows\Windows Defender\           Windows Defender Verification    
-\Microsoft\Windows\Windows Error Reporting\    QueueReporting                   
-\Microsoft\Windows\Windows Filtering Platform\ BfeOnServiceStartTypeChange      
-\Microsoft\Windows\Windows Media Sharing\      UpdateLibrary                    
-\Microsoft\Windows\WindowsColorSystem\         Calibration Loader               
-\Microsoft\Windows\WindowsUpdate\              Scheduled Start                  
-\Microsoft\Windows\Wininet\                    CacheTask                        
-\Microsoft\Windows\WlanSvc\                    CDSSync                          
-\Microsoft\Windows\WlanSvc\                    MoProfileManagement              
-\Microsoft\Windows\Work Folders\               Work Folders Logon Synchroniza...
-\Microsoft\Windows\Work Folders\               Work Folders Maintenance Work    
-\Microsoft\Windows\Workplace Join\             Automatic-Device-Join            
-\Microsoft\Windows\Workplace Join\             Device-Sync                      
-\Microsoft\Windows\Workplace Join\             Recovery-Check                   
-\Microsoft\Windows\WwanSvc\                    NotificationTask                 
-\Microsoft\Windows\WwanSvc\                    OobeDiscovery                    
-\Microsoft\XblGameSave\                        XblGameSaveTask                  
-\SoftLanding\S-1-5-21-2321220143-3660816531... SoftLandingCreativeManagementTask
-\SoftLanding\S-1-5-21-2321220143-3660816531... SoftLandingDeferralTask-{62f03...
-\SoftLanding\S-1-5-21-2321220143-3660816531... SoftLandingTriggerTask-1280000...
+TaskPath                                       TaskName          
+--------                                       --------          
+\                                              Launch Adobe CC...
+\                                              OneDrive Per-Ma...
+\                                              OneDrive Report...
+\                                              OneDrive Startu...
+\                                              ZoomUpdateTaskU...
+\Google\                                       Quick Share Rel...
+\Lenovo\                                       LenovoNowLauncher 
+\Lenovo\                                       LenovoNowQuarte...
+\Lenovo\                                       LenovoNowTask     
+\Lenovo\UDC\                                   Lenovo UDC Diag...
+\Microsoft\Office\                             Office Automati...
+\Microsoft\Office\                             Office ClickToR...
+\Microsoft\Office\                             Office Feature ...
+\Microsoft\Office\                             Office Feature ...
+\Microsoft\Office\                             Office Performa...
+\Microsoft\Windows\.NET Framework\             .NET Framework ...
+\Microsoft\Windows\.NET Framework\             .NET Framework ...
+\Microsoft\Windows\.NET Framework\             .NET Framework ...
+\Microsoft\Windows\.NET Framework\             .NET Framework ...
+\Microsoft\Windows\AccountHealth\              RecoverabilityT...
+\Microsoft\Windows\Active Directory Rights ... AD RMS Rights P...
+\Microsoft\Windows\Active Directory Rights ... AD RMS Rights P...
+\Microsoft\Windows\AppID\                      PolicyConverter   
+\Microsoft\Windows\AppID\                      VerifiedPublish...
+\Microsoft\Windows\Application Experience\     MareBackup        
+\Microsoft\Windows\Application Experience\     Microsoft Compa...
+\Microsoft\Windows\Application Experience\     PcaPatchDbTask    
+\Microsoft\Windows\Application Experience\     SdbinstMergeDbTask
+\Microsoft\Windows\Application Experience\     StartupAppTask    
+\Microsoft\Windows\ApplicationData\            appuriverifierd...
+\Microsoft\Windows\ApplicationData\            appuriverifieri...
+\Microsoft\Windows\ApplicationData\            CleanupTemporar...
+\Microsoft\Windows\ApplicationData\            DsSvcCleanup      
+\Microsoft\Windows\AppListBackup\              Backup            
+\Microsoft\Windows\AppListBackup\              BackupNonMainte...
+\Microsoft\Windows\AppxDeploymentClient\       Pre-staged app ...
+\Microsoft\Windows\Autochk\                    Proxy             
+\Microsoft\Windows\BitLocker\                  BitLocker Encry...
+\Microsoft\Windows\BitLocker\                  BitLocker MDM p...
+\Microsoft\Windows\Bluetooth\                  UninstallDevice...
+\Microsoft\Windows\BrokerInfrastructure\       BgTaskRegistrat...
+\Microsoft\Windows\capabilityaccessmanager\    maintenancetasks  
+\Microsoft\Windows\CertificateServicesClient\  UserTask          
+\Microsoft\Windows\CertificateServicesClient\  UserTask-Roam     
+\Microsoft\Windows\Chkdsk\                     ProactiveScan     
+\Microsoft\Windows\Chkdsk\                     SyspartRepair     
+\Microsoft\Windows\CloudExperienceHost\        CreateObjectTask  
+\Microsoft\Windows\CloudRestore\               Backup            
+\Microsoft\Windows\CloudRestore\               Restore           
+\Microsoft\Windows\ConsentUX\UnifiedConsent\   UnifiedConsentS...
+\Microsoft\Windows\Customer Experience Impr... Consolidator      
+\Microsoft\Windows\Customer Experience Impr... UsbCeip           
+\Microsoft\Windows\Data Integrity Scan\        Data Integrity ...
+\Microsoft\Windows\Data Integrity Scan\        Data Integrity ...
+\Microsoft\Windows\Data Integrity Scan\        Data Integrity ...
+\Microsoft\Windows\Defrag\                     ScheduledDefrag   
+\Microsoft\Windows\Device Information\         Device            
+\Microsoft\Windows\Device Information\         Device User       
+\Microsoft\Windows\Device Setup\               Driver Recovery...
+\Microsoft\Windows\Diagnosis\                  RecommendedTrou...
+\Microsoft\Windows\Diagnosis\                  Scheduled         
+\Microsoft\Windows\Diagnosis\                  UnexpectedCodepath
+\Microsoft\Windows\DirectX\                    DirectXDatabase...
+\Microsoft\Windows\DirectX\                    DXGIAdapterCache  
+\Microsoft\Windows\DiskCleanup\                SilentCleanup     
+\Microsoft\Windows\DiskDiagnostic\             Microsoft-Windo...
+\Microsoft\Windows\DiskDiagnostic\             Microsoft-Windo...
+\Microsoft\Windows\DiskFootprint\              Diagnostics       
+\Microsoft\Windows\DiskFootprint\              StorageSense      
+\Microsoft\Windows\DUSM\                       dusmtask          
+\Microsoft\Windows\EDP\                        EDP App Launch ...
+\Microsoft\Windows\EDP\                        EDP Auth Task     
+\Microsoft\Windows\EDP\                        EDP Inaccessibl...
+\Microsoft\Windows\EDP\                        StorageCardEncr...
+\Microsoft\Windows\ExploitGuard\               ExploitGuard MD...
+\Microsoft\Windows\Feedback\Siuf\              DmClient          
+\Microsoft\Windows\Feedback\Siuf\              DmClientOnScena...
+\Microsoft\Windows\FileHistory\                File History (m...
+\Microsoft\Windows\Flighting\FeatureConfig\    BootstrapUsageD...
+\Microsoft\Windows\Flighting\FeatureConfig\    GovernedFeature...
+\Microsoft\Windows\Flighting\FeatureConfig\    ReconcileConfigs  
+\Microsoft\Windows\Flighting\FeatureConfig\    ReconcileFeatures 
+\Microsoft\Windows\Flighting\FeatureConfig\    SafeguardsRecon...
+\Microsoft\Windows\Flighting\FeatureConfig\    UsageDataFlushing 
+\Microsoft\Windows\Flighting\FeatureConfig\    UsageDataReceiver 
+\Microsoft\Windows\Flighting\FeatureConfig\    UsageDataReporting
+\Microsoft\Windows\Flighting\OneSettings\      RefreshCache      
+\Microsoft\Windows\Hotpatch\                   Monitoring        
+\Microsoft\Windows\input\                      InputSettingsRe...
+\Microsoft\Windows\input\                      LocalUserSyncDa...
+\Microsoft\Windows\input\                      MouseSyncDataAv...
+\Microsoft\Windows\input\                      PenSyncDataAvai...
+\Microsoft\Windows\input\                      RemoteMouseSync...
+\Microsoft\Windows\input\                      RemotePenSyncDa...
+\Microsoft\Windows\input\                      RemoteTouchpadS...
+\Microsoft\Windows\input\                      syncpensettings   
+\Microsoft\Windows\input\                      TouchpadSyncDat...
+\Microsoft\Windows\InstallService\             RestoreDevice     
+\Microsoft\Windows\InstallService\             ScanForUpdates    
+\Microsoft\Windows\InstallService\             ScanForUpdatesA...
+\Microsoft\Windows\InstallService\             WakeUpAndContin...
+\Microsoft\Windows\InstallService\             WakeUpAndScanFo...
+\Microsoft\Windows\International\              Synchronize Lan...
+\Microsoft\Windows\Kernel\                     La57Cleanup       
+\Microsoft\Windows\LanguageComponentsInstal... Installation      
+\Microsoft\Windows\LanguageComponentsInstal... ReconcileLangua...
+\Microsoft\Windows\Location\                   WindowsActionDi...
+\Microsoft\Windows\Maintenance\                WinSAT            
+\Microsoft\Windows\Management\Autopilot\       DetectHardwareC...
+\Microsoft\Windows\Management\Autopilot\       RemediateHardwa...
+\Microsoft\Windows\Management\Provisioning\    Cellular          
+\Microsoft\Windows\Management\Provisioning\    Logon             
+\Microsoft\Windows\Management\Provisioning\    MdmDiagnosticsC...
+\Microsoft\Windows\Management\Provisioning\    Retry             
+\Microsoft\Windows\Management\Provisioning\    RunOnReboot       
+\Microsoft\Windows\Maps\                       MapsToastTask     
+\Microsoft\Windows\Maps\                       MapsUpdateTask    
+\Microsoft\Windows\MemoryDiagnostic\           AutomaticOfflin...
+\Microsoft\Windows\MemoryDiagnostic\           ProcessMemoryDi...
+\Microsoft\Windows\MemoryDiagnostic\           RunFullMemoryDi...
+\Microsoft\Windows\MUI\                        LPRemove          
+\Microsoft\Windows\Multimedia\                 SystemSoundsSer...
+\Microsoft\Windows\Network Connectivity Sta... NcsiIdentifyUse...
+\Microsoft\Windows\NlaSvc\                     WiFiTask          
+\Microsoft\Windows\PCRPF\                      PCR Prediction ...
+\Microsoft\Windows\PerformanceTrace\           RequestTrace      
+\Microsoft\Windows\PerformanceTrace\           ShowFeedbackToast 
+\Microsoft\Windows\PerformanceTrace\           WhesvcToast       
+\Microsoft\Windows\Plug and Play\              Device Install ...
+\Microsoft\Windows\Plug and Play\              Device Install ...
+\Microsoft\Windows\Plug and Play\              Sysprep General...
+\Microsoft\Windows\Power Efficiency Diagnos... AnalyzeSystem     
+\Microsoft\Windows\Printing\                   EduPrintProv      
+\Microsoft\Windows\Printing\                   PrinterCleanupTask
+\Microsoft\Windows\Printing\                   PrintJobCleanup...
+\Microsoft\Windows\RecoveryEnvironment\        VerifyWinRE       
+\Microsoft\Windows\ReFsDedupSvc\               Initialization    
+\Microsoft\Windows\Registry\                   RegIdleBackup     
+\Microsoft\Windows\Servicing\                  OOBEFodSetup      
+\Microsoft\Windows\Servicing\                  StartComponentC...
+\Microsoft\Windows\Setup\                      PITRTask          
+\Microsoft\Windows\Setup\                      SetupRecoveryDa...
+\Microsoft\Windows\SharedPC\                   Account Cleanup   
+\Microsoft\Windows\Shell\                      CreateObjectTask  
+\Microsoft\Windows\Shell\                      FamilySafetyMon...
+\Microsoft\Windows\Shell\                      FamilySafetyRef...
+\Microsoft\Windows\Shell\                      IndexerAutomati...
+\Microsoft\Windows\Shell\                      ThemesSyncedIma...
+\Microsoft\Windows\Shell\                      UpdateUserPictu...
+\Microsoft\Windows\Shell\                      UpdateUserPictu...
+\Microsoft\Windows\SoftwareProtectionPlatform\ SvcRestartTaskL...
+\Microsoft\Windows\SpacePort\                  SpaceAgentTask    
+\Microsoft\Windows\SpacePort\                  SpaceManagerTask  
+\Microsoft\Windows\StateRepository\            MaintenanceTasks  
+\Microsoft\Windows\Storage Tiers Management\   Storage Tiers M...
+\Microsoft\Windows\Storage Tiers Management\   Storage Tiers O...
+\Microsoft\Windows\Subscription\               EnableLicenseAc...
+\Microsoft\Windows\Subscription\               LicenseAcquisition
+\Microsoft\Windows\Sustainability\             PowerGridForeca...
+\Microsoft\Windows\Sustainability\             SustainabilityT...
+\Microsoft\Windows\Sysmain\                    HybridDriveCach...
+\Microsoft\Windows\Sysmain\                    HybridDriveCach...
+\Microsoft\Windows\Sysmain\                    ResPriStaticDbSync
+\Microsoft\Windows\Sysmain\                    WsSwapAssessmen...
+\Microsoft\Windows\SystemRestore\              SR                
+\Microsoft\Windows\Task Manager\               Interactive       
+\Microsoft\Windows\TextServicesFramework\      MsCtfMonitor      
+\Microsoft\Windows\Time Synchronization\       ForceSynchroniz...
+\Microsoft\Windows\Time Synchronization\       SynchronizeTime   
+\Microsoft\Windows\Time Zone\                  SynchronizeTime...
+\Microsoft\Windows\UPnP\                       UPnPHostConfig    
+\Microsoft\Windows\USB\                        Usb-Notifications 
+\Microsoft\Windows\WCM\                        WiFiTask          
+\Microsoft\Windows\WDI\                        ResolutionHost    
+\Microsoft\Windows\Windows Defender\           Windows Defende...
+\Microsoft\Windows\Windows Defender\           Windows Defende...
+\Microsoft\Windows\Windows Defender\           Windows Defende...
+\Microsoft\Windows\Windows Defender\           Windows Defende...
+\Microsoft\Windows\Windows Error Reporting\    QueueReporting    
+\Microsoft\Windows\Windows Filtering Platform\ BfeOnServiceSta...
+\Microsoft\Windows\Windows Media Sharing\      UpdateLibrary     
+\Microsoft\Windows\WindowsColorSystem\         Calibration Loader
+\Microsoft\Windows\WindowsUpdate\              Scheduled Start   
+\Microsoft\Windows\Wininet\                    CacheTask         
+\Microsoft\Windows\WlanSvc\                    CDSSync           
+\Microsoft\Windows\WlanSvc\                    MoProfileManage...
+\Microsoft\Windows\Work Folders\               Work Folders Lo...
+\Microsoft\Windows\Work Folders\               Work Folders Ma...
+\Microsoft\Windows\Workplace Join\             Automatic-Devic...
+\Microsoft\Windows\Workplace Join\             Device-Sync       
+\Microsoft\Windows\Workplace Join\             Recovery-Check    
+\Microsoft\Windows\WwanSvc\                    NotificationTask  
+\Microsoft\Windows\WwanSvc\                    OobeDiscovery     
+\Microsoft\XblGameSave\                        XblGameSaveTask   
+\SoftLanding\S-1-5-21-2321220143-3660816531... SoftLandingCrea...
+\SoftLanding\S-1-5-21-2321220143-3660816531... SoftLandingDefe...
+\SoftLanding\S-1-5-21-2321220143-3660816531... SoftLandingTrig...
 
 
 ==== SHARED FOLDERS ====
