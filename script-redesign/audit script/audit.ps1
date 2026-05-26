@@ -27,7 +27,7 @@ $outputFile = Join-Path $baseShare "$hostname.txt"
 # ================= SYSTEM =================
 
 "==== SYSTEM INFO ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-ComputerInfo | Out-File $outputFile -Append -Encoding UTF8
+Get-ComputerInfo | Format-List | Out-String -Width 300 | Out-File $outputFile -Append -Encoding UTF8
 
 # ================= ACTIVATION STATUS =================
 
@@ -308,6 +308,30 @@ Get-NetIPConfiguration | Out-File $outputFile -Append -Encoding UTF8
 
 "==== ACTIVE CONNECTIONS ====" | Out-File $outputFile -Append -Encoding UTF8
 Get-NetTCPConnection | Out-File $outputFile -Append -Encoding UTF8
+
+"==== WIFI PROFILES ====" | Out-File $outputFile -Append -Encoding UTF8
+try {
+    netsh wlan show profiles 2>&1 | Out-File $outputFile -Append -Encoding UTF8
+}
+catch {
+    "Error retrieving WiFi profiles: $_" | Out-File $outputFile -Append -Encoding UTF8
+}
+
+"==== NETWORK CONNECTION PROFILES ====" | Out-File $outputFile -Append -Encoding UTF8
+try {
+    Get-NetConnectionProfile | Format-Table Name, InterfaceAlias, NetworkCategory, IPv4Connectivity 2>&1 | Out-File $outputFile -Append -Encoding UTF8
+}
+catch {
+    "Error retrieving connection profiles: $_" | Out-File $outputFile -Append -Encoding UTF8
+}
+
+"==== ACTIVE NETWORK ADAPTERS ====" | Out-File $outputFile -Append -Encoding UTF8
+try {
+    Get-NetAdapter | Where-Object { $_.Status -eq "Up" } | Format-Table Name, InterfaceDescription, Status, LinkSpeed, MacAddress 2>&1 | Out-File $outputFile -Append -Encoding UTF8
+}
+catch {
+    "Error retrieving active network adapters: $_" | Out-File $outputFile -Append -Encoding UTF8
+}
 
 # ================= SERVICES =================
 

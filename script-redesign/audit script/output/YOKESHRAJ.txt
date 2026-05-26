@@ -1,55 +1,28 @@
 ﻿==== VULNERABILITY AUDIT START ====
 Hostname: YOKESHRAJ
-Date: 05/26/2026 14:41:04
+Date: 05/26/2026 15:49:03
 ==== SYSTEM INFO ====
 
 
-WindowsBuildLabEx                                       : 26100.1
-                                                          .amd64f
-                                                          re.ge_r
-                                                          elease.
-                                                          240331-
-                                                          1435
+WindowsBuildLabEx                                       : 26100.1.amd64fre.ge_release.240331-1435
 WindowsCurrentVersion                                   : 6.3
 WindowsEditionId                                        : Core
 WindowsInstallationType                                 : Client
-WindowsInstallDateFromRegistry                          : 03-08-2
-                                                          024 01:
-                                                          11:21
-WindowsProductId                                        : 00342-2
-                                                          2365-46
-                                                          287-AAO
-                                                          EM
-WindowsProductName                                      : Windows
-                                                           10 
-                                                          Home
+WindowsInstallDateFromRegistry                          : 03-08-2024 01:11:21
+WindowsProductId                                        : 00342-22365-46287-AAOEM
+WindowsProductName                                      : Windows 10 Home
 WindowsRegisteredOrganization                           : 
-WindowsRegisteredOwner                                  : sayokes
-                                                          h@outlo
-                                                          ok.com
-WindowsSystemRoot                                       : C:\Wind
-                                                          ows
+WindowsRegisteredOwner                                  : sayokesh@outlook.com
+WindowsSystemRoot                                       : C:\Windows
 WindowsVersion                                          : 2009
 OSDisplayVersion                                        : 25H2
-BiosCharacteristics                                     : {0, 1, 
-                                                          7, 
-                                                          8...}
-BiosBIOSVersion                                         : {LENOVO
-                                                           - 3, K
-                                                          YCN40WW
-                                                          , Phoen
-                                                          ix Tech
-                                                          nologie
-                                                          s Ltd. 
-                                                          - 12345
-                                                          678}
+BiosCharacteristics                                     : {0, 1, 7, 8...}
+BiosBIOSVersion                                         : {LENOVO - 3, KYCN40WW, Phoenix Technologies Ltd. - 12345678}
 BiosBuildNumber                                         : 
-BiosCaption                                             : KYCN40W
-                                                          W
+BiosCaption                                             : KYCN40WW
 BiosCodeSet                                             : 
 BiosCurrentLanguage                                     : en-US
-BiosDescription                                         : KYCN40W
-                                                          W
+BiosDescription                                         : KYCN40WW
 BiosEmbeddedControllerMajorVersion                      : 1
 BiosEmbeddedControllerMinorVersion                      : 32
 BiosFirmwareType                                        : Uefi
@@ -57,24 +30,14 @@ BiosIdentificationCode                                  :
 BiosInstallableLanguages                                : 6
 BiosInstallDate                                         : 
 BiosLanguageEdition                                     : 
-BiosListOfLanguages                                     : {en-US,
-                                                           
-                                                          fr-FR, 
-                                                          ja-JP, 
-                                                          ko-KR..
-                                                          .}
+BiosListOfLanguages                                     : {en-US, fr-FR, ja-JP, ko-KR...}
 BiosManufacturer                                        : LENOVO
-BiosName                                                : KYCN40W
-                                                          W
+BiosName                                                : KYCN40WW
 BiosOtherTargetOS                                       : 
 BiosPrimaryBIOS                                         : True
-BiosReleaseDate                                         : 02-09-2
-                                                          025 05:
-                                                          30:00
-BiosSeralNumber                                         : PF55513
-                                                          Y
-BiosSMBIOSBIOSVersion                                   : KYCN40W
-                                                          W
+BiosReleaseDate                                         : 02-09-2025 05:30:00
+BiosSeralNumber                                         : PF55513Y
+BiosSMBIOSBIOSVersion                                   : KYCN40WW
 BiosSMBIOSMajorVersion                                  : 3
 BiosSMBIOSMinorVersion                                  : 3
 BiosSMBIOSPresent                                       : True
@@ -83,172 +46,88 @@ BiosStatus                                              : OK
 BiosSystemBiosMajorVersion                              : 1
 BiosSystemBiosMinorVersion                              : 40
 BiosTargetOperatingSystem                               : 0
-BiosVersion                                             : LENOVO 
-                                                          - 3
-CsAdminPasswordStatus                                   : Disable
-                                                          d
+BiosVersion                                             : LENOVO - 3
+CsAdminPasswordStatus                                   : Disabled
 CsAutomaticManagedPagefile                              : True
 CsAutomaticResetBootOption                              : True
 CsAutomaticResetCapability                              : True
 CsBootOptionOnLimit                                     : 
 CsBootOptionOnWatchDog                                  : 
 CsBootROMSupported                                      : True
-CsBootStatus                                            : {0, 0, 
-                                                          0, 
-                                                          222...}
-CsBootupState                                           : Normal 
-                                                          boot
-CsCaption                                               : YOKESHR
-                                                          AJ
+CsBootStatus                                            : {0, 0, 0, 222...}
+CsBootupState                                           : Normal boot
+CsCaption                                               : YOKESHRAJ
 CsChassisBootupState                                    : Safe
 CsChassisSKUNumber                                      : 
 CsCurrentTimeZone                                       : 330
 CsDaylightInEffect                                      : 
-CsDescription                                           : AT/AT C
-                                                          OMPATIB
-                                                          LE
-CsDNSHostName                                           : Yokeshr
-                                                          aj
-CsDomain                                                : WORKGRO
-                                                          UP
-CsDomainRole                                            : Standal
-                                                          oneWork
-                                                          station
+CsDescription                                           : AT/AT COMPATIBLE
+CsDNSHostName                                           : Yokeshraj
+CsDomain                                                : WORKGROUP
+CsDomainRole                                            : StandaloneWorkstation
 CsEnableDaylightSavingsTime                             : True
-CsFrontPanelResetStatus                                 : Disable
-                                                          d
+CsFrontPanelResetStatus                                 : Disabled
 CsHypervisorPresent                                     : True
 CsInfraredSupported                                     : False
 CsInitialLoadInfo                                       : 
 CsInstallDate                                           : 
-CsKeyboardPasswordStatus                                : Disable
-                                                          d
+CsKeyboardPasswordStatus                                : Disabled
 CsLastLoadInfo                                          : 
 CsManufacturer                                          : LENOVO
 CsModel                                                 : 82XL
-CsName                                                  : YOKESHR
-                                                          AJ
-CsNetworkAdapters                                       : {Wi-Fi,
-                                                           Blueto
-                                                          oth Net
-                                                          work Co
-                                                          nnectio
-                                                          n, Ethe
-                                                          rnet 
-                                                          2, Tail
-                                                          scale}
+CsName                                                  : YOKESHRAJ
+CsNetworkAdapters                                       : {Wi-Fi, Bluetooth Network Connection, Ethernet 2, Tailscale}
 CsNetworkServerModeEnabled                              : True
 CsNumberOfLogicalProcessors                             : 16
 CsNumberOfProcessors                                    : 1
-CsProcessors                                            : {AMD 
-                                                          Ryzen 
-                                                          7 
-                                                          7730U 
-                                                          with 
-                                                          Radeon 
-                                                          Graphic
-                                                          s      
-                                                             }
-CsOEMStringArray                                        : {Modern
-                                                           Preloa
-                                                          d}
+CsProcessors                                            : {AMD Ryzen 7 7730U with Radeon Graphics         }
+CsOEMStringArray                                        : {Modern Preload}
 CsPartOfDomain                                          : False
 CsPauseAfterReset                                       : -1
 CsPCSystemType                                          : Mobile
 CsPCSystemTypeEx                                        : Mobile
 CsPowerManagementCapabilities                           : 
 CsPowerManagementSupported                              : 
-CsPowerOnPasswordStatus                                 : Disable
-                                                          d
+CsPowerOnPasswordStatus                                 : Disabled
 CsPowerState                                            : Unknown
 CsPowerSupplyState                                      : Safe
 CsPrimaryOwnerContact                                   : 
-CsPrimaryOwnerName                                      : sayokes
-                                                          h@outlo
-                                                          ok.com
+CsPrimaryOwnerName                                      : sayokesh@outlook.com
 CsResetCapability                                       : Other
 CsResetCount                                            : -1
 CsResetLimit                                            : -1
-CsRoles                                                 : {LM_Wor
-                                                          kstatio
-                                                          n, LM_S
-                                                          erver, 
-                                                          NT}
+CsRoles                                                 : {LM_Workstation, LM_Server, NT}
 CsStatus                                                : OK
 CsSupportContactDescription                             : 
-CsSystemFamily                                          : IdeaPad
-                                                           Slim 
-                                                          3 
-                                                          14ABR8
-CsSystemSKUNumber                                       : LENOVO_
-                                                          MT_82XL
-                                                          _BU_ide
-                                                          a_FM_Id
-                                                          eaPad 
-                                                          Slim 3 
-                                                          14ABR8
-CsSystemType                                            : x64-bas
-                                                          ed PC
+CsSystemFamily                                          : IdeaPad Slim 3 14ABR8
+CsSystemSKUNumber                                       : LENOVO_MT_82XL_BU_idea_FM_IdeaPad Slim 3 14ABR8
+CsSystemType                                            : x64-based PC
 CsThermalState                                          : Other
-CsTotalPhysicalMemory                                   : 1486185
-                                                          2672
-CsPhyicallyInstalledMemory                              : 1677721
-                                                          6
-CsUserName                                              : YOKESHR
-                                                          AJ\sayo
-                                                          k
-CsWakeUpType                                            : PowerSw
-                                                          itch
-CsWorkgroup                                             : WORKGRO
-                                                          UP
-OsName                                                  : Microso
-                                                          ft Wind
-                                                          ows 11 
-                                                          Home
+CsTotalPhysicalMemory                                   : 14861852672
+CsPhyicallyInstalledMemory                              : 16777216
+CsUserName                                              : YOKESHRAJ\sayok
+CsWakeUpType                                            : PowerSwitch
+CsWorkgroup                                             : WORKGROUP
+OsName                                                  : Microsoft Windows 11 Home
 OsType                                                  : WINNT
-OsOperatingSystemSKU                                    : Windows
-                                                          Home
-OsVersion                                               : 10.0.26
-                                                          200
+OsOperatingSystemSKU                                    : WindowsHome
+OsVersion                                               : 10.0.26200
 OsCSDVersion                                            : 
 OsBuildNumber                                           : 26200
-OsHotFixes                                              : {KB5087
-                                                          051, KB
-                                                          5054156
-                                                          , KB508
-                                                          9549, K
-                                                          B509276
-                                                          2}
-OsBootDevice                                            : \Device
-                                                          \Harddi
-                                                          skVolum
-                                                          e1
-OsSystemDevice                                          : \Device
-                                                          \Harddi
-                                                          skVolum
-                                                          e3
-OsSystemDirectory                                       : C:\Wind
-                                                          ows\sys
-                                                          tem32
+OsHotFixes                                              : {KB5087051, KB5054156, KB5089549, KB5092762}
+OsBootDevice                                            : \Device\HarddiskVolume1
+OsSystemDevice                                          : \Device\HarddiskVolume3
+OsSystemDirectory                                       : C:\Windows\system32
 OsSystemDrive                                           : C:
-OsWindowsDirectory                                      : C:\Wind
-                                                          ows
+OsWindowsDirectory                                      : C:\Windows
 OsCountryCode                                           : 1
 OsCurrentTimeZone                                       : 330
 OsLocaleID                                              : 0409
 OsLocale                                                : en-US
-OsLocalDateTime                                         : 26-05-2
-                                                          026 14:
-                                                          41:04
-OsLastBootUpTime                                        : 25-05-2
-                                                          026 11:
-                                                          57:02
-OsUptime                                                : 1.02:44
-                                                          :02.471
-                                                          6181
-OsBuildType                                             : Multipr
-                                                          ocessor
-                                                           Free
+OsLocalDateTime                                         : 26-05-2026 15:49:03
+OsLastBootUpTime                                        : 25-05-2026 11:57:02
+OsUptime                                                : 1.03:52:01.2503420
+OsBuildType                                             : Multiprocessor Free
 OsCodeSet                                               : 1252
 OsDataExecutionPreventionAvailable                      : True
 OsDataExecutionPrevention32BitApplications              : True
@@ -258,84 +137,43 @@ OsDebug                                                 : False
 OsDistributed                                           : False
 OsEncryptionLevel                                       : 256
 OsForegroundApplicationBoost                            : Maximum
-OsTotalVisibleMemorySize                                : 1451352
-                                                          8
-OsFreePhysicalMemory                                    : 3296540
-OsTotalVirtualMemorySize                                : 2709644
-                                                          0
-OsFreeVirtualMemory                                     : 6287484
-OsInUseVirtualMemory                                    : 2080895
-                                                          6
+OsTotalVisibleMemorySize                                : 14513528
+OsFreePhysicalMemory                                    : 2094488
+OsTotalVirtualMemorySize                                : 27096440
+OsFreeVirtualMemory                                     : 3402444
+OsInUseVirtualMemory                                    : 23693996
 OsTotalSwapSpaceSize                                    : 
-OsSizeStoredInPagingFiles                               : 1258291
-                                                          2
-OsFreeSpaceInPagingFiles                                : 1112834
-                                                          0
-OsPagingFiles                                           : {C:\pag
-                                                          efile.s
-                                                          ys}
-OsHardwareAbstractionLayer                              : 10.0.26
-                                                          100.1
-OsInstallDate                                           : 03-08-2
-                                                          024 06:
-                                                          41:21
-OsManufacturer                                          : Microso
-                                                          ft Corp
-                                                          oration
-OsMaxNumberOfProcesses                                  : 4294967
-                                                          295
-OsMaxProcessMemorySize                                  : 1374389
-                                                          53344
+OsSizeStoredInPagingFiles                               : 12582912
+OsFreeSpaceInPagingFiles                                : 11141424
+OsPagingFiles                                           : {C:\pagefile.sys}
+OsHardwareAbstractionLayer                              : 10.0.26100.1
+OsInstallDate                                           : 03-08-2024 06:41:21
+OsManufacturer                                          : Microsoft Corporation
+OsMaxNumberOfProcesses                                  : 4294967295
+OsMaxProcessMemorySize                                  : 137438953344
 OsMuiLanguages                                          : {en-US}
 OsNumberOfLicensedUsers                                 : 
-OsNumberOfProcesses                                     : 346
+OsNumberOfProcesses                                     : 375
 OsNumberOfUsers                                         : 2
 OsOrganization                                          : 
 OsArchitecture                                          : 64-bit
 OsLanguage                                              : en-US
-OsProductSuites                                         : {Termin
-                                                          alServi
-                                                          cesSing
-                                                          leSessi
-                                                          on, Hom
-                                                          eEditio
-                                                          n}
+OsProductSuites                                         : {TerminalServicesSingleSession, HomeEdition}
 OsOtherTypeDescription                                  : 
 OsPAEEnabled                                            : 
 OsPortableOperatingSystem                               : False
 OsPrimary                                               : True
-OsProductType                                           : WorkSta
-                                                          tion
-OsRegisteredUser                                        : sayokes
-                                                          h@outlo
-                                                          ok.com
-OsSerialNumber                                          : 00342-2
-                                                          2365-46
-                                                          287-AAO
-                                                          EM
+OsProductType                                           : WorkStation
+OsRegisteredUser                                        : sayokesh@outlook.com
+OsSerialNumber                                          : 00342-22365-46287-AAOEM
 OsServicePackMajorVersion                               : 0
 OsServicePackMinorVersion                               : 0
 OsStatus                                                : OK
-OsSuites                                                : {Termin
-                                                          alServi
-                                                          ces, Te
-                                                          rminalS
-                                                          ervices
-                                                          SingleS
-                                                          ession,
-                                                           HomeEd
-                                                          ition}
+OsSuites                                                : {TerminalServices, TerminalServicesSingleSession, HomeEdition}
 OsServerLevel                                           : 
 KeyboardLayout                                          : en-IN
-TimeZone                                                : (UTC+05
-                                                          :30) Ch
-                                                          ennai, 
-                                                          Kolkata
-                                                          , Mumba
-                                                          i, New 
-                                                          Delhi
-LogonServer                                             : \\YOKES
-                                                          HRAJ
+TimeZone                                                : (UTC+05:30) Chennai, Kolkata, Mumbai, New Delhi
+LogonServer                                             : \\YOKESHRAJ
 PowerPlatformRole                                       : Mobile
 HyperVisorPresent                                       : True
 HyperVRequirementDataExecutionPreventionAvailable       : 
@@ -343,33 +181,13 @@ HyperVRequirementSecondLevelAddressTranslation          :
 HyperVRequirementVirtualizationFirmwareEnabled          : 
 HyperVRequirementVMMonitorModeExtensions                : 
 DeviceGuardSmartStatus                                  : Off
-DeviceGuardRequiredSecurityProperties                   : {BaseVi
-                                                          rtualiz
-                                                          ationSu
-                                                          pport}
-DeviceGuardAvailableSecurityProperties                  : {BaseVi
-                                                          rtualiz
-                                                          ationSu
-                                                          pport, 
-                                                          SecureB
-                                                          oot, DM
-                                                          AProtec
-                                                          tion, 
-                                                          5...}
-DeviceGuardSecurityServicesConfigured                   : {Hyperv
-                                                          isorEnf
-                                                          orcedCo
-                                                          deInteg
-                                                          rity}
-DeviceGuardSecurityServicesRunning                      : {Hyperv
-                                                          isorEnf
-                                                          orcedCo
-                                                          deInteg
-                                                          rity}
-DeviceGuardCodeIntegrityPolicyEnforcementStatus         : Enforce
-                                                          mentMod
-                                                          e
+DeviceGuardRequiredSecurityProperties                   : {BaseVirtualizationSupport}
+DeviceGuardAvailableSecurityProperties                  : {BaseVirtualizationSupport, SecureBoot, DMAProtection, 5...}
+DeviceGuardSecurityServicesConfigured                   : {HypervisorEnforcedCodeIntegrity}
+DeviceGuardSecurityServicesRunning                      : {HypervisorEnforcedCodeIntegrity}
+DeviceGuardCodeIntegrityPolicyEnforcementStatus         : EnforcementMode
 DeviceGuardUserModeCodeIntegrityPolicyEnforcementStatus : Off
+
 
 
 
@@ -639,7 +457,7 @@ Wazuh Agent | Version: 4.12.0 | Publisher: Wazuh, Inc.
 WebAdvisor by McAfee | Version: 4.1.1.1120 | Publisher: McAfee, LLC
 Windows Subsystem for Linux | Version: 2.4.11.0 | Publisher: Microsoft Corporation
 WinRAR 7.01 (64-bit) | Version: 7.01.0 | Publisher: win.rar GmbH
-Wispr Flow | Version: 1.5.424 | Publisher: Wispr Flow
+Wispr Flow | Version: 1.5.433 | Publisher: Wispr Flow
 World War Z: Aftermath | Version:  | Publisher: 
 Zoho Mail - Desktop 1.9.2 | Version: 1.9.2 | Publisher: Zoho Mail
 Zoom Workplace | Version: 6.7.8 (32670) | Publisher: Zoom Communications, Inc.
@@ -692,53 +510,60 @@ NetAdapter.Status    : Disconnected
 
 LocalAddress                        LocalPort RemoteAddress      
 ------------                        --------- -------------      
+::                                  64341     ::                 
+::                                  64330     ::                 
+::                                  64311     ::                 
+::                                  63989     ::                 
+::                                  63982     ::                 
 ::                                  63507     ::                 
-::                                  63299     ::                 
-::                                  63082     ::                 
-::                                  62893     ::                 
 ::                                  62688     ::                 
 ::                                  62628     ::                 
 ::                                  62594     ::                 
 ::                                  62593     ::                 
 ::                                  62592     ::                 
-::                                  60321     ::                 
+::                                  59900     ::                 
+::                                  59070     ::                 
 ::                                  57448     ::                 
 ::                                  56377     ::                 
-::                                  56077     ::                 
-::                                  55578     ::                 
+::                                  56152     ::                 
 ::                                  55576     ::                 
 ::                                  55575     ::                 
-::                                  52486     ::                 
-::                                  52485     ::                 
-::                                  51817     ::                 
+::                                  55146     ::                 
+::                                  55141     ::                 
+::                                  51603     ::                 
+::                                  51602     ::                 
 ::                                  51053     ::                 
-::                                  50790     ::                 
-::                                  50786     ::                 
+::                                  50399     ::                 
+::                                  50398     ::                 
 ::                                  49423     ::                 
+::                                  49324     ::                 
+::                                  49287     ::                 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 64341     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 64331     2404:6800:4007:8...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 64330     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 64311     2600:1901:0:5e8a:: 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63989     2600:1901:0:5e8a:: 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63982     2600:1f18:4c12:9...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63507     2404:6800:4003:c...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63299     2001:4860:4802:3...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 63082     2a06:98c1:3108::...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62688     2606:b740:1:20::102
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62628     2a03:2880:f354:1...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62594     2603:1063:2001:1...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62593     2603:1063:2001:1...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 62592     2603:1063:2001:1...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 60321     2603:1063:5:111:...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 59731     2a03:2880:f354:1...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 59320     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 59900     2620:1ec:50::12    
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 57448     2603:1040:401:e:...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56377     2606:b740:49::101  
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56077     2606:4700:10::ac...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55578     2603:1046:c06:d::2 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56153     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 56152     2001:4860:4802:3...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55576     2603:1046:c06:c7...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55575     2603:1046:c06:c7...
-::                                  53377     ::                 
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 52486     2001:4860:4802:3...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 52485     2001:4860:4802:3...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 51817     2606:4700:10::68...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 55141     2a06:98c1:3108::...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 54089     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 51603     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 51602     2001:4860:4802:3...
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 51053     2404:6800:4003:c...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 50790     2001:4860:4802:3...
-2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 50786     2001:4860:4802:3...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 50399     2603:1046:c06:d::2 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 50398     2603:1046:c06:d::2 
 ::                                  49672     ::                 
 ::                                  49668     ::                 
 ::                                  49667     ::                 
@@ -746,68 +571,55 @@ LocalAddress                        LocalPort RemoteAddress
 ::                                  49665     ::                 
 ::                                  49664     ::                 
 2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 49423     2603:1040:a06:6::1 
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 49324     2603:1046:c06:cb...
+2404:8ec0:4:1df8:e1b2:9ae:d5c4:18e6 49287     2001:4860:4802:3...
 ::1                                 42050     ::                 
 fd7a:115c:a1e0::b237:6f61           36001     ::                 
 ::                                  7680      ::                 
-::                                  7070      ::                 
 ::                                  5357      ::                 
 ::                                  445       ::                 
 ::                                  135       ::                 
+0.0.0.0                             64789     0.0.0.0            
 0.0.0.0                             63465     0.0.0.0            
-0.0.0.0                             63297     0.0.0.0            
+0.0.0.0                             63171     0.0.0.0            
 0.0.0.0                             62508     0.0.0.0            
 0.0.0.0                             62403     0.0.0.0            
 0.0.0.0                             62402     0.0.0.0            
+0.0.0.0                             62401     0.0.0.0            
 0.0.0.0                             62134     0.0.0.0            
-0.0.0.0                             61639     0.0.0.0            
-0.0.0.0                             61298     0.0.0.0            
-0.0.0.0                             60789     0.0.0.0            
-0.0.0.0                             59733     0.0.0.0            
-0.0.0.0                             59323     0.0.0.0            
-0.0.0.0                             59322     0.0.0.0            
-0.0.0.0                             59319     0.0.0.0            
-0.0.0.0                             57985     0.0.0.0            
 0.0.0.0                             57686     0.0.0.0            
-0.0.0.0                             57221     0.0.0.0            
 0.0.0.0                             57134     0.0.0.0            
-0.0.0.0                             57074     0.0.0.0            
-0.0.0.0                             54472     0.0.0.0            
+0.0.0.0                             56149     0.0.0.0            
+0.0.0.0                             55147     0.0.0.0            
+0.0.0.0                             54088     0.0.0.0            
 0.0.0.0                             53513     0.0.0.0            
-0.0.0.0                             53382     0.0.0.0            
-0.0.0.0                             53377     0.0.0.0            
-0.0.0.0                             52338     0.0.0.0            
+0.0.0.0                             52406     0.0.0.0            
 0.0.0.0                             51716     0.0.0.0            
-0.0.0.0                             50783     0.0.0.0            
+0.0.0.0                             51357     0.0.0.0            
+0.0.0.0                             50815     0.0.0.0            
+0.0.0.0                             50740     0.0.0.0            
 0.0.0.0                             50497     0.0.0.0            
 0.0.0.0                             50496     0.0.0.0            
 0.0.0.0                             50493     0.0.0.0            
 0.0.0.0                             50492     0.0.0.0            
-0.0.0.0                             49923     0.0.0.0            
 0.0.0.0                             49694     0.0.0.0            
 0.0.0.0                             49693     0.0.0.0            
 0.0.0.0                             49682     0.0.0.0            
 0.0.0.0                             49681     0.0.0.0            
 0.0.0.0                             49678     0.0.0.0            
 0.0.0.0                             49677     0.0.0.0            
+0.0.0.0                             49327     0.0.0.0            
+192.168.1.41                        64789     169.148.149.132    
+192.168.1.41                        64328     98.70.192.224      
+192.168.1.41                        64312     72.153.5.131       
 192.168.1.41                        63465     4.195.14.14        
-127.0.0.1                           63297     127.0.0.1          
+192.168.1.41                        63171     34.54.84.110       
 127.0.0.1                           62508     127.0.0.1          
 127.0.0.1                           62403     127.0.0.1          
 127.0.0.1                           62402     127.0.0.1          
 192.168.1.41                        62134     68.183.90.120      
-192.168.1.41                        61639     140.82.114.25      
-192.168.1.41                        61298     13.89.179.10       
-192.168.1.41                        60789     151.101.157.91     
-192.168.1.41                        59733     57.155.142.113     
-192.168.1.41                        59323     100.84.76.3        
-100.72.111.97                       59322     100.124.133.75     
-192.168.1.41                        59319     169.148.149.132    
+192.168.1.41                        59514     52.8.70.222        
 127.0.0.1                           58648     0.0.0.0            
-127.0.0.1                           58647     127.0.0.1          
-127.0.0.1                           58647     127.0.0.1          
-127.0.0.1                           58647     127.0.0.1          
-127.0.0.1                           58647     127.0.0.1          
-127.0.0.1                           58647     127.0.0.1          
 127.0.0.1                           58647     127.0.0.1          
 127.0.0.1                           58647     0.0.0.0            
 127.0.0.1                           58647     127.0.0.1          
@@ -816,26 +628,30 @@ fd7a:115c:a1e0::b237:6f61           36001     ::
 127.0.0.1                           58647     127.0.0.1          
 127.0.0.1                           58647     127.0.0.1          
 127.0.0.1                           58647     127.0.0.1          
-192.168.1.41                        57985     34.54.84.110       
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
+127.0.0.1                           58647     127.0.0.1          
 127.0.0.1                           57686     127.0.0.1          
-192.168.1.41                        57221     151.101.193.242    
-192.168.1.41                        54472     18.97.36.53        
+192.168.1.41                        56149     140.82.113.25      
+192.168.1.41                        55147     72.153.5.131       
+192.168.1.41                        55144     57.155.141.122     
+192.168.1.41                        55143     57.155.141.122     
+192.168.1.41                        54088     20.189.173.23      
 127.0.0.1                           53513     127.0.0.1          
-100.72.111.97                       53382     100.126.48.39      
-192.168.1.41                        53377     148.113.9.223      
-0.0.0.0                             53377     0.0.0.0            
-192.168.1.41                        52338     148.113.20.116     
 192.168.1.41                        51716     169.148.149.218    
+192.168.1.41                        50815     34.54.84.110       
+100.72.111.97                       50740     100.117.145.9      
 127.0.0.1                           50497     127.0.0.1          
 127.0.0.1                           50496     127.0.0.1          
 127.0.0.1                           50493     127.0.0.1          
 127.0.0.1                           50492     127.0.0.1          
 127.0.0.1                           50489     0.0.0.0            
 127.0.0.1                           50488     127.0.0.1          
-127.0.0.1                           50488     127.0.0.1          
-127.0.0.1                           50488     127.0.0.1          
 127.0.0.1                           50488     0.0.0.0            
-192.168.1.41                        49923     15.206.85.233      
+127.0.0.1                           50488     127.0.0.1          
+127.0.0.1                           50488     127.0.0.1          
 127.0.0.1                           49694     127.0.0.1          
 127.0.0.1                           49693     127.0.0.1          
 127.0.0.1                           49691     127.0.0.1          
@@ -845,13 +661,13 @@ fd7a:115c:a1e0::b237:6f61           36001     ::
 127.0.0.1                           49678     127.0.0.1          
 127.0.0.1                           49677     127.0.0.1          
 127.0.0.1                           49674     0.0.0.0            
-127.0.0.1                           49673     127.0.0.1          
 127.0.0.1                           49673     0.0.0.0            
+127.0.0.1                           49673     127.0.0.1          
 0.0.0.0                             49672     0.0.0.0            
 127.0.0.1                           49671     127.0.0.1          
+127.0.0.1                           49671     127.0.0.1          
+127.0.0.1                           49671     127.0.0.1          
 127.0.0.1                           49671     0.0.0.0            
-127.0.0.1                           49671     127.0.0.1          
-127.0.0.1                           49671     127.0.0.1          
 127.0.0.1                           49671     127.0.0.1          
 127.0.0.1                           49670     0.0.0.0            
 0.0.0.0                             49668     0.0.0.0            
@@ -859,13 +675,138 @@ fd7a:115c:a1e0::b237:6f61           36001     ::
 0.0.0.0                             49666     0.0.0.0            
 0.0.0.0                             49665     0.0.0.0            
 0.0.0.0                             49664     0.0.0.0            
+127.0.0.1                           49327     127.0.0.1          
 100.72.111.97                       41932     0.0.0.0            
 127.0.0.1                           27017     0.0.0.0            
-0.0.0.0                             7070      0.0.0.0            
 0.0.0.0                             5040      0.0.0.0            
 192.168.56.1                        139       0.0.0.0            
 192.168.1.41                        139       0.0.0.0            
 0.0.0.0                             135       0.0.0.0            
+
+
+==== WIFI PROFILES ====
+
+Profiles on interface Wi-Fi:
+
+Group policy profiles (read only)
+---------------------------------
+    <None>
+
+User profiles
+-------------
+    All User Profile     : Airfiber_SFO 5G
+    All User Profile     : motorola edge 70 fusion_6335
+    All User Profile     : IQOO neo 7 pro
+    All User Profile     : Yokesh's galaxy
+    All User Profile     : motorola edge 70 fusion_8423
+    All User Profile     : Sudhar
+    All User Profile     : shaleni
+    All User Profile     : Motoedge50fusion (dark≡ƒæ┐)
+    All User Profile     : OPPO A1k
+    All User Profile     : DELTA CNC II
+    All User Profile     : SathiyaΓÇÖs iPhone
+    All User Profile     : iQOO Neo6
+    All User Profile     : Oneplus
+    All User Profile     : Sanju
+    All User Profile     : moto g60
+    All User Profile     : Vijay 
+    All User Profile     : DELTA_ADMIN-4G
+    All User Profile     : DELTA_ADMIN-5G
+    All User Profile     : Shopforoffice.5G
+    All User Profile     : MOON
+    All User Profile     : ASHRAJ SURIYA -5G
+    All User Profile     : ASHRAJ SURIYA -2.4G
+    All User Profile     : Airtel_sath_2323
+    All User Profile     : Ilaignarkal_Educational_centre
+    All User Profile     : SivaKumar
+    All User Profile     : FTTH-BF93
+    All User Profile     : Savex_Guest
+    All User Profile     : POCO C3
+    All User Profile     : Sakthi's A14
+    All User Profile     : α«ñα««α«┐α«┤α»ì≡ƒÿè
+    All User Profile     : Ruban
+    All User Profile     : Sachinpas:12345678
+    All User Profile     : motorola edge 50 fusion
+    All User Profile     : AndroidShare_BK
+    All User Profile     : PRIYANGA G
+    All User Profile     : Tharun
+    All User Profile     : Redmi Note 10S
+    All User Profile     : SANΓÇÖS iPhone
+    All User Profile     : OnePlus Nord CE4
+    All User Profile     : Tharvesh 
+    All User Profile     : ACE-C1
+    All User Profile     : AIRFIBER INNO
+    All User Profile     : CONFERENCE HALL
+    All User Profile     : LAPTOP-RD9AD168 0981
+    All User Profile     : IFPdbb5
+    All User Profile     : C┬«7
+    All User Profile     : iqoo neo 7 pro
+    All User Profile     : Guest
+    All User Profile     : OnePlus 
+    All User Profile     : POCO X4 Pro 5G
+    All User Profile     : JANANI 9599
+    All User Profile     : ONE PLUS LINE
+    All User Profile     : VIGNESH 4287
+    All User Profile     : iQOO Neo7 Pro
+    All User Profile     : VIKRAMSRINIVASA 8525
+    All User Profile     : vivo V40
+    All User Profile     : ACE-IQAC
+    All User Profile     : POCO F5
+    All User Profile     : iQOO Z9s 5G
+    All User Profile     : Redmi K20 Pro
+    All User Profile     : Chubby cheeks 
+    All User Profile     : Thanuvidhya
+    All User Profile     : OnePlus Nord CE 2 Lite 5G
+    All User Profile     : Arya hotspot
+    All User Profile     : motoedge50fusion_5064
+    All User Profile     : TCC Store 5G
+    All User Profile     : ACE-PAT
+    All User Profile     : DN
+    All User Profile     : Arya C M
+    All User Profile     : OPPO A38
+    All User Profile     : Redmi
+    All User Profile     : Sudarsan's F62
+    All User Profile     : Redmi 12 5G
+    All User Profile     : AshRSuriy@WiF1
+    All User Profile     : Redmi Note 13 5G
+    All User Profile     : OPPO F29 5G i673
+    All User Profile     : iPhone
+    All User Profile     : iQOO Z3
+    All User Profile     : Arun
+    All User Profile     : Crush 
+    All User Profile     : ZayoΓÇÖs iphone
+    All User Profile     : KPR Institutions
+    All User Profile     : Hari R
+    All User Profile     : iQOO Z3 5G
+    All User Profile     : Hari Ragavan
+    All User Profile     : Premkumar
+    All User Profile     : GUNA
+    All User Profile     : Priyanga
+    All User Profile     : MAGNETIC GAMER 
+    All User Profile     : motoedge50fusion_5994
+    All User Profile     : AndroidAP4bb9
+    All User Profile     : Samsung F54
+    All User Profile     : Redmi Note 9 Pro
+    All User Profile     : POCO F1
+    All User Profile     : TP-Link_5GHz_2A7DF7
+    All User Profile     : Bhavi4L@ksGuGu
+
+==== NETWORK CONNECTION PROFILES ====
+
+Name            InterfaceAlias NetworkCategory IPv4Connectivity
+----            -------------- --------------- ----------------
+Tailscale       Tailscale              Private        NoTraffic
+Airfiber_SFO 5G Wi-Fi                   Public         Internet
+
+
+==== ACTIVE NETWORK ADAPTERS ====
+
+Name       InterfaceDescription                      Status LinkS
+                                                            peed 
+----       --------------------                      ------ -----
+Ethernet 2 VirtualBox Host-Only Ethernet Adapter     Up     1 ...
+Wi-Fi      MediaTek Wi-Fi 6 MT7921 Wireless LAN Card Up     86...
+Tailscale  Tailscale Tunnel                          Up     10...
 
 
 ==== SERVICES ====
@@ -905,7 +846,7 @@ Running  CDPSvc             Connected Devices Platform Service
 Running  CDPUserSvc_11a1fb  Connected Devices Platform User Se...
 Stopped  CertPropSvc        Certificate Propagation              
 Running  ClickToRunSvc      Microsoft Office Click-to-Run Service
-Running  ClipSVC            Client License Service (ClipSVC)     
+Stopped  ClipSVC            Client License Service (ClipSVC)     
 Stopped  CloudBackupRest... Cloud Backup and Restore Service_1...
 Stopped  COMSysApp          COM+ System Application              
 Stopped  ConsentUxUserSv... ConsentUX User Service_11a1fb        
@@ -1035,7 +976,7 @@ Stopped  PrintScanBroker... PrintScanBrokerService
 Stopped  PrintWorkflowUs... PrintWorkflow_11a1fb                 
 Running  ProfSvc            User Profile Service                 
 Stopped  PushToInstall      Windows PushToInstall Service        
-Stopped  QWAVE              Quality Windows Audio Video Experi...
+Running  QWAVE              Quality Windows Audio Video Experi...
 Stopped  RasAuto            Remote Access Auto Connection Manager
 Running  RasMan             Remote Access Connection Manager     
 Stopped  refsdedupsvc       ReFS Dedup Service                   
@@ -1124,7 +1065,7 @@ Stopped  WbioSrvc           Windows Biometric Service
 Running  Wcmsvc             Windows Connection Manager           
 Running  wcncsvc            Windows Connect Now - Config Regis...
 Stopped  WdiServiceHost     Diagnostic Service Host              
-Stopped  WdiSystemHost      Diagnostic System Host               
+Running  WdiSystemHost      Diagnostic System Host               
 Running  WdNisSvc           Microsoft Defender Antivirus Netwo...
 Stopped  WebClient          WebClient                            
 Running  webthreatdefsvc    Web Threat Defense Service           
