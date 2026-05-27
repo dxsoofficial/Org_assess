@@ -418,13 +418,13 @@ try {
                     }
                 }
 
-                foreach ($profile in $profiles) {
-                    if (Test-Path $profile.History) {
+                foreach ($bProfile in $profiles) {
+                    if (Test-Path $bProfile.History) {
                         try {
-                            $tempDb = Join-Path $env:TEMP "$($browser.Name)_$($profile.Name)_History.db"
-                            Copy-Item $profile.History $tempDb -Force
+                            $tempDb = Join-Path $env:TEMP "$($browser.Name)_$($bProfile.Name)_History.db"
+                            Copy-Item $bProfile.History $tempDb -Force
 
-                            "Profile: $($profile.Name)" | Out-File $outputFile -Append -Encoding UTF8
+                            "Profile: $($bProfile.Name)" | Out-File $outputFile -Append -Encoding UTF8
 
                             $query = @"
 SELECT
@@ -451,7 +451,7 @@ LIMIT 30;
                             Remove-Item $tempDb -Force -ErrorAction SilentlyContinue
                         }
                         catch {
-                            "Failed to process profile: $($profile.Name)" | Out-File $outputFile -Append -Encoding UTF8
+                            "Failed to process profile: $($bProfile.Name)" | Out-File $outputFile -Append -Encoding UTF8
                         }
                     }
                 }
