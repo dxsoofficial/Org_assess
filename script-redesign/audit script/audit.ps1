@@ -493,6 +493,26 @@ try {
                             }
                         }) -join ''
 
+                        # Ignore internal Windows telemetry entries
+                        if (
+                            $DecodedName -match "^UEME_" -or
+                            $DecodedName -match "^{.*}$" -or
+                            [string]::IsNullOrWhiteSpace($DecodedName)
+                        ) {
+                            continue
+                        }
+
+                        # Keep only useful execution artifacts
+                        if (
+                            $DecodedName -notmatch "\.exe" -and
+                            $DecodedName -notmatch "\.msc" -and
+                            $DecodedName -notmatch "\.bat" -and
+                            $DecodedName -notmatch "\.ps1" -and
+                            $DecodedName -notmatch "\.cmd"
+                        ) {
+                            continue
+                        }
+
                         $Data = $item.Value
                         if ($Data.Length -ge 68) {
                             $RunCount = [BitConverter]::ToInt32($Data, 4)
@@ -514,7 +534,14 @@ try {
     }
 
     if ($Results.Count -gt 0) {
-        $Results | Sort-Object LaunchCount -Descending | Format-Table -AutoSize | Out-String -Width 4096 | Out-File $outputFile -Append -Encoding UTF8
+        $maxLen = 80
+        foreach ($res in $Results) {
+            if ($res.Application.Length -gt $maxLen) {
+                $maxLen = $res.Application.Length
+            }
+        }
+        $tableWidth = $maxLen + 40
+        $Results | Sort-Object LaunchCount -Descending | Format-Table -AutoSize | Out-String -Width $tableWidth | Out-File $outputFile -Append -Encoding UTF8
     }
     else {
         "No application launch history found." | Out-File $outputFile -Append -Encoding UTF8

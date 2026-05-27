@@ -1,6 +1,6 @@
 ﻿==== VULNERABILITY AUDIT START ====
 Hostname: YOKESHRAJ
-Date: 05/27/2026 15:54:48
+Date: 05/27/2026 16:19:49
 ==== SYSTEM INFO ====
 
 
@@ -124,9 +124,9 @@ OsCountryCode                                           : 1
 OsCurrentTimeZone                                       : 330
 OsLocaleID                                              : 0409
 OsLocale                                                : en-US
-OsLocalDateTime                                         : 27-05-2026 15:54:48
+OsLocalDateTime                                         : 27-05-2026 16:19:49
 OsLastBootUpTime                                        : 27-05-2026 10:29:45
-OsUptime                                                : 05:25:02.8065672
+OsUptime                                                : 05:50:04.2407467
 OsBuildType                                             : Multiprocessor Free
 OsCodeSet                                               : 1252
 OsDataExecutionPreventionAvailable                      : True
@@ -138,13 +138,13 @@ OsDistributed                                           : False
 OsEncryptionLevel                                       : 256
 OsForegroundApplicationBoost                            : Maximum
 OsTotalVisibleMemorySize                                : 14513528
-OsFreePhysicalMemory                                    : 3643892
+OsFreePhysicalMemory                                    : 3553684
 OsTotalVirtualMemorySize                                : 27096440
-OsFreeVirtualMemory                                     : 6939184
-OsInUseVirtualMemory                                    : 20157256
+OsFreeVirtualMemory                                     : 7084976
+OsInUseVirtualMemory                                    : 20011464
 OsTotalSwapSpaceSize                                    : 
 OsSizeStoredInPagingFiles                               : 12582912
-OsFreeSpaceInPagingFiles                                : 12131752
+OsFreeSpaceInPagingFiles                                : 12162076
 OsPagingFiles                                           : {C:\pagefile.sys}
 OsHardwareAbstractionLayer                              : 10.0.26100.1
 OsInstallDate                                           : 03-08-2024 06:41:21
@@ -153,7 +153,7 @@ OsMaxNumberOfProcesses                                  : 4294967295
 OsMaxProcessMemorySize                                  : 137438953344
 OsMuiLanguages                                          : {en-US}
 OsNumberOfLicensedUsers                                 : 
-OsNumberOfProcesses                                     : 330
+OsNumberOfProcesses                                     : 328
 OsNumberOfUsers                                         : 2
 OsOrganization                                          : 
 OsArchitecture                                          : 64-bit
@@ -517,45 +517,46 @@ fd7a:115c:a1e0::b237:6f61           36001     ::                                
 ::                                  135       ::                                  0          Listen                    
 0.0.0.0                             65477     0.0.0.0                             0          Bound                     
 0.0.0.0                             65476     0.0.0.0                             0          Bound                     
-0.0.0.0                             63817     0.0.0.0                             0          Bound                     
-0.0.0.0                             63815     0.0.0.0                             0          Bound                     
+0.0.0.0                             65242     0.0.0.0                             0          Bound                     
+0.0.0.0                             65237     0.0.0.0                             0          Bound                     
+0.0.0.0                             65236     0.0.0.0                             0          Bound                     
 0.0.0.0                             63266     0.0.0.0                             0          Bound                     
 0.0.0.0                             63005     0.0.0.0                             0          Bound                     
-0.0.0.0                             62903     0.0.0.0                             0          Bound                     
-0.0.0.0                             62902     0.0.0.0                             0          Bound                     
-0.0.0.0                             62901     0.0.0.0                             0          Bound                     
-0.0.0.0                             62900     0.0.0.0                             0          Bound                     
-0.0.0.0                             62899     0.0.0.0                             0          Bound                     
-0.0.0.0                             62898     0.0.0.0                             0          Bound                     
 0.0.0.0                             62121     0.0.0.0                             0          Bound                     
 0.0.0.0                             61922     0.0.0.0                             0          Bound                     
 0.0.0.0                             61699     0.0.0.0                             0          Bound                     
 0.0.0.0                             61690     0.0.0.0                             0          Bound                     
 0.0.0.0                             61689     0.0.0.0                             0          Bound                     
+0.0.0.0                             61528     0.0.0.0                             0          Bound                     
 0.0.0.0                             61334     0.0.0.0                             0          Bound                     
-0.0.0.0                             60863     0.0.0.0                             0          Bound                     
-0.0.0.0                             60400     0.0.0.0                             0          Bound                     
-0.0.0.0                             60399     0.0.0.0                             0          Bound                     
-0.0.0.0                             60384     0.0.0.0                             0          Bound                     
+0.0.0.0                             60930     0.0.0.0                             0          Bound                     
+0.0.0.0                             60927     0.0.0.0                             0          Bound                     
+0.0.0.0                             60761     0.0.0.0                             0          Bound                     
+0.0.0.0                             60754     0.0.0.0                             0          Bound                     
+0.0.0.0                             60753     0.0.0.0                             0          Bound                     
+0.0.0.0                             60752     0.0.0.0                             0          Bound                     
+0.0.0.0                             60751     0.0.0.0                             0          Bound                     
+0.0.0.0                             60750     0.0.0.0                             0          Bound                     
+0.0.0.0                             60749     0.0.0.0                             0          Bound                     
+0.0.0.0                             60748     0.0.0.0                             0          Bound                     
+0.0.0.0                             60747     0.0.0.0                             0          Bound                     
 0.0.0.0                             60281     0.0.0.0                             0          Bound                     
 0.0.0.0                             60260     0.0.0.0                             0          Bound                     
 0.0.0.0                             60259     0.0.0.0                             0          Bound                     
 0.0.0.0                             60256     0.0.0.0                             0          Bound                     
 0.0.0.0                             60255     0.0.0.0                             0          Bound                     
-0.0.0.0                             55972     0.0.0.0                             0          Bound                     
+0.0.0.0                             59915     0.0.0.0                             0          Bound                     
+0.0.0.0                             59911     0.0.0.0                             0          Bound                     
+0.0.0.0                             59907     0.0.0.0                             0          Bound                     
+0.0.0.0                             57598     0.0.0.0                             0          Bound                     
+0.0.0.0                             57206     0.0.0.0                             0          Bound                     
 0.0.0.0                             55591     0.0.0.0                             0          Bound                     
 0.0.0.0                             55399     0.0.0.0                             0          Bound                     
+0.0.0.0                             54743     0.0.0.0                             0          Bound                     
 0.0.0.0                             54735     0.0.0.0                             0          Bound                     
-0.0.0.0                             54610     0.0.0.0                             0          Bound                     
-0.0.0.0                             53410     0.0.0.0                             0          Bound                     
-0.0.0.0                             53100     0.0.0.0                             0          Bound                     
+0.0.0.0                             53157     0.0.0.0                             0          Bound                     
 0.0.0.0                             53069     0.0.0.0                             0          Bound                     
-0.0.0.0                             53052     0.0.0.0                             0          Bound                     
-0.0.0.0                             53051     0.0.0.0                             0          Bound                     
 0.0.0.0                             52434     0.0.0.0                             0          Bound                     
-0.0.0.0                             51853     0.0.0.0                             0          Bound                     
-0.0.0.0                             51300     0.0.0.0                             0          Bound                     
-0.0.0.0                             51299     0.0.0.0                             0          Bound                     
 0.0.0.0                             50624     0.0.0.0                             0          Bound                     
 0.0.0.0                             50623     0.0.0.0                             0          Bound                     
 0.0.0.0                             50620     0.0.0.0                             0          Bound                     
@@ -568,86 +569,96 @@ fd7a:115c:a1e0::b237:6f61           36001     ::                                
 0.0.0.0                             49426     0.0.0.0                             0          Bound                     
 192.168.0.218                       65477     68.183.90.120                       443        Established Internet      
 192.168.0.218                       65476     4.195.15.137                        443        Established Internet      
-192.168.0.218                       65096     192.168.10.1                        4444       TimeWait                  
-192.168.0.218                       64484     192.168.10.1                        4444       TimeWait                  
-192.168.0.218                       63905     192.168.10.1                        4444       TimeWait                  
-127.0.0.1                           63817     127.0.0.1                           60247      Established Internet      
-192.168.0.218                       63816     216.239.32.223                      443        TimeWait                  
-100.72.111.97                       63815     100.124.133.75                      5044       SynSent     Internet      
+192.168.0.218                       65344     192.168.10.1                        4444       TimeWait                  
+127.0.0.1                           65242     127.0.0.1                           60250      Established Internet      
+192.168.0.218                       65237     216.239.34.223                      443        Established Internet      
+192.168.0.218                       65236     216.239.34.223                      443        Established Internet      
+192.168.0.218                       65177     192.168.10.1                        4444       TimeWait                  
+192.168.0.218                       64366     192.168.10.1                        4444       TimeWait                  
 192.168.0.218                       63266     4.195.15.176                        443        Established Internet      
+192.168.0.218                       63193     192.168.10.1                        4444       TimeWait                  
 192.168.0.218                       63005     192.200.0.116                       443        Established Internet      
-192.168.0.218                       62903     52.110.15.147                       443        Established Internet      
-192.168.0.218                       62902     52.110.15.147                       443        Established Internet      
-192.168.0.218                       62901     52.110.15.147                       443        Established Internet      
-192.168.0.218                       62900     52.110.15.147                       443        Established Internet      
-192.168.0.218                       62899     52.110.15.147                       443        Established Internet      
-192.168.0.218                       62898     52.110.15.147                       443        Established Internet      
+192.168.0.218                       62903     52.110.15.147                       443        FinWait1    Internet      
+192.168.0.218                       62902     52.110.15.147                       443        FinWait1    Internet      
+192.168.0.218                       62901     52.110.15.147                       443        FinWait1    Internet      
+192.168.0.218                       62900     52.110.15.147                       443        FinWait1    Internet      
+192.168.0.218                       62899     52.110.15.147                       443        FinWait1    Internet      
+192.168.0.218                       62898     52.110.15.147                       443        FinWait1    Internet      
 192.168.0.218                       62121     34.54.84.110                        443        Established Internet      
 127.0.0.1                           61699     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           61690     127.0.0.1                           50615      Established Internet      
 127.0.0.1                           61689     127.0.0.1                           61687      Established Internet      
 127.0.0.1                           61687     127.0.0.1                           61689      Established Internet      
 127.0.0.1                           61687     0.0.0.0                             0          Listen                    
+192.168.0.218                       61528     52.123.253.77                       443        Established Internet      
 192.168.0.218                       61334     34.54.84.110                        443        Established Internet      
-192.168.0.218                       60863     34.64.112.1                         443        Established Internet      
-192.168.0.218                       60400     216.239.34.223                      443        Established Internet      
-192.168.0.218                       60399     216.239.34.223                      443        Established Internet      
-192.168.0.218                       60398     142.251.222.161                     443        TimeWait                  
-192.168.0.218                       60384     172.64.155.209                      443        Established Internet      
+192.168.0.218                       60930     216.239.38.223                      443        Established Internet      
+192.168.0.218                       60927     104.18.32.47                        443        Established Internet      
+192.168.0.218                       60766     102.67.167.188                      80         TimeWait                  
+192.168.0.218                       60761     100.84.76.3                         1514       SynSent     Internet      
+192.168.0.218                       60754     40.104.207.98                       443        Established Internet      
+192.168.0.218                       60753     40.104.207.98                       443        Established Internet      
+192.168.0.218                       60752     40.126.18.33                        443        Established Internet      
+192.168.0.218                       60751     40.126.18.33                        443        Established Internet      
+192.168.0.218                       60750     40.104.207.98                       443        Established Internet      
+192.168.0.218                       60749     40.104.207.98                       443        Established Internet      
+192.168.0.218                       60748     52.110.15.147                       443        Established Internet      
+192.168.0.218                       60747     20.189.173.12                       443        Established Internet      
 127.0.0.1                           60281     127.0.0.1                           60250      Established Internet      
 127.0.0.1                           60260     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           60259     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           60256     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           60255     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           60251     0.0.0.0                             0          Listen                    
-127.0.0.1                           60250     127.0.0.1                           55399      Established Internet      
-127.0.0.1                           60250     127.0.0.1                           60281      Established Internet      
 127.0.0.1                           60250     0.0.0.0                             0          Listen                    
-127.0.0.1                           60250     127.0.0.1                           53100      Established Internet      
+127.0.0.1                           60250     127.0.0.1                           65242      Established Internet      
+127.0.0.1                           60250     127.0.0.1                           60281      Established Internet      
+127.0.0.1                           60250     127.0.0.1                           55399      Established Internet      
 127.0.0.1                           60248     0.0.0.0                             0          Listen                    
-127.0.0.1                           60247     127.0.0.1                           50176      Established Internet      
-127.0.0.1                           60247     127.0.0.1                           60259      Established Internet      
-127.0.0.1                           60247     127.0.0.1                           51301      TimeWait                  
-127.0.0.1                           60247     127.0.0.1                           51298      TimeWait                  
+127.0.0.1                           60247     127.0.0.1                           65240      TimeWait                  
 127.0.0.1                           60247     127.0.0.1                           50177      Established Internet      
-127.0.0.1                           60247     0.0.0.0                             0          Listen                    
-127.0.0.1                           60247     127.0.0.1                           61699      Established Internet      
 127.0.0.1                           60247     127.0.0.1                           60256      Established Internet      
-127.0.0.1                           60247     127.0.0.1                           51302      TimeWait                  
-127.0.0.1                           60247     127.0.0.1                           63817      Established Internet      
-127.0.0.1                           60247     127.0.0.1                           60260      Established Internet      
+127.0.0.1                           60247     127.0.0.1                           60259      Established Internet      
 127.0.0.1                           60247     127.0.0.1                           60255      Established Internet      
-192.168.0.218                       56383     192.168.10.1                        4444       TimeWait                  
-192.168.0.218                       55972     216.239.32.223                      443        Established Internet      
-192.168.0.218                       55739     192.168.10.1                        4444       TimeWait                  
+127.0.0.1                           60247     127.0.0.1                           65235      TimeWait                  
+127.0.0.1                           60247     127.0.0.1                           60755      TimeWait                  
+127.0.0.1                           60247     0.0.0.0                             0          Listen                    
+127.0.0.1                           60247     127.0.0.1                           60260      Established Internet      
+127.0.0.1                           60247     127.0.0.1                           50176      Established Internet      
+127.0.0.1                           60247     127.0.0.1                           65241      TimeWait                  
+127.0.0.1                           60247     127.0.0.1                           61699      Established Internet      
+192.168.0.218                       59915     216.239.38.223                      443        Established Internet      
+192.168.0.218                       59914     216.239.38.223                      443        TimeWait                  
+192.168.0.218                       59913     142.250.205.65                      443        TimeWait                  
+192.168.0.218                       59911     216.239.36.223                      443        Established Internet      
+192.168.0.218                       59907     35.201.127.207                      443        Established Internet      
+192.168.0.218                       57598     104.18.39.21                        443        Established Internet      
+192.168.0.218                       57387     192.168.10.1                        4444       TimeWait                  
+192.168.0.218                       57343     52.123.226.23                       443        TimeWait                  
+192.168.0.218                       57342     52.123.226.23                       443        TimeWait                  
+192.168.0.218                       57206     216.239.34.223                      443        Established Internet      
 192.168.0.218                       55591     74.125.68.188                       5228       Established Internet      
 127.0.0.1                           55399     127.0.0.1                           60250      Established Internet      
+192.168.0.218                       55135     192.168.10.1                        4444       TimeWait                  
 127.0.0.1                           54877     0.0.0.0                             0          Listen                    
 192.168.0.218                       54735     142.251.12.188                      5228       Established Internet      
-192.168.0.218                       53410     104.18.39.21                        443        Established Internet      
-127.0.0.1                           53100     127.0.0.1                           60250      Established Internet      
+192.168.0.218                       53157     216.239.38.223                      443        Established Internet      
 192.168.0.218                       53069     148.113.8.203                       443        Established Internet      
 0.0.0.0                             53069     0.0.0.0                             0          Listen                    
-192.168.0.218                       53052     216.239.34.223                      443        Established Internet      
-192.168.0.218                       53051     52.168.117.171                      443        Established Internet      
 100.72.111.97                       52434     100.117.145.9                       3389       Established Internet      
-192.168.0.218                       52245     192.168.10.1                        4444       TimeWait                  
-192.168.0.218                       51304     216.239.34.223                      443        TimeWait                  
-192.168.0.218                       51300     216.239.34.223                      443        Established Internet      
-192.168.0.218                       51299     216.239.34.223                      443        Established Internet      
 192.168.0.218                       51000     192.168.10.3                        445        Established Internet      
 127.0.0.1                           50624     127.0.0.1                           50614      Established Internet      
 127.0.0.1                           50623     127.0.0.1                           50614      Established Internet      
 127.0.0.1                           50620     127.0.0.1                           50614      Established Internet      
 127.0.0.1                           50619     127.0.0.1                           50614      Established Internet      
 127.0.0.1                           50616     0.0.0.0                             0          Listen                    
-127.0.0.1                           50615     127.0.0.1                           61690      Established Internet      
 127.0.0.1                           50615     0.0.0.0                             0          Listen                    
+127.0.0.1                           50615     127.0.0.1                           61690      Established Internet      
 127.0.0.1                           50614     0.0.0.0                             0          Listen                    
+127.0.0.1                           50614     127.0.0.1                           50623      Established Internet      
+127.0.0.1                           50614     127.0.0.1                           50624      Established Internet      
 127.0.0.1                           50614     127.0.0.1                           50619      Established Internet      
 127.0.0.1                           50614     127.0.0.1                           50620      Established Internet      
-127.0.0.1                           50614     127.0.0.1                           50624      Established Internet      
-127.0.0.1                           50614     127.0.0.1                           50623      Established Internet      
 192.168.0.218                       50321     57.144.169.32                       443        Established Internet      
 127.0.0.1                           50177     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           50176     127.0.0.1                           60247      Established Internet      
@@ -886,7 +897,7 @@ Running  GamingServicesNet  Gaming Services
 Stopped  GoogleChromeEle... Google Chrome Elevation Service (Go...
 Stopped  GoogleUpdaterIn... Google Updater Internal Service (Go...
 Stopped  GoogleUpdaterSe... Google Updater Service (GoogleUpdat...
-Running  gpsvc              Group Policy Client                   
+Stopped  gpsvc              Group Policy Client                   
 Stopped  GraphicsPerfSvc    GraphicsPerfSvc                       
 Stopped  hidserv            Human Interface Device Service        
 Running  hns                Host Network Service                  
@@ -1069,7 +1080,7 @@ Running  Winmgmt            Windows Management Instrumentation
 Stopped  WinRM              Windows Remote Management (WS-Manag...
 Stopped  wisvc              Windows Insider Service               
 Running  WlanSvc            WLAN AutoConfig                       
-Stopped  wlidsvc            Microsoft Account Sign-in Assistant   
+Running  wlidsvc            Microsoft Account Sign-in Assistant   
 Stopped  wlpasvc            Local Profile Assistant Service       
 Stopped  WManSvc            Windows Management Service            
 Running  wmiApSrv           WMI Performance Adapter               
@@ -1336,347 +1347,173 @@ sqlite3.exe not found beside script. Browser history collection skipped.
 
 Application                                                                                                                                                              LaunchCount LastRun            
 -----------                                                                                                                                                              ----------- -------            
-UEME_CTLSESSION                                                                                                                                                                  130 21-06-1704 09:40:04
-UEME_CTLSESSION                                                                                                                                                                   57 20-02-1641 15:18:19
-Microsoft.WindowsNotepad_8wekyb3d8bbwe!App                                                                                                                                        27 27-05-2026 15:26:55
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\Yokesh - Chrome.lnk                                                                                                                14 27-05-2026 15:06:53
-Chrome                                                                                                                                                                            14 27-05-2026 15:06:53
-Microsoft.Windows.Photos_8wekyb3d8bbwe!App                                                                                                                                         8 15-05-2026 16:56:54
-Microsoft.XboxGamingOverlay_8wekyb3d8bbwe!App                                                                                                                                      8 21-05-2026 22:04:15
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Accessories\Remote Desktop Connection.lnk                                                                                                   6 27-05-2026 15:23:26
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\Zoho Mail - Desktop.lnk                                                                                                             6 25-05-2026 12:11:19
-com.zoho.mail.desktop                                                                                                                                                              6 25-05-2026 12:11:19
-Microsoft.Windows.RemoteDesktop                                                                                                                                                    6 27-05-2026 15:23:26
-Google.AntigravityIDE                                                                                                                                                              6 27-05-2026 11:22:46
-5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App                                                                                                                                         6 27-05-2026 12:17:23
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Antigravity\Antigravity.lnk                                                                                                                 6 27-05-2026 11:22:42
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2616.100.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      6 27-05-2026 12:17:23
-Google.Antigravity                                                                                                                                                                 6 27-05-2026 11:22:42
 C:\Users\sayok\Downloads\AnyDesk.exe                                                                                                                                               5 27-05-2026 12:47:39
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\Dxso - Chrome.lnk                                                                                                                   5 27-05-2026 10:31:29
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Antigravity\Antigravity IDE.lnk                                                                                                             5 27-05-2026 11:22:46
-Chrome.UserData.Profile5                                                                                                                                                           5 27-05-2026 10:31:29
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\System Tools\Command Prompt.lnk                                                                                                             5 27-05-2026 11:32:48
 {1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\cmd.exe                                                                                                                                     5 27-05-2026 11:32:48
-Microsoft.Windows.Explorer                                                                                                                                                         5 27-05-2026 12:39:53
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe                                                                                                       3 26-05-2026 13:45:21
-MSEdge                                                                                                                                                                             3 27-05-2026 10:57:20
 Microsoft.Office.POWERPNT.EXE.15                                                                                                                                                   3 20-05-2026 17:54:01
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe                                                                                                       3 26-05-2026 13:45:21
 D:\Intern DXSO\vuln\assess V1\script-redesign\audit script\run_audit.bat                                                                                                           2 26-05-2026 13:45:44
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Windows PowerShell\Windows PowerShell.lnk                                                                                                   2 26-05-2026 13:13:38
-com.squirrel.WisprFlow.WisprFlow                                                                                                                                                   2 26-05-2026 15:41:11
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\File Explorer.lnk                                                                                                                   2 27-05-2026 10:56:03
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\System Tools\Control Panel.lnk                                                                                                              2 26-05-2026 14:36:38
-Microsoft.Windows.ControlPanel                                                                                                                                                     2 26-05-2026 14:36:38
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Wispr AI\Wispr Flow.lnk                                                                                                                     2 26-05-2026 15:41:11
-Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic                                                                                                                              1 20-05-2026 18:06:12
-windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel                                                                                                1 26-05-2026 16:41:10
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\28017CharlesMilette.TranslucentTB_2026.1.0.0_x64__v826wp6bftszj\TranslucentTB.exe                                               1 20-05-2026 17:39:07
-Brave                                                                                                                                                                              1 27-05-2026 10:33:34
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\Brave.lnk                                                                                                                           1 27-05-2026 10:33:34
-Chrome._crx_mjoklplbddpnokjaffbmgbkkgg                                                                                                                                             1 20-05-2026 23:44:56
-Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe!App                                                                                                                                   1 26-05-2026 14:23:30
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\7EE7776C.LinkedInforWindows_3.0.43.0_x64__w1wdnht996qgy\LinkedIn.exe                                                            1 26-05-2026 14:53:53
-7EE7776C.LinkedInforWindows_w1wdnht996qgy!App                                                                                                                                      1 26-05-2026 14:53:53
-C:\Users\sayok\AppData\Local\Programs\antigravity\Uninstall Antigravity.exe                                                                                                        1 27-05-2026 11:23:19
-28017CharlesMilette.TranslucentTB_v826wp6bftszj!TranslucentTB                                                                                                                      1 20-05-2026 17:39:07
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Chrome Apps\GitHub.lnk                                                                                                                      1 20-05-2026 23:44:56
-Microsoft.WindowsStore_8wekyb3d8bbwe!App                                                                                                                                           1 26-05-2026 16:47:54
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2512.29.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    1 20-05-2026 18:10:00
-prokzult ad                                                                                                                                                                        0 01-01-1601 05:30:00
-D:\Forza Horizon 4 [FitGirl Repack]\setup.exe                                                                                                                                      0 09-03-2026 21:57:35
-Microsoft.Office.Outlook.exe.15                                                                                                                                                    0 01-01-1601 05:30:00
-Microsoft.AccountsControl_cw5n1h2txyewy!App                                                                                                                                        0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\Npcap\uninstall.exe                                                                                                                         0 08-02-2026 15:12:39
-Microsoft.GamingServices_8wekyb3d8bbwe!Microsoft.GamingServicesFT                                                                                                                  0 06-03-2026 21:51:04
-Microsoft.GamingApp_8wekyb3d8bbwe!Microsoft.Xbox.App                                                                                                                               0 11-05-2026 10:19:05
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.GamingServices_34.110.25001.0_x64__8wekyb3d8bbwe\GamingServicesUI\gamingservicesui.exe                                0 01-01-1601 05:30:00
-Microsoft.GamingApp_8wekyb3d8bbwe!Microsoft.Xbox.AppL                                                                                                                              0 11-05-2026 10:19:07
-D:\Intern DXSO\vuln\assess V1\script-redesign\audit script\script\run_audit.bat                                                                                                    0 28-04-2026 14:25:26
-D:\Euro Truck Simulator 2 [FitGirl Repack]\setup_win10_11.exe                                                                                                                      0 11-03-2026 20:27:49
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2607.106.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 06-04-2026 21:20:16
-Microsoft.Windows.PrintQueueActionCenter_cw5n1h2txyewy!App                                                                                                                         0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2613.101.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 27-04-2026 09:50:58
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2512.26.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 20-04-2026 21:39:25
-C:\test.bat                                                                                                                                                                        0 06-04-2026 14:40:31
-D:\Intern DXSO\vuln\test.bat                                                                                                                                                       0 28-03-2026 12:25:21
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2611.102.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 15-04-2026 11:45:11
-{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\Mobatek\MobaXterm\MobaXterm.exe                                                                                                             0 30-03-2026 13:18:14
-D:\Games\Euro Truck Simulator 2\bin\win_x64\eurotrucks2.exe                                                                                                                        0 11-03-2026 21:28:10
-D:\Games\Euro Truck Simulator 2\_Redist\QuickSFV.EXE                                                                                                                               0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\19453.net.Rufus_4.13.2316.0_x64__y8nh7bq2a8dtt\rufus\rufus.exe                                                                  0 26-03-2026 01:10:22
-D:\Intern DXSO\vuln\assess V1\script-redesign\audit script\Chat_audit.bat                                                                                                          0 17-04-2026 16:39:41
-19453.net.Rufus_y8nh7bq2a8dtt!Rufus                                                                                                                                                0 26-03-2026 01:10:29
-D:\Intern DXSO\vuln\assess V1\script-redesign\audit script\VA_claud_Audit.bat                                                                                                      0 17-04-2026 17:24:18
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.GamingApp_2602.1001.5.0_x64__8wekyb3d8bbwe\XboxPcAppCE.exe                                                            0 08-03-2026 15:15:13
-C:\Users\sayok\AppData\Local\Temp\{143EE5E5-EC98-41FF-B765-EF1281F03E13}\.ba\wixstdba.exe                                                                                          0 01-01-1601 05:30:00
-Microsoft.Windows.Apprep.ChxApp_cw5n1h2txyewy!App                                                                                                                                  0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2026.43.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                           0 30-04-2026 13:08:34
-C:\Users\sayok\Downloads\tailscale-setup-1.94.2.exe                                                                                                                                0 16-02-2026 13:26:21
-C:\Users\sayok\Downloads\SecurityAgentSetup.exe                                                                                                                                    0 17-02-2026 11:57:40
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2605.103.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 28-02-2026 09:43:31
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\MicrosoftCorporationII.WindowsSubsystemForLinux_2.4.11.0_x64__8wekyb3d8bbwe\wsl.exe                                             0 23-02-2026 13:26:09
-C:\Users\sayok\AppData\Local\SecurityAgent\agent.exe                                                                                                                               0 17-02-2026 11:14:12
-C:\Users\sayok\Downloads\Canva Setup 1.121.0.exe                                                                                                                                   0 17-02-2026 21:11:40
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\28017CharlesMilette.TranslucentTB_2026.1.0.0_x64__v826wp6bftszj\TranslucentTB.exe                                               1 20-05-2026 17:39:07
+C:\Users\sayok\AppData\Local\Programs\antigravity\Uninstall Antigravity.exe                                                                                                        1 27-05-2026 11:23:19
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Clipchamp.Clipchamp_4.5.10220.0_x64__yxz26nhyzhsrt\Clipchamp\Clipchamp.exe                                                      0 13-02-2026 21:40:06
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.YourPhone_1.25112.36.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe                                                     0 12-02-2026 13:01:28
-Microsoft.Windows.CloudExperienceHost_cw5n1h2txyewy!App                                                                                                                            0 01-01-1601 05:30:00
-C:\Users\sayok\AppData\Local\Temp\~nsu1.tmp\Un.exe                                                                                                                                 0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2026.40.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                           0 13-02-2026 13:03:03
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2510.14.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 24-02-2026 22:47:19
+C:\Users\sayok\Downloads\Canva Setup 1.121.0.exe                                                                                                                                   0 17-02-2026 21:11:40
+C:\Users\sayok\Downloads\tailscale-setup-1.94.2.exe                                                                                                                                0 16-02-2026 13:26:21
 C:\Users\sayok\Downloads\CursorSetup-x64-2.1.48.exe                                                                                                                                0 12-02-2026 20:26:27
-Clipchamp.Clipchamp_yxz26nhyzhsrt!App                                                                                                                                              0 13-02-2026 21:40:06
-{6D809377-6AF0-444B-8957-A3773F02200E}\Tailscale\tailscaled.exe                                                                                                                    0 12-02-2026 20:07:26
-{6D809377-6AF0-444B-8957-A3773F02200E}\Tailscale\tailscale.exe                                                                                                                     0 12-02-2026 20:07:41
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\dxdiag.exe                                                                                                                                  0 26-02-2026 18:27:17
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2606.102.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 25-03-2026 22:59:55
-D:\Games\World War Z - Aftermath\_Redist\vc_redist.x64.exe                                                                                                                         0 01-01-1601 05:30:00
-{D65231B0-B2F1-4857-A4CE-A8E7C6EA7D27}\cmd.exe                                                                                                                                     0 01-01-1601 05:30:00
-C:\Users\sayok\Downloads\innosetup-6.7.1.exe                                                                                                                                       0 03-03-2026 13:51:20
-Microsoft.AutoGenerated.{C1C6F8AC-40A3-0F5C-146F-65A9DC70BBB4}                                                                                                                     0 03-03-2026 18:47:51
-{6D809377-6AF0-444B-8957-A3773F02200E}\ScannerAppliance\unins000.exe                                                                                                               0 03-03-2026 18:53:27
-JR.InnoSetup.IDE.6                                                                                                                                                                 0 03-03-2026 18:42:50
-D:\Intern DXSO\vuln\E-T-E vuln\dist\ScannerAppliance_Setup.exe                                                                                                                     0 03-03-2026 17:46:07
-D:\Games\World War Z - Aftermath\_Redist\vc_redist.x86.exe                                                                                                                         0 01-01-1601 05:30:00
-C:\Users\sayok\AppData\Local\WisprFlow\app-1.4.384\Wispr Flow.exe                                                                                                                  0 26-02-2026 17:12:56
+C:\Users\sayok\Downloads\SecurityAgentSetup.exe                                                                                                                                    0 17-02-2026 11:57:40
+C:\Users\sayok\AppData\Local\Temp\{143EE5E5-EC98-41FF-B765-EF1281F03E13}\.ba\wixstdba.exe                                                                                          0 01-01-1601 05:30:00
+C:\Users\sayok\AppData\Local\SecurityAgent\agent.exe                                                                                                                               0 17-02-2026 11:14:12
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2026.43.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                           0 30-04-2026 13:08:34
 D:\Games\World War Z - Aftermath\en_us\client\bin\pc\wwzRetail.exe                                                                                                                 0 26-02-2026 18:25:22
-D:\World War Z [FitGirl Repack]\setup.exe                                                                                                                                          0 26-02-2026 18:31:11
-D:\Games\World War Z - Aftermath\_Redist\QuickSFV.EXE                                                                                                                              0 01-01-1601 05:30:00
+C:\Users\sayok\AppData\Local\WisprFlow\app-1.4.384\Wispr Flow.exe                                                                                                                  0 26-02-2026 17:12:56
 C:\Users\sayok\AppData\Local\Temp\IXP000.TMP\dxwsetup.exe                                                                                                                          0 01-01-1601 05:30:00
-D:\Games\World War Z - Aftermath\_Redist\vcredist_x86_2015_x86.exe                                                                                                                 0 01-01-1601 05:30:00
-D:\Games\World War Z - Aftermath\_Redist\vcredist_x64_2015_x64.exe                                                                                                                 0 01-01-1601 05:30:00
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\Fondue.exe                                                                                                                                  0 01-01-1601 05:30:00
 {1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\OptionalFeatures.exe                                                                                                                        0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2615.101.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 07-05-2026 10:09:29
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\VMware\VMware Workstation Pro.lnk                                                                                                           0 08-10-2025 11:33:19
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Tailscale.lnk                                                                                                                               0 12-05-2026 10:07:37
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Chrome Apps\DeepSeek - Into the Unknown.lnk                                                                                                 0 08-02-2026 15:16:00
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\WSL.lnk                                                                                                                                     0 04-03-2026 12:23:03
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\EShare\EShare.lnk                                                                                                                           0 29-08-2025 13:27:34
-C:\Users\sayok\Desktop\nProbe for Windows.lnk                                                                                                                                      0 23-09-2025 20:14:09
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Chrome Apps\WhatsApp Web.lnk                                                                                                                0 16-08-2025 18:32:04
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\SuperDisplay\SuperDisplay Settings.lnk                                                                                                      0 31-08-2025 11:40:42
-C:\Users\sayok\AppData\Roaming\Microsoft\Windows\Start Menu\kali-linux.lnk                                                                                                         0 11-06-2025 09:33:48
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\Perplexity.lnk                                                                                                                      0 23-01-2026 18:45:49
-C:\ProgramData\Microsoft\Windows\Start Menu\Quick Share.lnk                                                                                                                        0 22-10-2025 19:50:22
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Chrome Apps\Perplexity.lnk                                                                                                                  0 13-05-2026 10:17:11
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\JetBrains\IntelliJ IDEA Community Edition 2025.1.lnk                                                                                        0 23-07-2025 18:22:21
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Brave.lnk                                                                                                                                   0 29-07-2025 15:56:22
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\nProbe\nProbe for Windows.lnk                                                                                                               0 10-06-2025 16:23:46
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\Claude.lnk                                                                                                                          0 30-05-2025 14:57:13
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Chrome Apps\Claude.lnk                                                                                                                      0 07-05-2026 16:56:00
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\ChatGPT (1).lnk                                                                                                                     0 27-03-2026 17:10:40
-C:\Users\Public\Desktop\Inno Setup Compiler.lnk                                                                                                                                    0 03-03-2026 18:42:50
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Administrative Tools\Task Scheduler.lnk                                                                                                     0 03-03-2026 18:47:51
-C:\Users\sayok\Desktop\Security Agent.lnk                                                                                                                                          0 17-02-2026 11:14:12
-C:\Users\Public\Desktop\World War Z - Aftermath.lnk                                                                                                                                0 26-02-2026 18:25:22
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Administrative Tools\Registry Editor.lnk                                                                                                    0 20-04-2026 21:33:29
-UEME_CTLSESSION                                                                                                                                                                    0 01-01-1601 05:30:00
-C:\Users\Public\Desktop\Euro Truck Simulator 2.lnk                                                                                                                                 0 11-03-2026 21:28:10
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\MobaXterm\MobaXterm.lnk                                                                                                                     0 30-03-2026 13:18:14
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\qBittorrent\qBittorrent.lnk                                                                                                                 0 11-03-2026 23:19:50
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\OneNote.lnk                                                                                                                                 0 16-12-2025 19:26:46
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Notepad++.lnk                                                                                                                               0 12-02-2026 14:02:13
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Chrome Apps\Gemini.lnk                                                                                                                      0 15-05-2026 10:39:53
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Chrome Apps\YouTube Music.lnk                                                                                                               0 08-11-2025 23:18:42
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Figma.lnk                                                                                                                                   0 30-01-2026 14:58:48
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Zoho Mail - Desktop.lnk                                                                                                                     0 30-01-2026 12:57:19
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\UltraViewer\UltraViewer.lnk                                                                                                                 0 05-05-2026 11:16:14
-C:\Users\sayok\Desktop\Comet.lnk                                                                                                                                                   0 27-01-2026 15:36:00
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Zoom\Zoom Workplace.lnk                                                                                                                     0 03-02-2026 09:40:06
-C:\Users\sayok\AppData\Local\Temp\~nsu.tmp\Un_A.exe                                                                                                                                0 01-01-1601 05:30:00
-UEME_CTLSESSION                                                                                                                                                                    0 01-01-1601 05:30:00
-C:\Users\sayok\AppData\Local\antigravity-updater\pending\Antigravity-x64.exe                                                                                                       0 01-01-1601 05:30:00
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\wscript.exe                                                                                                                                 0 01-01-1601 05:30:00
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Word.lnk                                                                                                                                    0 05-05-2026 11:13:14
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Oracle VM VirtualBox\Oracle VM VirtualBox.lnk                                                                                               0 25-06-2025 11:30:10
-UEME_CTLCUACount:ctor                                                                                                                                                              0 01-01-1601 05:30:00
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\Microsoft Edge.lnk                                                                                                                  0 01-03-2026 20:35:23
-com.google.antigravity                                                                                                                                                             0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\Git\mingw64\bin\git-credential-manager.exe                                                                                                  0 01-01-1601 05:30:00
-C:\Users\sayok\Downloads\CiscoPacketTracer_900_win_64bit.exe                                                                                                                       0 11-05-2026 10:11:59
-Microsoft.Windows.MediaPlayer32                                                                                                                                                    0 28-04-2026 13:37:10
-D:\Intern DXSO\INNO forge\VA\run_audit.bat                                                                                                                                         0 29-04-2026 12:34:30
-C:\Users\sayok\Downloads\Codex Installer.exe                                                                                                                                       0 01-01-1601 05:30:00
-C:\Users\sayok\AppData\Local\Temp\antigravity-stable-user-x64\AntigravitySetup-stable-b2e8a8c5f9322b9bdc2bed64853db731e617e163.exe                                                 0 01-01-1601 05:30:00
-D:\Cisco Packet Tracer 9.0.0\bin\PacketTracer.exe                                                                                                                                  0 11-05-2026 11:14:29
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.GamingApp_2604.1001.9.0_x64__8wekyb3d8bbwe\XboxPcAppCE.exe                                                            0 11-05-2026 10:19:05
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Google Chrome.lnk                                                                                                                           0 15-04-2026 13:28:38
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\System Tools\Task Manager.lnk                                                                                                               0 30-07-2025 11:05:40
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Cisco Packet Tracer\Cisco Packet Tracer.lnk                                                                                                 0 11-05-2026 11:14:29
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\ChatGPT.lnk                                                                                                                         0 04-11-2025 19:27:30
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Oracle VirtualBox\Oracle VirtualBox.lnk                                                                                                     0 28-03-2026 12:08:40
-C:\Users\Public\Desktop\Farming Simulator 22.lnk                                                                                                                                   0 01-02-2026 20:48:25
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\DeepSeek - Into the Unknown.lnk                                                                                                     0 12-10-2025 16:19:09
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Administrative Tools\RecoveryDrive.lnk                                                                                                      0 23-09-2025 20:07:51
-C:\Users\sayok\Desktop\studio64 - Shortcut.lnk                                                                                                                                     0 06-05-2025 09:21:42
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Chrome Apps\ChatGPT.lnk                                                                                                                     0 04-11-2025 20:00:18
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Canva.lnk                                                                                                                                   0 13-05-2026 16:51:46
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\PowerPoint.lnk                                                                                                                              0 02-01-2026 12:10:22
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Discord Inc\Discord.lnk                                                                                                                     0 28-06-2025 13:29:01
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\Visual Studio Code\Visual Studio Code.lnk                                                                                                   0 03-02-2026 09:54:58
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Administrative Tools\Event Viewer.lnk                                                                                                       0 07-08-2025 19:40:44
-{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}\MongoDB Inc\MongoDBCompass.lnk                                                                                                              0 25-05-2025 16:50:56
-{9E3995AB-1F9C-4F13-B827-48B24B6C7174}\TaskBar\Google Chrome.lnk                                                                                                                   0 22-10-2025 11:28:23
-{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}\Excel.lnk                                                                                                                                   0 04-01-2026 12:16:01
-{6D809377-6AF0-444B-8957-A3773F02200E}\JetBrains\IntelliJ IDEA Community Edition 2025.1\bin\Uninstall.exe                                                                          0 08-02-2026 15:11:36
-D:\Games\Farming Simulator 22\x64\FarmingSimulator2022Game.exe                                                                                                                     0 01-02-2026 20:48:25
-matplotlib                                                                                                                                                                         0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\7EE7776C.LinkedInforWindows_3.0.42.0_x64__w1wdnht996qgy\LinkedIn.exe                                                            0 17-12-2025 17:38:22
-Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows                                                                                                              0 27-04-2026 14:53:12
-Chrome._crx_hmjcdonmhilekckjkeoknbiipb                                                                                                                                             0 08-02-2026 15:16:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\JetBrains\IntelliJ IDEA Community Edition 2025.1\bin\idea64.exe                                                                             0 23-07-2025 18:22:21
-Chrome._crx_fmpnliohjhlpbfagaolkdacoja                                                                                                                                             0 07-05-2026 16:56:00
-Chrome._crx_ifgiophijecigdffnkiafccope                                                                                                                                             0 13-05-2026 10:17:11
-MSTeams_8wekyb3d8bbwe!MSTeams                                                                                                                                                      0 31-10-2025 11:19:52
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\RecoveryDrive.exe                                                                                                                           0 23-09-2025 20:07:51
-Microsoft.ScreenSketch_8wekyb3d8bbwe!App                                                                                                                                           0 15-05-2026 12:51:45
-Windows.Internal.ShellExperience.SharePicker                                                                                                                                       0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\Python312\python.exe                                                                                                                        0 02-10-2024 21:58:07
-{6D809377-6AF0-444B-8957-A3773F02200E}\WinRAR\WinRAR.exe                                                                                                                           0 30-09-2025 09:23:58
-Chrome.UserData.SystemProfile                                                                                                                                                      0 01-01-1601 05:30:00
-zoom.us.Zoom Video Meetings                                                                                                                                                        0 03-02-2026 09:40:06
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\cleanmgr.exe                                                                                                                                0 04-07-2025 13:33:08
-Microsoft.Office.ONENOTE.EXE.15                                                                                                                                                    0 04-01-2026 12:11:17
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\pcaui.exe                                                                                                                                   0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\28017CharlesMilette.TranslucentTB_2025.1.0.0_x64__v826wp6bftszj\TranslucentTB.exe                                               0 11-03-2026 23:25:29
-Microsoft.Whiteboard_8wekyb3d8bbwe!Whiteboard                                                                                                                                      0 25-09-2025 21:35:21
-D:\VMware-workstation-full-17.6.3-24583834.exe                                                                                                                                     0 07-07-2025 10:54:56
-C:\Users\sayok\Downloads\SuperDisplay_Installer_v1.1.10.exe                                                                                                                        0 05-07-2025 14:30:40
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.Whiteboard_53.20111.128.0_x64__8wekyb3d8bbwe\MicrosoftWhiteboard\MicrosoftWhiteboard.exe                              0 25-09-2025 21:35:21
-VMware.Workstation.vmui                                                                                                                                                            0 08-10-2025 11:33:19
-{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\ossec-agent\win32ui.exe                                                                                                                     0 24-07-2025 19:04:51
-Microsoft.AutoGenerated.{BB044BFD-25B7-2FAA-22A8-6371A93E0456}                                                                                                                     0 07-08-2025 19:40:44
-C:\Users\sayok\Downloads\tailscale-setup-1.84.2.exe                                                                                                                                0 21-07-2025 17:01:46
-{6D809377-6AF0-444B-8957-A3773F02200E}\Tailscale\tailscale-ipn.exe                                                                                                                 0 12-05-2026 10:07:37
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.Paint_11.2504.531.0_x64__8wekyb3d8bbwe\PaintApp\mspaint.exe                                                           0 05-07-2025 14:46:58
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\services.msc                                                                                                                                0 23-02-2026 09:55:50
-Microsoft.Windows.AdministrativeTools                                                                                                                                              0 24-11-2025 17:02:00
-Chrome.DevToolsApp                                                                                                                                                                 0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\nProbe\nprobe.exe                                                                                                                           0 23-09-2025 20:14:09
-Microsoft.WSL                                                                                                                                                                      0 04-03-2026 12:23:03
-Microsoft.WindowsAlarms_8wekyb3d8bbwe!App                                                                                                                                          0 24-02-2026 22:29:44
-C:\Users\sayok\Downloads\MediaCreationTool_22H2 (1).exe                                                                                                                            0 01-07-2025 19:54:26
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2504.62.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 28-07-2025 19:33:03
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.YourPhone_1.25052.76.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe                                                     0 30-06-2025 09:53:57
-Microsoft.WindowsCamera_8wekyb3d8bbwe!App                                                                                                                                          0 30-04-2026 13:42:29
-MSEdge.UserData.Profile2                                                                                                                                                           0 01-03-2026 20:35:23
-Microsoft.LockApp_cw5n1h2txyewy!WindowsDefaultLockScreen                                                                                                                           0 01-01-1601 05:30:00
-Microsoft.Windows.ShellExperienceHost_cw5n1h2txyewy!App                                                                                                                            0 01-01-1601 05:30:00
-Microsoft.SecHealthUI_8wekyb3d8bbwe!SecHealthUI                                                                                                                                    0 05-11-2025 16:36:10
-MicrosoftWindows.Client.CBS_cw5n1h2txyewy!WebExperienceHost                                                                                                                        0 01-01-1601 05:30:00
-Microsoft.AutoGenerated.{923DD477-5846-686B-A659-0FCCD73851A8}                                                                                                                     0 30-07-2025 11:05:40
-Microsoft.Copilot_8wekyb3d8bbwe!App                                                                                                                                                0 01-08-2025 18:09:34
-E046963F.LenovoCompanion_k1h2ywk1493x8!App                                                                                                                                         0 11-05-2026 09:57:00
-Microsoft.Windows.Shell.RunDialog                                                                                                                                                  0 01-01-1601 05:30:00
-UEME_CTLSESSION                                                                                                                                                                    0 01-01-1601 05:30:00
-UEME_CTLSESSION                                                                                                                                                                    0 01-01-1601 05:30:00
-UEME_CTLSESSION                                                                                                                                                                    0 01-01-1601 05:30:00
-UEME_CTLSESSION                                                                                                                                                                    0 01-01-1601 05:30:00
-UEME_CTLCUACount:ctor                                                                                                                                                              0 01-01-1601 05:30:00
-MicrosoftWindows.Client.CBS_cw5n1h2txyewy!CortanaUI                                                                                                                                0 01-01-1601 05:30:00
-Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy!App                                                                                                                        0 01-01-1601 05:30:00
-Microsoft.WindowsCalculator_8wekyb3d8bbwe!App                                                                                                                                      0 26-08-2025 11:06:15
-Microsoft.Paint_8wekyb3d8bbwe!App                                                                                                                                                  0 25-09-2025 17:03:49
-Microsoft.Windows.WindowsInstaller                                                                                                                                                 0 01-01-1601 05:30:00
-Microsoft.Office.EXCEL.EXE.15                                                                                                                                                      0 12-05-2026 22:45:53
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\EaseOfAccessDialog.exe                                                                                                                      0 01-01-1601 05:30:00
-Microsoft.WindowsTerminal_8wekyb3d8bbwe!App                                                                                                                                        0 01-01-1601 05:30:00
-Chrome..profile.Default                                                                                                                                                            0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\McAfee\WebAdvisor\uihost.exe                                                                                                                0 01-01-1601 05:30:00
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\OpenWith.exe                                                                                                                                0 01-01-1601 05:30:00
-C:\Users\sayok\AppData\Local\Temp\~nsuA.tmp\Un_A.exe                                                                                                                               0 01-01-1601 05:30:00
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\msiexec.exe                                                                                                                                 0 25-03-2026 12:50:48
-Chrome._crx_cadlkienfkbeoongdcgmdikeeg                                                                                                                                             0 04-11-2025 20:00:18
-AdvancedMicroDevicesInc-2.AMDRadeonSoftware_0a9344xs7nr4m!AMDRadeonsoftwareUWP                                                                                                     0 28-11-2024 17:36:43
-{6D809377-6AF0-444B-8957-A3773F02200E}\Oracle\VirtualBox\VirtualBox.exe                                                                                                            0 28-03-2026 12:08:40
-{6D809377-6AF0-444B-8957-A3773F02200E}\Oracle\VirtualBox\VirtualBoxVM.exe                                                                                                          0 26-01-2025 10:04:12
-Microsoft.Office.WINWORD.EXE.15                                                                                                                                                    0 12-05-2026 22:37:18
-Microsoft.VisualStudioCode                                                                                                                                                         0 30-03-2026 10:28:13
-com.squirrel.Discord.Discord                                                                                                                                                       0 28-06-2025 13:29:01
-Microsoft.YourPhone_8wekyb3d8bbwe!App                                                                                                                                              0 12-02-2026 13:01:28
-E0469640.LenovoUtility_5grkq8ppsgwt4!LenovoUtility                                                                                                                                 0 01-01-1601 05:30:00
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\PickerHost.exe                                                                                                                              0 01-01-1601 05:30:00
-com.canva.CanvaDesktop                                                                                                                                                             0 13-05-2026 16:51:46
-{6D809377-6AF0-444B-8957-A3773F02200E}\Elastic\Agent\data\elastic-agent-8.13.4-a2e31a\elastic-agent.exe                                                                            0 30-07-2025 12:33:50
-{6D809377-6AF0-444B-8957-A3773F02200E}\Notepad++\notepad++.exe                                                                                                                     0 12-02-2026 14:02:13
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\E046963F.LenovoCompanion_10.2511.10.0_x64__k1h2ywk1493x8\LenovoVantage\LenovoVantage.exe                                        0 04-03-2026 22:53:52
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2587.9.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                        0 04-02-2026 21:22:24
-C:\Users\sayok\Downloads\npp.8.9.Installer.x64.exe                                                                                                                                 0 28-12-2025 09:54:07
-C:\Users\sayok\Downloads\Wispr Flow Setup.exe                                                                                                                                      0 06-01-2026 13:57:15
-C:\Users\sayok\Downloads\UltraViewer_setup_6.6.124_en.exe                                                                                                                          0 07-01-2026 12:23:18
-{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\UltraViewer\UltraViewer_Desktop.exe                                                                                                         0 05-05-2026 11:16:14
-C:\Users\sayok\AppData\Local\SquirrelTemp\Update.exe                                                                                                                               0 01-01-1601 05:30:00
-C:\Users\sayok\AppData\Local\Temp\CometInstaller\comet_installer.exe                                                                                                               0 01-01-1601 05:30:00
-Chrome.antigravitybrowrprofile.Default                                                                                                                                             0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\E046963F.LenovoCompanion_10.2509.13.0_x64__k1h2ywk1493x8\LenovoVantage\LenovoVantage.exe                                        0 23-11-2025 13:33:11
-MicrosoftWindows.Client.CBS_cw5n1h2txyewy!CortanaUIFullTrustApp                                                                                                                    0 01-01-1601 05:30:00
-Chrome._crx_cinhimbnkkghhklpknlkffjgod                                                                                                                                             0 08-11-2025 23:18:42
-Windows.PrintDialog_cw5n1h2txyewy!Microsoft.Windows.PrintDialog                                                                                                                    0 01-01-1601 05:30:00
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\CredentialUIBroker.exe                                                                                                                      0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.1111.100_x64__8wekyb3d8bbwe\olk.exe                                                          0 16-12-2025 19:34:17
-C:\Users\sayok\Downloads\Antigravity.exe                                                                                                                                           0 26-02-2026 15:57:09
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.926.200_x64__8wekyb3d8bbwe\olk.exe                                                           0 05-12-2025 01:25:28
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2025.328.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                          0 05-02-2026 11:39:24
-C:\Users\sayok\AppData\Local\WisprFlow\app-1.4.155\resources\Release\Wispr Flow Helper.exe                                                                                         0 01-01-1601 05:30:00
-Chrome.scopeddir26144123808066.Default                                                                                                                                             0 01-01-1601 05:30:00
-Chrome.scopeddir12140178123362.Default                                                                                                                                             0 01-01-1601 05:30:00
-Chrome.scopeddir10996282362600.Default                                                                                                                                             0 01-01-1601 05:30:00
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\Fondue.exe                                                                                                                                  0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\MicrosoftCorporationII.WindowsSubsystemForLinux_2.4.11.0_x64__8wekyb3d8bbwe\wsl.exe                                             0 23-02-2026 13:26:09
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2605.103.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 28-02-2026 09:43:31
+D:\Games\World War Z - Aftermath\_Redist\vcredist_x86_2015_x86.exe                                                                                                                 0 01-01-1601 05:30:00
+D:\Games\World War Z - Aftermath\_Redist\QuickSFV.EXE                                                                                                                              0 01-01-1601 05:30:00
+D:\World War Z [FitGirl Repack]\setup.exe                                                                                                                                          0 26-02-2026 18:31:11
+{6D809377-6AF0-444B-8957-A3773F02200E}\Tailscale\tailscale.exe                                                                                                                     0 12-02-2026 20:07:41
 C:\Users\sayok\AppData\Roaming\Zoom\bin\zTscoder.exe                                                                                                                               0 01-01-1601 05:30:00
-C:\Users\sayok\Downloads\ngrok-v3-stable-windows-amd64\ngrok.exe                                                                                                                   0 03-02-2026 21:38:53
-C:\Users\sayok\AppData\Local\Programs\Antigravity\tools\inno_updater.exe                                                                                                           0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2026.34.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                           0 12-02-2026 12:05:27
-MicrosoftWindows.Client.CBS_cw5n1h2txyewy!InputApp                                                                                                                                 0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2587.10.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                       0 17-02-2026 22:42:20
 D:\qBittorrent\qbittorrent.exe                                                                                                                                                     0 11-03-2026 23:19:50
-com.squirrel.Figma.Figma                                                                                                                                                           0 30-01-2026 14:58:48
-C:\Users\sayok\Downloads\FigmaSetup.exe                                                                                                                                            0 12-01-2026 10:12:38
-C:\Users\sayok\Downloads\comet_installer_latest.exe                                                                                                                                0 10-01-2026 22:36:45
-Comet.T45QWCUFMISRGJLYZMI425TMRE                                                                                                                                                   0 27-01-2026 15:36:00
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\diskmgmt.msc                                                                                                                                0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.1208.200_x64__8wekyb3d8bbwe\olk.exe                                                          0 27-04-2026 14:53:12
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2587.10.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                       0 17-02-2026 22:42:20
+C:\Users\sayok\Downloads\ngrok-v3-stable-windows-amd64\ngrok.exe                                                                                                                   0 03-02-2026 21:38:53
 C:\Users\sayok\Downloads\zoho-mail-desktop-lite-installer-x64-v1.7.4.exe                                                                                                           0 30-01-2026 12:45:44
 C:\xampp\uninstall.exe                                                                                                                                                             0 23-01-2026 12:35:54
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\diskmgmt.msc                                                                                                                                0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.1208.200_x64__8wekyb3d8bbwe\olk.exe                                                          0 27-04-2026 14:53:12
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.Windows.Photos_2025.11120.5001.0_x64__8wekyb3d8bbwe\Photos.exe                                                        0 27-01-2026 10:11:10
-{6D809377-6AF0-444B-8957-A3773F02200E}\Mettl\MSB\App\MSB.exe                                                                                                                       0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\Mettl\MSB\App\SafeExamBrowser.exe                                                                                                           0 01-01-1601 05:30:00
-C:\Users\sayok\Downloads\MSB.exe                                                                                                                                                   0 21-08-2025 14:53:45
-C:\Users\sayok\AppData\Local\Temp\{973FAA5B-0BCB-4B6E-92D4-486BC5F54F1E}\.cr\MSB.exe                                                                                               0 01-01-1601 05:30:00
-{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\DroidCam\uninstall.exe                                                                                                                      0 21-08-2025 15:03:02
-{6D809377-6AF0-444B-8957-A3773F02200E}\SuperDisplay\MirrorSettings.exe                                                                                                             0 31-08-2025 11:40:42
-Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy!FullTrustApp                                                                                                               0 01-01-1601 05:30:00
-C:\Users\sayok\Downloads\sabtool_win8_10_11_v170530\sabtool_win8_10_11_v170530\SAB-Proctor.exe                                                                                     0 25-08-2025 13:57:09
-{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\sihost.exe                                                                                                                                  0 01-01-1601 05:30:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2506.35.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 21-08-2025 23:44:17
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\E046963F.LenovoCompanion_10.2506.10.0_x64__k1h2ywk1493x8\LenovoVantage\LenovoVantage.exe                                        0 21-09-2025 18:54:45
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.YourPhone_1.25071.54.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe                                                     0 17-08-2025 23:03:35
-{F38BF404-1D43-42F2-9305-67DE0B28FC23}\regedit.exe                                                                                                                                 0 20-04-2026 21:33:29
-Microsoft.WindowsSoundRecorder_8wekyb3d8bbwe!App                                                                                                                                   0 30-07-2025 12:48:13
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.YourPhone_1.25112.36.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe                                                     0 12-02-2026 13:01:28
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2026.40.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                           0 13-02-2026 13:03:03
+{6D809377-6AF0-444B-8957-A3773F02200E}\Tailscale\tailscaled.exe                                                                                                                    0 12-02-2026 20:07:26
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2510.14.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 24-02-2026 22:47:19
+C:\Users\sayok\AppData\Local\Temp\~nsu1.tmp\Un.exe                                                                                                                                 0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2026.34.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                           0 12-02-2026 12:05:27
+C:\Users\sayok\AppData\Local\Programs\Antigravity\tools\inno_updater.exe                                                                                                           0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\Npcap\uninstall.exe                                                                                                                         0 08-02-2026 15:12:39
+{6D809377-6AF0-444B-8957-A3773F02200E}\JetBrains\IntelliJ IDEA Community Edition 2025.1\bin\Uninstall.exe                                                                          0 08-02-2026 15:11:36
+Microsoft.Office.Outlook.exe.15                                                                                                                                                    0 01-01-1601 05:30:00
+D:\Intern DXSO\vuln\assess V1\script-redesign\audit script\VA_claud_Audit.bat                                                                                                      0 17-04-2026 17:24:18
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2615.101.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 07-05-2026 10:09:29
+D:\Intern DXSO\vuln\assess V1\script-redesign\audit script\script\run_audit.bat                                                                                                    0 28-04-2026 14:25:26
+D:\Intern DXSO\vuln\assess V1\script-redesign\audit script\Chat_audit.bat                                                                                                          0 17-04-2026 16:39:41
+C:\test.bat                                                                                                                                                                        0 06-04-2026 14:40:31
+D:\Intern DXSO\vuln\test.bat                                                                                                                                                       0 28-03-2026 12:25:21
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2613.101.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 27-04-2026 09:50:58
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2611.102.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 15-04-2026 11:45:11
+D:\Intern DXSO\INNO forge\VA\run_audit.bat                                                                                                                                         0 29-04-2026 12:34:30
+C:\Users\sayok\AppData\Local\antigravity-updater\pending\Antigravity-x64.exe                                                                                                       0 01-01-1601 05:30:00
+C:\Users\sayok\AppData\Local\Temp\antigravity-stable-user-x64\AntigravitySetup-stable-b2e8a8c5f9322b9bdc2bed64853db731e617e163.exe                                                 0 01-01-1601 05:30:00
+C:\Users\sayok\AppData\Local\Temp\~nsu.tmp\Un_A.exe                                                                                                                                0 01-01-1601 05:30:00
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\wscript.exe                                                                                                                                 0 01-01-1601 05:30:00
+C:\Users\sayok\Downloads\Codex Installer.exe                                                                                                                                       0 01-01-1601 05:30:00
+C:\Users\sayok\Downloads\CiscoPacketTracer_900_win_64bit.exe                                                                                                                       0 11-05-2026 10:11:59
+{6D809377-6AF0-444B-8957-A3773F02200E}\Git\mingw64\bin\git-credential-manager.exe                                                                                                  0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.GamingApp_2604.1001.9.0_x64__8wekyb3d8bbwe\XboxPcAppCE.exe                                                            0 11-05-2026 10:19:05
+D:\Cisco Packet Tracer 9.0.0\bin\PacketTracer.exe                                                                                                                                  0 11-05-2026 11:14:29
+C:\Users\sayok\Downloads\innosetup-6.7.1.exe                                                                                                                                       0 03-03-2026 13:51:20
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2606.102.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 25-03-2026 22:59:55
+{6D809377-6AF0-444B-8957-A3773F02200E}\ScannerAppliance\unins000.exe                                                                                                               0 03-03-2026 18:53:27
+D:\Intern DXSO\vuln\E-T-E vuln\dist\ScannerAppliance_Setup.exe                                                                                                                     0 03-03-2026 17:46:07
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\dxdiag.exe                                                                                                                                  0 26-02-2026 18:27:17
+D:\Games\World War Z - Aftermath\_Redist\vc_redist.x86.exe                                                                                                                         0 01-01-1601 05:30:00
+D:\Games\World War Z - Aftermath\_Redist\vcredist_x64_2015_x64.exe                                                                                                                 0 01-01-1601 05:30:00
+{D65231B0-B2F1-4857-A4CE-A8E7C6EA7D27}\cmd.exe                                                                                                                                     0 01-01-1601 05:30:00
+D:\Games\World War Z - Aftermath\_Redist\vc_redist.x64.exe                                                                                                                         0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.GamingApp_2602.1001.5.0_x64__8wekyb3d8bbwe\XboxPcAppCE.exe                                                            0 08-03-2026 15:15:13
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\19453.net.Rufus_4.13.2316.0_x64__y8nh7bq2a8dtt\rufus\rufus.exe                                                                  0 26-03-2026 01:10:22
+{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\Mobatek\MobaXterm\MobaXterm.exe                                                                                                             0 30-03-2026 13:18:14
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2512.26.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 20-04-2026 21:39:25
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2607.106.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                      0 06-04-2026 21:20:16
+D:\Games\Euro Truck Simulator 2\bin\win_x64\eurotrucks2.exe                                                                                                                        0 11-03-2026 21:28:10
+D:\Forza Horizon 4 [FitGirl Repack]\setup.exe                                                                                                                                      0 09-03-2026 21:57:35
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.GamingServices_34.110.25001.0_x64__8wekyb3d8bbwe\GamingServicesUI\gamingservicesui.exe                                0 01-01-1601 05:30:00
+D:\Games\Euro Truck Simulator 2\_Redist\QuickSFV.EXE                                                                                                                               0 01-01-1601 05:30:00
+D:\Euro Truck Simulator 2 [FitGirl Repack]\setup_win10_11.exe                                                                                                                      0 11-03-2026 20:27:49
+C:\Users\sayok\Downloads\FigmaSetup.exe                                                                                                                                            0 12-01-2026 10:12:38
+C:\Users\sayok\Downloads\SuperDisplay_Installer_v1.1.10.exe                                                                                                                        0 05-07-2025 14:30:40
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.Paint_11.2504.531.0_x64__8wekyb3d8bbwe\PaintApp\mspaint.exe                                                           0 05-07-2025 14:46:58
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.Whiteboard_53.20111.128.0_x64__8wekyb3d8bbwe\MicrosoftWhiteboard\MicrosoftWhiteboard.exe                              0 25-09-2025 21:35:21
+C:\Users\sayok\Downloads\tailscale-setup-1.84.2.exe                                                                                                                                0 21-07-2025 17:01:46
+D:\VMware-workstation-full-17.6.3-24583834.exe                                                                                                                                     0 07-07-2025 10:54:56
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\services.msc                                                                                                                                0 23-02-2026 09:55:50
+{6D809377-6AF0-444B-8957-A3773F02200E}\nProbe\nprobe.exe                                                                                                                           0 23-09-2025 20:14:09
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2504.62.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 28-07-2025 19:33:03
+C:\Users\sayok\Downloads\MediaCreationTool_22H2 (1).exe                                                                                                                            0 01-07-2025 19:54:26
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.YourPhone_1.25052.76.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe                                                     0 30-06-2025 09:53:57
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.312.200_x64__8wekyb3d8bbwe\olk.exe                                                           0 15-08-2025 19:03:32
-Chrome._crx_hnpfjngllnfapefoaidbinmjnm                                                                                                                                             0 16-08-2025 18:32:04
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.806.300_x64__8wekyb3d8bbwe\olk.exe                                                           0 08-10-2025 14:10:25
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.YourPhone_1.25071.54.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe                                                     0 17-08-2025 23:03:35
 C:\Users\sayok\Downloads\VSCodeUserSetup-x64-1.92.2.exe                                                                                                                            0 16-08-2025 16:44:47
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.806.300_x64__8wekyb3d8bbwe\olk.exe                                                           0 08-10-2025 14:10:25
 C:\Users\sayok\Downloads\WhatsApp Installer.exe                                                                                                                                    0 16-08-2025 18:19:45
-C:\ProgramData\Package Cache\{25ade399-63db-4212-9871-8d86e13a5e21}\MettlSecureBrowserInstaller.exe                                                                                0 23-09-2025 20:00:08
-Chrome._crx_cadlkdcgmdikeeg.UserData.Profile5                                                                                                                                      0 27-03-2026 17:10:40
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\MSTeams_25275.2601.4002.2815_x64__8wekyb3d8bbwe\ms-teams.exe                                                                    0 31-10-2025 11:19:52
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\MSTeams_25241.203.3947.4411_x64__8wekyb3d8bbwe\ms-teams.exe                                                                     0 09-10-2025 09:30:05
-D:\Cisco Packet Tracer 8.2.2\unins000.exe                                                                                                                                          0 12-10-2025 13:28:50
-Chrome._crx_akmpjlhfgidndncbdfjpniighc                                                                                                                                             0 15-05-2026 10:39:53
+{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\ossec-agent\win32ui.exe                                                                                                                     0 24-07-2025 19:04:51
+{6D809377-6AF0-444B-8957-A3773F02200E}\Tailscale\tailscale-ipn.exe                                                                                                                 0 12-05-2026 10:07:37
+{6D809377-6AF0-444B-8957-A3773F02200E}\Elastic\Agent\data\elastic-agent-8.13.4-a2e31a\elastic-agent.exe                                                                            0 30-07-2025 12:33:50
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\E046963F.LenovoCompanion_10.2506.10.0_x64__k1h2ywk1493x8\LenovoVantage\LenovoVantage.exe                                        0 21-09-2025 18:54:45
+{F38BF404-1D43-42F2-9305-67DE0B28FC23}\regedit.exe                                                                                                                                 0 20-04-2026 21:33:29
+{6D809377-6AF0-444B-8957-A3773F02200E}\McAfee\WebAdvisor\uihost.exe                                                                                                                0 01-01-1601 05:30:00
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\EaseOfAccessDialog.exe                                                                                                                      0 01-01-1601 05:30:00
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\msiexec.exe                                                                                                                                 0 25-03-2026 12:50:48
+C:\Users\sayok\AppData\Local\Temp\~nsuA.tmp\Un_A.exe                                                                                                                               0 01-01-1601 05:30:00
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\OpenWith.exe                                                                                                                                0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\Oracle\VirtualBox\VirtualBox.exe                                                                                                            0 28-03-2026 12:08:40
+Microsoft.Office.WINWORD.EXE.15                                                                                                                                                    0 12-05-2026 22:37:18
+{6D809377-6AF0-444B-8957-A3773F02200E}\Oracle\VirtualBox\VirtualBoxVM.exe                                                                                                          0 26-01-2025 10:04:12
+Microsoft.Office.EXCEL.EXE.15                                                                                                                                                      0 12-05-2026 22:45:53
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\PickerHost.exe                                                                                                                              0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\7EE7776C.LinkedInforWindows_3.0.42.0_x64__w1wdnht996qgy\LinkedIn.exe                                                            0 17-12-2025 17:38:22
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\RecoveryDrive.exe                                                                                                                           0 23-09-2025 20:07:51
+D:\Games\Farming Simulator 22\x64\FarmingSimulator2022Game.exe                                                                                                                     0 01-02-2026 20:48:25
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\28017CharlesMilette.TranslucentTB_2025.1.0.0_x64__v826wp6bftszj\TranslucentTB.exe                                               0 11-03-2026 23:25:29
+{6D809377-6AF0-444B-8957-A3773F02200E}\JetBrains\IntelliJ IDEA Community Edition 2025.1\bin\idea64.exe                                                                             0 23-07-2025 18:22:21
+{6D809377-6AF0-444B-8957-A3773F02200E}\WinRAR\WinRAR.exe                                                                                                                           0 30-09-2025 09:23:58
+{6D809377-6AF0-444B-8957-A3773F02200E}\Python312\python.exe                                                                                                                        0 02-10-2024 21:58:07
+Microsoft.Office.ONENOTE.EXE.15                                                                                                                                                    0 04-01-2026 12:11:17
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\cleanmgr.exe                                                                                                                                0 04-07-2025 13:33:08
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\pcaui.exe                                                                                                                                   0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2506.35.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 21-08-2025 23:44:17
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2025.328.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                          0 05-02-2026 11:39:24
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.926.200_x64__8wekyb3d8bbwe\olk.exe                                                           0 05-12-2025 01:25:28
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.OutlookForWindows_1.2025.1111.100_x64__8wekyb3d8bbwe\olk.exe                                                          0 16-12-2025 19:34:17
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\5319275A.WhatsAppDesktop_2.2587.9.0_x64__cv1g1gvanyjgm\WhatsApp.Root.exe                                                        0 04-02-2026 21:22:24
+C:\Users\sayok\Downloads\Antigravity.exe                                                                                                                                           0 26-02-2026 15:57:09
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\OpenAI.ChatGPT-Desktop_1.2025.258.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe                                                          0 05-12-2025 10:54:00
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2508.38.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 31-12-2025 23:22:58
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2507.26.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 30-10-2025 11:39:40
-OpenAI.ChatGPT-Desktop_2p2nqsd0c76g0!ChatGPT                                                                                                                                       0 30-04-2026 13:08:34
-{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.Paint_11.2507.371.0_x64__8wekyb3d8bbwe\PaintApp\mspaint.exe                                                           0 25-09-2025 17:03:49
-C:\ProgramData\Caphyon\Advanced Installer\{E06E4B59-F551-41C6-9E9E-4650C1538114}\SuperDisplay_Installer_v1.1.10.exe                                                                0 01-09-2025 10:56:45
-{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\EShare\uninst.exe                                                                                                                           0 02-09-2025 09:51:24
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.WindowsNotepad_11.2508.38.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe                                                    0 31-12-2025 23:22:58
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\CredentialUIBroker.exe                                                                                                                      0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\E046963F.LenovoCompanion_10.2509.13.0_x64__k1h2ywk1493x8\LenovoVantage\LenovoVantage.exe                                        0 23-11-2025 13:33:11
+C:\Users\sayok\Downloads\UltraViewer_setup_6.6.124_en.exe                                                                                                                          0 07-01-2026 12:23:18
+C:\Users\sayok\AppData\Local\Temp\CometInstaller\comet_installer.exe                                                                                                               0 01-01-1601 05:30:00
+{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\UltraViewer\UltraViewer_Desktop.exe                                                                                                         0 05-05-2026 11:16:14
+C:\Users\sayok\Downloads\comet_installer_latest.exe                                                                                                                                0 10-01-2026 22:36:45
+C:\Users\sayok\AppData\Local\WisprFlow\app-1.4.155\resources\Release\Wispr Flow Helper.exe                                                                                         0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\Notepad++\notepad++.exe                                                                                                                     0 12-02-2026 14:02:13
+C:\Users\sayok\Downloads\npp.8.9.Installer.x64.exe                                                                                                                                 0 28-12-2025 09:54:07
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\E046963F.LenovoCompanion_10.2511.10.0_x64__k1h2ywk1493x8\LenovoVantage\LenovoVantage.exe                                        0 04-03-2026 22:53:52
+C:\Users\sayok\AppData\Local\SquirrelTemp\Update.exe                                                                                                                               0 01-01-1601 05:30:00
+C:\Users\sayok\Downloads\Wispr Flow Setup.exe                                                                                                                                      0 06-01-2026 13:57:15
+{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\sihost.exe                                                                                                                                  0 01-01-1601 05:30:00
+C:\Users\sayok\Downloads\sabtool_win8_10_11_v170530\sabtool_win8_10_11_v170530\SAB-Proctor.exe                                                                                     0 25-08-2025 13:57:09
+{6D809377-6AF0-444B-8957-A3773F02200E}\SuperDisplay\MirrorSettings.exe                                                                                                             0 31-08-2025 11:40:42
 C:\Users\sayok\Downloads\EShareClient_v7.6.701.exe                                                                                                                                 0 01-01-1601 05:30:00
-{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\EShare\EShare.exe                                                                                                                           0 29-08-2025 13:27:34
-C:\Users\sayok\AppData\Local\Temp\{CEC1FB56-76AE-4DDA-9FB8-0220C765B6E0}\.cr\MSB.exe                                                                                               0 01-01-1601 05:30:00
-MicrosoftCorporationII.QuickAssist_8wekyb3d8bbwe!App                                                                                                                               0 25-09-2025 11:48:10
-NearbyShare_21hpf16v5xp10!NearbyShare                                                                                                                                              0 22-10-2025 19:50:22
-{6D809377-6AF0-444B-8957-A3773F02200E}\nProbe\unins000.exe                                                                                                                         0 23-09-2025 20:14:41
+C:\ProgramData\Package Cache\{25ade399-63db-4212-9871-8d86e13a5e21}\MettlSecureBrowserInstaller.exe                                                                                0 23-09-2025 20:00:08
+C:\Users\sayok\AppData\Local\Temp\{973FAA5B-0BCB-4B6E-92D4-486BC5F54F1E}\.cr\MSB.exe                                                                                               0 01-01-1601 05:30:00
+C:\Users\sayok\Downloads\MSB.exe                                                                                                                                                   0 21-08-2025 14:53:45
+{6D809377-6AF0-444B-8957-A3773F02200E}\Mettl\MSB\App\MSB.exe                                                                                                                       0 01-01-1601 05:30:00
+{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\DroidCam\uninstall.exe                                                                                                                      0 21-08-2025 15:03:02
+{6D809377-6AF0-444B-8957-A3773F02200E}\Mettl\MSB\App\SafeExamBrowser.exe                                                                                                           0 01-01-1601 05:30:00
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\Microsoft.Paint_11.2507.371.0_x64__8wekyb3d8bbwe\PaintApp\mspaint.exe                                                           0 25-09-2025 17:03:49
 {6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\MicrosoftCorporationII.QuickAssist_2.0.29.0_x64__8wekyb3d8bbwe\Microsoft.RemoteAssistance.QuickAssist\QuickAssist.exe           0 25-09-2025 11:48:09
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\MSTeams_25241.203.3947.4411_x64__8wekyb3d8bbwe\ms-teams.exe                                                                     0 09-10-2025 09:30:05
+{6D809377-6AF0-444B-8957-A3773F02200E}\WindowsApps\MSTeams_25275.2601.4002.2815_x64__8wekyb3d8bbwe\ms-teams.exe                                                                    0 31-10-2025 11:19:52
+D:\Cisco Packet Tracer 8.2.2\unins000.exe                                                                                                                                          0 12-10-2025 13:28:50
+C:\ProgramData\Caphyon\Advanced Installer\{E06E4B59-F551-41C6-9E9E-4650C1538114}\SuperDisplay_Installer_v1.1.10.exe                                                                0 01-09-2025 10:56:45
+{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\EShare\EShare.exe                                                                                                                           0 29-08-2025 13:27:34
+{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\EShare\uninst.exe                                                                                                                           0 02-09-2025 09:51:24
+{6D809377-6AF0-444B-8957-A3773F02200E}\nProbe\unins000.exe                                                                                                                         0 23-09-2025 20:14:41
+C:\Users\sayok\AppData\Local\Temp\{CEC1FB56-76AE-4DDA-9FB8-0220C765B6E0}\.cr\MSB.exe                                                                                               0 01-01-1601 05:30:00
 
 
 
