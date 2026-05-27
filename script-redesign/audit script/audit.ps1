@@ -364,6 +364,105 @@ Out-File $outputFile -Append -Encoding UTF8
 "==== AUDIT POLICY ====" | Out-File $outputFile -Append -Encoding UTF8
 auditpol /get /category:* | Out-File $outputFile -Append -Encoding UTF8
 
+# ================= BROWSER HISTORY =================
+
+"==== BROWSER HISTORY ====" | Out-File $outputFile -Append -Encoding UTF8
+
+try {
+    $sqliteExe = Join-Path $PSScriptRoot "sqlite3.exe"
+    if (!(Test-Path $sqliteExe)) {
+        "sqlite3.exe not found beside script. Browser history collection skipped." | Out-File $outputFile -Append -Encoding UTF8
+    }
+    else {
+        $Browsers = @(
+            @{
+                Name = "Chrome"
+                Path = "$env:LOCALAPPDATA\Google\Chrome\User Data"
+            },
+            @{
+                Name = "Edge"
+                Path = "$env:LOCALAPPDATA\Microsoft\Edge\User Data"
+            },
+            @{
+                Name = "Brave"
+                Path = "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data"
+            },
+            @{
+                Name = "Opera"
+                Path = "$env:APPDATA\Opera Software\Opera Stable"
+            }
+        )
+
+        foreach ($browser in $Browsers) {
+            if (Test-Path $browser.Path) {
+                "----------------------------------------" | Out-File $outputFile -Append -Encoding UTF8
+                "Browser: $($browser.Name)" | Out-File $outputFile -Append -Encoding UTF8
+
+                # Detect Profiles
+                $profiles = @()
+                if ($browser.Name -eq "Opera") {
+                    $profiles += @{
+                        Name = "Default"
+                        History = Join-Path $browser.Path "History"
+                    }
+                }
+                else {
+                    $profileDirs = Get-ChildItem $browser.Path -Directory -ErrorAction SilentlyContinue | Where-Object {
+                        $_.Name -eq "Default" -or $_.Name -like "Profile*"
+                    }
+                    foreach ($prof in $profileDirs) {
+                        $profiles += @{
+                            Name = $prof.Name
+                            History = Join-Path $prof.FullName "History"
+                        }
+                    }
+                }
+
+                foreach ($profile in $profiles) {
+                    if (Test-Path $profile.History) {
+                        try {
+                            $tempDb = Join-Path $env:TEMP "$($browser.Name)_$($profile.Name)_History.db"
+                            Copy-Item $profile.History $tempDb -Force
+
+                            "Profile: $($profile.Name)" | Out-File $outputFile -Append -Encoding UTF8
+
+                            $query = @"
+SELECT
+    url,
+    title,
+    datetime((last_visit_time/1000000)-11644473600,'unixepoch','localtime') as visit_time
+FROM urls
+ORDER BY last_visit_time DESC
+LIMIT 30;
+"@
+
+                            $results = & $sqliteExe $tempDb $query 2>$null
+
+                            if ($results) {
+                                foreach ($line in $results) {
+                                    $cleanLine = $line -replace '\|', ' | '
+                                    $cleanLine | Out-File $outputFile -Append -Encoding UTF8
+                                }
+                            }
+                            else {
+                                "No browser history entries found." | Out-File $outputFile -Append -Encoding UTF8
+                            }
+
+                            Remove-Item $tempDb -Force -ErrorAction SilentlyContinue
+                        }
+                        catch {
+                            "Failed to process profile: $($profile.Name)" | Out-File $outputFile -Append -Encoding UTF8
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+catch {
+    "Error collecting browser history: $_" | Out-File $outputFile -Append -Encoding UTF8
+}
+
 # ================= END =================
 
 "==== VULNERABILITY AUDIT END ====" | Out-File $outputFile -Append -Encoding UTF8
