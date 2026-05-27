@@ -364,6 +364,105 @@ Out-File $outputFile -Append -Encoding UTF8
 "==== AUDIT POLICY ====" | Out-File $outputFile -Append -Encoding UTF8
 auditpol /get /category:* | Out-File $outputFile -Append -Encoding UTF8
 
+# ================= DOMAIN USAGE COUNT =================
+
+"==== DOMAIN USAGE COUNT ====" | Out-File $outputFile -Append -Encoding UTF8
+
+try {
+    $sqliteExe = Join-Path $PSScriptRoot "sqlite3.exe"
+    if (!(Test-Path $sqliteExe)) {
+        "sqlite3.exe not found. Domain analysis skipped." | Out-File $outputFile -Append -Encoding UTF8
+    }
+    else {
+        $Browsers = @(
+            @{
+                Name = "Chrome"
+                Path = "$env:LOCALAPPDATA\Google\Chrome\User Data"
+            },
+            @{
+                Name = "Edge"
+                Path = "$env:LOCALAPPDATA\Microsoft\Edge\User Data"
+            },
+            @{
+                Name = "Brave"
+                Path = "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data"
+            }
+        )
+
+        $DomainCounts = @{}
+
+        foreach ($browser in $Browsers) {
+            if (Test-Path $browser.Path) {
+                $profileDirs = Get-ChildItem $browser.Path -Directory -ErrorAction SilentlyContinue | Where-Object {
+                    $_.Name -eq "Default" -or $_.Name -like "Profile*"
+                }
+
+                foreach ($bProfile in $profileDirs) {
+                    $historyPath = Join-Path $bProfile.FullName "History"
+                    if (Test-Path $historyPath) {
+                        try {
+                            $tempDb = Join-Path $env:TEMP "$($browser.Name)_History.db"
+                            Copy-Item $historyPath $tempDb -Force
+
+                            $query = @"
+SELECT url
+FROM urls;
+"@
+
+                            $urls = & $sqliteExe $tempDb $query 2>$null
+
+                            foreach ($url in $urls) {
+                                try {
+                                    if ($url -match "^https?://") {
+                                        $domain = ([System.Uri]$url).Host.ToLower()
+                                        $domain = $domain -replace "^www\.", ""
+
+                                        if ($DomainCounts.ContainsKey($domain)) {
+                                            $DomainCounts[$domain]++
+                                        } else {
+                                            $DomainCounts[$domain] = 1
+                                        }
+                                    }
+                                }
+                                catch {
+                                    continue
+                                }
+                            }
+
+                            Remove-Item $tempDb -Force -ErrorAction SilentlyContinue
+                        }
+                        catch {
+                            continue
+                        }
+                    }
+                }
+            }
+        }
+
+        if ($DomainCounts.Count -gt 0) {
+            $Results = $DomainCounts.GetEnumerator() | Sort-Object Value -Descending | Select-Object `
+                @{Name="Domain";Expression={$_.Key}},
+                @{Name="VisitCount";Expression={$_.Value}}
+
+            $maxLen = 80
+            foreach ($res in $Results) {
+                if ($res.Domain.Length -gt $maxLen) {
+                    $maxLen = $res.Domain.Length
+                }
+            }
+            $tableWidth = $maxLen + 30
+
+            $Results | Format-Table -AutoSize | Out-String -Width $tableWidth | Out-File $outputFile -Append -Encoding UTF8
+        }
+        else {
+            "No domain usage data found." | Out-File $outputFile -Append -Encoding UTF8
+        }
+    }
+}
+catch {
+    "Error collecting domain usage statistics: $_" | Out-File $outputFile -Append -Encoding UTF8
+}
+
 # ================= BROWSER HISTORY =================
 
 "==== BROWSER HISTORY ====" | Out-File $outputFile -Append -Encoding UTF8

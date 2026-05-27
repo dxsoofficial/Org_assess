@@ -1,6 +1,6 @@
 ﻿==== VULNERABILITY AUDIT START ====
 Hostname: YOKESHRAJ
-Date: 05/27/2026 16:19:49
+Date: 05/27/2026 16:31:45
 ==== SYSTEM INFO ====
 
 
@@ -124,9 +124,9 @@ OsCountryCode                                           : 1
 OsCurrentTimeZone                                       : 330
 OsLocaleID                                              : 0409
 OsLocale                                                : en-US
-OsLocalDateTime                                         : 27-05-2026 16:19:49
+OsLocalDateTime                                         : 27-05-2026 16:31:45
 OsLastBootUpTime                                        : 27-05-2026 10:29:45
-OsUptime                                                : 05:50:04.2407467
+OsUptime                                                : 06:02:00.1692836
 OsBuildType                                             : Multiprocessor Free
 OsCodeSet                                               : 1252
 OsDataExecutionPreventionAvailable                      : True
@@ -138,13 +138,13 @@ OsDistributed                                           : False
 OsEncryptionLevel                                       : 256
 OsForegroundApplicationBoost                            : Maximum
 OsTotalVisibleMemorySize                                : 14513528
-OsFreePhysicalMemory                                    : 3553684
+OsFreePhysicalMemory                                    : 3432628
 OsTotalVirtualMemorySize                                : 27096440
-OsFreeVirtualMemory                                     : 7084976
-OsInUseVirtualMemory                                    : 20011464
+OsFreeVirtualMemory                                     : 6828596
+OsInUseVirtualMemory                                    : 20267844
 OsTotalSwapSpaceSize                                    : 
 OsSizeStoredInPagingFiles                               : 12582912
-OsFreeSpaceInPagingFiles                                : 12162076
+OsFreeSpaceInPagingFiles                                : 12147896
 OsPagingFiles                                           : {C:\pagefile.sys}
 OsHardwareAbstractionLayer                              : 10.0.26100.1
 OsInstallDate                                           : 03-08-2024 06:41:21
@@ -153,7 +153,7 @@ OsMaxNumberOfProcesses                                  : 4294967295
 OsMaxProcessMemorySize                                  : 137438953344
 OsMuiLanguages                                          : {en-US}
 OsNumberOfLicensedUsers                                 : 
-OsNumberOfProcesses                                     : 328
+OsNumberOfProcesses                                     : 332
 OsNumberOfUsers                                         : 2
 OsOrganization                                          : 
 OsArchitecture                                          : 64-bit
@@ -518,8 +518,6 @@ fd7a:115c:a1e0::b237:6f61           36001     ::                                
 0.0.0.0                             65477     0.0.0.0                             0          Bound                     
 0.0.0.0                             65476     0.0.0.0                             0          Bound                     
 0.0.0.0                             65242     0.0.0.0                             0          Bound                     
-0.0.0.0                             65237     0.0.0.0                             0          Bound                     
-0.0.0.0                             65236     0.0.0.0                             0          Bound                     
 0.0.0.0                             63266     0.0.0.0                             0          Bound                     
 0.0.0.0                             63005     0.0.0.0                             0          Bound                     
 0.0.0.0                             62121     0.0.0.0                             0          Bound                     
@@ -527,34 +525,37 @@ fd7a:115c:a1e0::b237:6f61           36001     ::                                
 0.0.0.0                             61699     0.0.0.0                             0          Bound                     
 0.0.0.0                             61690     0.0.0.0                             0          Bound                     
 0.0.0.0                             61689     0.0.0.0                             0          Bound                     
+0.0.0.0                             61549     0.0.0.0                             0          Bound                     
 0.0.0.0                             61528     0.0.0.0                             0          Bound                     
 0.0.0.0                             61334     0.0.0.0                             0          Bound                     
 0.0.0.0                             60930     0.0.0.0                             0          Bound                     
-0.0.0.0                             60927     0.0.0.0                             0          Bound                     
-0.0.0.0                             60761     0.0.0.0                             0          Bound                     
+0.0.0.0                             60785     0.0.0.0                             0          Bound                     
 0.0.0.0                             60754     0.0.0.0                             0          Bound                     
 0.0.0.0                             60753     0.0.0.0                             0          Bound                     
-0.0.0.0                             60752     0.0.0.0                             0          Bound                     
-0.0.0.0                             60751     0.0.0.0                             0          Bound                     
 0.0.0.0                             60750     0.0.0.0                             0          Bound                     
 0.0.0.0                             60749     0.0.0.0                             0          Bound                     
 0.0.0.0                             60748     0.0.0.0                             0          Bound                     
-0.0.0.0                             60747     0.0.0.0                             0          Bound                     
 0.0.0.0                             60281     0.0.0.0                             0          Bound                     
 0.0.0.0                             60260     0.0.0.0                             0          Bound                     
 0.0.0.0                             60259     0.0.0.0                             0          Bound                     
 0.0.0.0                             60256     0.0.0.0                             0          Bound                     
 0.0.0.0                             60255     0.0.0.0                             0          Bound                     
-0.0.0.0                             59915     0.0.0.0                             0          Bound                     
-0.0.0.0                             59911     0.0.0.0                             0          Bound                     
-0.0.0.0                             59907     0.0.0.0                             0          Bound                     
+0.0.0.0                             59092     0.0.0.0                             0          Bound                     
 0.0.0.0                             57598     0.0.0.0                             0          Bound                     
-0.0.0.0                             57206     0.0.0.0                             0          Bound                     
+0.0.0.0                             57164     0.0.0.0                             0          Bound                     
+0.0.0.0                             57163     0.0.0.0                             0          Bound                     
+0.0.0.0                             57160     0.0.0.0                             0          Bound                     
+0.0.0.0                             57159     0.0.0.0                             0          Bound                     
+0.0.0.0                             57158     0.0.0.0                             0          Bound                     
+0.0.0.0                             57154     0.0.0.0                             0          Bound                     
+0.0.0.0                             57153     0.0.0.0                             0          Bound                     
+0.0.0.0                             57147     0.0.0.0                             0          Bound                     
 0.0.0.0                             55591     0.0.0.0                             0          Bound                     
 0.0.0.0                             55399     0.0.0.0                             0          Bound                     
 0.0.0.0                             54743     0.0.0.0                             0          Bound                     
 0.0.0.0                             54735     0.0.0.0                             0          Bound                     
-0.0.0.0                             53157     0.0.0.0                             0          Bound                     
+0.0.0.0                             53169     0.0.0.0                             0          Bound                     
+0.0.0.0                             53164     0.0.0.0                             0          Bound                     
 0.0.0.0                             53069     0.0.0.0                             0          Bound                     
 0.0.0.0                             52434     0.0.0.0                             0          Bound                     
 0.0.0.0                             50624     0.0.0.0                             0          Bound                     
@@ -569,80 +570,64 @@ fd7a:115c:a1e0::b237:6f61           36001     ::                                
 0.0.0.0                             49426     0.0.0.0                             0          Bound                     
 192.168.0.218                       65477     68.183.90.120                       443        Established Internet      
 192.168.0.218                       65476     4.195.15.137                        443        Established Internet      
-192.168.0.218                       65344     192.168.10.1                        4444       TimeWait                  
 127.0.0.1                           65242     127.0.0.1                           60250      Established Internet      
-192.168.0.218                       65237     216.239.34.223                      443        Established Internet      
-192.168.0.218                       65236     216.239.34.223                      443        Established Internet      
-192.168.0.218                       65177     192.168.10.1                        4444       TimeWait                  
-192.168.0.218                       64366     192.168.10.1                        4444       TimeWait                  
 192.168.0.218                       63266     4.195.15.176                        443        Established Internet      
-192.168.0.218                       63193     192.168.10.1                        4444       TimeWait                  
 192.168.0.218                       63005     192.200.0.116                       443        Established Internet      
-192.168.0.218                       62903     52.110.15.147                       443        FinWait1    Internet      
-192.168.0.218                       62902     52.110.15.147                       443        FinWait1    Internet      
-192.168.0.218                       62901     52.110.15.147                       443        FinWait1    Internet      
-192.168.0.218                       62900     52.110.15.147                       443        FinWait1    Internet      
-192.168.0.218                       62899     52.110.15.147                       443        FinWait1    Internet      
-192.168.0.218                       62898     52.110.15.147                       443        FinWait1    Internet      
 192.168.0.218                       62121     34.54.84.110                        443        Established Internet      
 127.0.0.1                           61699     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           61690     127.0.0.1                           50615      Established Internet      
 127.0.0.1                           61689     127.0.0.1                           61687      Established Internet      
 127.0.0.1                           61687     127.0.0.1                           61689      Established Internet      
 127.0.0.1                           61687     0.0.0.0                             0          Listen                    
+192.168.0.218                       61549     216.239.36.223                      443        Established Internet      
 192.168.0.218                       61528     52.123.253.77                       443        Established Internet      
 192.168.0.218                       61334     34.54.84.110                        443        Established Internet      
 192.168.0.218                       60930     216.239.38.223                      443        Established Internet      
-192.168.0.218                       60927     104.18.32.47                        443        Established Internet      
-192.168.0.218                       60766     102.67.167.188                      80         TimeWait                  
-192.168.0.218                       60761     100.84.76.3                         1514       SynSent     Internet      
 192.168.0.218                       60754     40.104.207.98                       443        Established Internet      
 192.168.0.218                       60753     40.104.207.98                       443        Established Internet      
-192.168.0.218                       60752     40.126.18.33                        443        Established Internet      
-192.168.0.218                       60751     40.126.18.33                        443        Established Internet      
 192.168.0.218                       60750     40.104.207.98                       443        Established Internet      
 192.168.0.218                       60749     40.104.207.98                       443        Established Internet      
 192.168.0.218                       60748     52.110.15.147                       443        Established Internet      
-192.168.0.218                       60747     20.189.173.12                       443        Established Internet      
 127.0.0.1                           60281     127.0.0.1                           60250      Established Internet      
 127.0.0.1                           60260     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           60259     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           60256     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           60255     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           60251     0.0.0.0                             0          Listen                    
-127.0.0.1                           60250     0.0.0.0                             0          Listen                    
-127.0.0.1                           60250     127.0.0.1                           65242      Established Internet      
 127.0.0.1                           60250     127.0.0.1                           60281      Established Internet      
+127.0.0.1                           60250     127.0.0.1                           65242      Established Internet      
+127.0.0.1                           60250     0.0.0.0                             0          Listen                    
 127.0.0.1                           60250     127.0.0.1                           55399      Established Internet      
 127.0.0.1                           60248     0.0.0.0                             0          Listen                    
-127.0.0.1                           60247     127.0.0.1                           65240      TimeWait                  
-127.0.0.1                           60247     127.0.0.1                           50177      Established Internet      
 127.0.0.1                           60247     127.0.0.1                           60256      Established Internet      
+127.0.0.1                           60247     0.0.0.0                             0          Listen                    
+127.0.0.1                           60247     127.0.0.1                           57156      TimeWait                  
+127.0.0.1                           60247     127.0.0.1                           60260      Established Internet      
+127.0.0.1                           60247     127.0.0.1                           57152      TimeWait                  
 127.0.0.1                           60247     127.0.0.1                           60259      Established Internet      
 127.0.0.1                           60247     127.0.0.1                           60255      Established Internet      
-127.0.0.1                           60247     127.0.0.1                           65235      TimeWait                  
-127.0.0.1                           60247     127.0.0.1                           60755      TimeWait                  
-127.0.0.1                           60247     0.0.0.0                             0          Listen                    
-127.0.0.1                           60247     127.0.0.1                           60260      Established Internet      
-127.0.0.1                           60247     127.0.0.1                           50176      Established Internet      
-127.0.0.1                           60247     127.0.0.1                           65241      TimeWait                  
+127.0.0.1                           60247     127.0.0.1                           57157      TimeWait                  
+127.0.0.1                           60247     127.0.0.1                           57161      TimeWait                  
+127.0.0.1                           60247     127.0.0.1                           50177      Established Internet      
 127.0.0.1                           60247     127.0.0.1                           61699      Established Internet      
-192.168.0.218                       59915     216.239.38.223                      443        Established Internet      
-192.168.0.218                       59914     216.239.38.223                      443        TimeWait                  
-192.168.0.218                       59913     142.250.205.65                      443        TimeWait                  
-192.168.0.218                       59911     216.239.36.223                      443        Established Internet      
-192.168.0.218                       59907     35.201.127.207                      443        Established Internet      
+127.0.0.1                           60247     127.0.0.1                           50176      Established Internet      
+192.168.0.218                       59092     104.18.32.47                        443        Established Internet      
 192.168.0.218                       57598     104.18.39.21                        443        Established Internet      
-192.168.0.218                       57387     192.168.10.1                        4444       TimeWait                  
-192.168.0.218                       57343     52.123.226.23                       443        TimeWait                  
-192.168.0.218                       57342     52.123.226.23                       443        TimeWait                  
-192.168.0.218                       57206     216.239.34.223                      443        Established Internet      
+192.168.0.218                       57164     216.239.36.223                      443        Established Internet      
+192.168.0.218                       57163     216.239.36.223                      443        Established Internet      
+192.168.0.218                       57162     216.239.36.223                      443        TimeWait                  
+100.72.111.97                       57160     100.124.133.75                      5044       SynSent     Internet      
+192.168.0.218                       57159     100.84.76.3                         1514       SynSent     Internet      
+192.168.0.218                       57158     216.239.36.223                      443        Established Internet      
+192.168.0.218                       57155     216.239.36.223                      443        TimeWait                  
+192.168.0.218                       57154     216.239.36.223                      443        Established Internet      
+192.168.0.218                       57153     216.239.36.223                      443        Established Internet      
+192.168.0.218                       57147     13.89.179.8                         443        Established Internet      
 192.168.0.218                       55591     74.125.68.188                       5228       Established Internet      
 127.0.0.1                           55399     127.0.0.1                           60250      Established Internet      
-192.168.0.218                       55135     192.168.10.1                        4444       TimeWait                  
 127.0.0.1                           54877     0.0.0.0                             0          Listen                    
 192.168.0.218                       54735     142.251.12.188                      5228       Established Internet      
-192.168.0.218                       53157     216.239.38.223                      443        Established Internet      
+192.168.0.218                       53169     216.239.36.223                      443        Established Internet      
 192.168.0.218                       53069     148.113.8.203                       443        Established Internet      
 0.0.0.0                             53069     0.0.0.0                             0          Listen                    
 100.72.111.97                       52434     100.117.145.9                       3389       Established Internet      
@@ -652,13 +637,13 @@ fd7a:115c:a1e0::b237:6f61           36001     ::                                
 127.0.0.1                           50620     127.0.0.1                           50614      Established Internet      
 127.0.0.1                           50619     127.0.0.1                           50614      Established Internet      
 127.0.0.1                           50616     0.0.0.0                             0          Listen                    
-127.0.0.1                           50615     0.0.0.0                             0          Listen                    
 127.0.0.1                           50615     127.0.0.1                           61690      Established Internet      
-127.0.0.1                           50614     0.0.0.0                             0          Listen                    
+127.0.0.1                           50615     0.0.0.0                             0          Listen                    
 127.0.0.1                           50614     127.0.0.1                           50623      Established Internet      
-127.0.0.1                           50614     127.0.0.1                           50624      Established Internet      
-127.0.0.1                           50614     127.0.0.1                           50619      Established Internet      
 127.0.0.1                           50614     127.0.0.1                           50620      Established Internet      
+127.0.0.1                           50614     127.0.0.1                           50619      Established Internet      
+127.0.0.1                           50614     0.0.0.0                             0          Listen                    
+127.0.0.1                           50614     127.0.0.1                           50624      Established Internet      
 192.168.0.218                       50321     57.144.169.32                       443        Established Internet      
 127.0.0.1                           50177     127.0.0.1                           60247      Established Internet      
 127.0.0.1                           50176     127.0.0.1                           60247      Established Internet      
@@ -1080,14 +1065,14 @@ Running  Winmgmt            Windows Management Instrumentation
 Stopped  WinRM              Windows Remote Management (WS-Manag...
 Stopped  wisvc              Windows Insider Service               
 Running  WlanSvc            WLAN AutoConfig                       
-Running  wlidsvc            Microsoft Account Sign-in Assistant   
+Stopped  wlidsvc            Microsoft Account Sign-in Assistant   
 Stopped  wlpasvc            Local Profile Assistant Service       
 Stopped  WManSvc            Windows Management Service            
 Running  wmiApSrv           WMI Performance Adapter               
 Stopped  WMPNetworkSvc      Windows Media Player Network Sharin...
 Stopped  workfolderssvc     Work Folders                          
 Stopped  WpcMonSvc          Parental Controls                     
-Stopped  WPDBusEnum         Portable Device Enumerator Service    
+Running  WPDBusEnum         Portable Device Enumerator Service    
 Running  WpnService         Windows Push Notifications System S...
 Running  WpnUserService_... WpnUserService_116f6d                 
 Running  WSAIFabricSvc      WSAIFabricSvc                         
@@ -1341,6 +1326,8 @@ IPC$   *                    Remote IPC
 ==== RDP STATUS ====
 1
 ==== AUDIT POLICY ====
+==== DOMAIN USAGE COUNT ====
+sqlite3.exe not found. Domain analysis skipped.
 ==== BROWSER HISTORY ====
 sqlite3.exe not found beside script. Browser history collection skipped.
 ==== APPLICATION LAUNCH HISTORY ====
