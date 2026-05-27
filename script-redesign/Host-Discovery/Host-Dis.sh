@@ -12,9 +12,35 @@ trap cleanup SIGINT
 read -p "Enter Organization Name: " ORG_NAME
 ORG_NAME=$(echo "$ORG_NAME" | tr ' ' '_' )
 
-SUBNET="192.168.0"
-START_IP=1
-END_IP=254
+while true; do
+    read -p "Enter Subnet (e.g., 192.168.1.0/24, 192.168.1.1-254, or 192.168.1): " INPUT_SUBNET
+    # Strip leading/trailing whitespaces
+    INPUT_SUBNET=$(echo "$INPUT_SUBNET" | xargs)
+
+    if [[ "$INPUT_SUBNET" =~ ^([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})\.([0-9]{1,3})-([0-9]{1,3})$ ]]; then
+        SUBNET="${BASH_REMATCH[1]}"
+        START_IP="${BASH_REMATCH[2]}"
+        END_IP="${BASH_REMATCH[3]}"
+        break
+    elif [[ "$INPUT_SUBNET" =~ ^([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})\.[0-9]{1,3}/24$ ]]; then
+        SUBNET="${BASH_REMATCH[1]}"
+        START_IP=1
+        END_IP=254
+        break
+    elif [[ "$INPUT_SUBNET" =~ ^([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})\.0$ ]]; then
+        SUBNET="${BASH_REMATCH[1]}"
+        START_IP=1
+        END_IP=254
+        break
+    elif [[ "$INPUT_SUBNET" =~ ^([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})$ ]]; then
+        SUBNET="${BASH_REMATCH[1]}"
+        START_IP=1
+        END_IP=254
+        break
+    else
+        echo "[!] Invalid subnet format. Please enter a 3-octet prefix (192.168.1), standard IP (192.168.1.0), CIDR /24 (192.168.1.0/24), or a range (192.168.1.1-254)."
+    fi
+done
 
 OUTPUT_DIR="./$ORG_NAME"
 mkdir -p "$OUTPUT_DIR"
@@ -110,7 +136,7 @@ echo "     NETWORK DISCOVERY REPORT"
 echo "========================================="
 echo "Organization : $ORG_NAME"
 echo "Date         : $(date)"
-echo "Subnet       : $SUBNET.0/24"
+echo "Subnet/Range : $SUBNET.$START_IP - $SUBNET.$END_IP"
 echo ""
 
 echo "Total Devices Discovered : $TOTAL"

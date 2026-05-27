@@ -1,11 +1,45 @@
 param (
-    [string]$Subnet = "192.168.0",
+    [string]$Subnet,
     [int]$StartIP = 1,
     [int]$EndIP = 254
 )
 
 $ORG_NAME = Read-Host "Enter Organization Name"
 $ORG_NAME = $ORG_NAME -replace " ", "_"
+
+if ([string]::IsNullOrWhiteSpace($Subnet)) {
+    while ($true) {
+        $inputSubnet = (Read-Host "Enter Subnet (e.g., 192.168.1.0/24, 192.168.1.1-254, or 192.168.1)").Trim()
+        
+        if ($inputSubnet -match "^([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})\.([0-9]{1,3})-([0-9]{1,3})$") {
+            $Subnet = $Matches[1]
+            $StartIP = [int]$Matches[2]
+            $EndIP = [int]$Matches[3]
+            break
+        }
+        elseif ($inputSubnet -match "^([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})\.[0-9]{1,3}/24$") {
+            $Subnet = $Matches[1]
+            $StartIP = 1
+            $EndIP = 254
+            break
+        }
+        elseif ($inputSubnet -match "^([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})\.0$") {
+            $Subnet = $Matches[1]
+            $StartIP = 1
+            $EndIP = 254
+            break
+        }
+        elseif ($inputSubnet -match "^([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})$") {
+            $Subnet = $Matches[1]
+            $StartIP = 1
+            $EndIP = 254
+            break
+        }
+        else {
+            Write-Host "[!] Invalid subnet format. Please enter a 3-octet prefix (192.168.1), standard IP (192.168.1.0), CIDR /24 (192.168.1.0/24), or a range (192.168.1.1-254)." -ForegroundColor Yellow
+        }
+    }
+}
 
 $OutputDir = Join-Path (Get-Location) $ORG_NAME
 New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
@@ -75,7 +109,7 @@ $report += "     NETWORK DISCOVERY REPORT"
 $report += "========================================="
 $report += "Organization : $ORG_NAME"
 $report += "Date         : $(Get-Date)"
-$report += "Subnet       : $Subnet.0/24"
+$report += "Subnet/Range : $Subnet.$StartIP - $Subnet.$EndIP"
 $report += ""
 
 $report += "Total Devices Discovered : $TOTAL"
