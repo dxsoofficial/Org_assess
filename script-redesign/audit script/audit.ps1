@@ -463,6 +463,67 @@ catch {
     "Error collecting browser history: $_" | Out-File $outputFile -Append -Encoding UTF8
 }
 
+# ================= APPLICATION LAUNCH HISTORY =================
+
+"==== APPLICATION LAUNCH HISTORY ====" | Out-File $outputFile -Append -Encoding UTF8
+
+try {
+    $UserAssistPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist"
+    $Results = @()
+    $GUIDs = Get-ChildItem $UserAssistPath -ErrorAction SilentlyContinue
+
+    foreach ($guid in $GUIDs) {
+        $CountPath = Join-Path $guid.PSPath "Count"
+        if (Test-Path $CountPath) {
+            $Items = Get-ItemProperty $CountPath -ErrorAction SilentlyContinue
+            foreach ($item in $Items.PSObject.Properties) {
+                if ($item.Name -notmatch "^PS") {
+                    try {
+                        # ROT13 Decode
+                        $DecodedName = ($item.Name.ToCharArray() | ForEach-Object {
+                            if ($_ -match '[A-Za-z]') {
+                                $base = if ($_ -cmatch '[A-Z]') {
+                                    [byte][char]'A'
+                                } else {
+                                    [byte][char]'a'
+                                }
+                                [char]((([byte][char]$_ - $base + 13) % 26) + $base)
+                            } else {
+                                $_
+                            }
+                        }) -join ''
+
+                        $Data = $item.Value
+                        if ($Data.Length -ge 68) {
+                            $RunCount = [BitConverter]::ToInt32($Data, 4)
+                            $LastRun = [DateTime]::FromFileTime([BitConverter]::ToInt64($Data, 60))
+
+                            $Results += [PSCustomObject]@{
+                                Application  = $DecodedName
+                                LaunchCount  = $RunCount
+                                LastRun      = $LastRun
+                            }
+                        }
+                    }
+                    catch {
+                        continue
+                    }
+                }
+            }
+        }
+    }
+
+    if ($Results.Count -gt 0) {
+        $Results | Sort-Object LaunchCount -Descending | Format-Table -AutoSize | Out-String -Width 4096 | Out-File $outputFile -Append -Encoding UTF8
+    }
+    else {
+        "No application launch history found." | Out-File $outputFile -Append -Encoding UTF8
+    }
+}
+catch {
+    "Error collecting application launch history: $_" | Out-File $outputFile -Append -Encoding UTF8
+}
+
 # ================= END =================
 
 "==== VULNERABILITY AUDIT END ====" | Out-File $outputFile -Append -Encoding UTF8
