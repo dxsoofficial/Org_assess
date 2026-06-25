@@ -54,7 +54,7 @@ CSV_FILE="$OUTPUT_DIR/Host-Discovery.csv"
 TXT_FILE="$OUTPUT_DIR/Host-Discovery.txt"
 LOG_FILE="$OUTPUT_DIR/Scan.log"
 
-MAX_CONCURRENT=20
+MAX_CONCURRENT=50
 PING_TIMEOUT=1
 RETRIES=2
 
@@ -72,9 +72,11 @@ classify_device() {
 
     timeout 1 bash -c "</dev/tcp/$ip/22" &>/dev/null && type="Linux Endpoint"
     timeout 1 bash -c "</dev/tcp/$ip/3389" &>/dev/null && type="Windows Endpoint"
+    timeout 1 bash -c "</dev/tcp/$ip/445" &>/dev/null && type="Windows Endpoint"
     timeout 1 bash -c "</dev/tcp/$ip/9100" &>/dev/null && type="Printer"
     timeout 1 bash -c "</dev/tcp/$ip/554" &>/dev/null && type="Camera"
     timeout 1 bash -c "</dev/tcp/$ip/80" &>/dev/null && [[ "$type" == "Unknown" ]] && type="Web Device"
+    timeout 1 bash -c "</dev/tcp/$ip/443" &>/dev/null && [[ "$type" == "Unknown" ]] && type="Web Device"
 
     if [[ "$vendor" =~ "Cisco" || "$vendor" =~ "Juniper" ]]; then
         type="Network Device"
@@ -91,26 +93,34 @@ classify_device() {
 
 check_host() {
     ip=$1
+    is_up=false
 
-    for ((i=1; i<=RETRIES; i++)); do
-        if ping -c 1 -W $PING_TIMEOUT $ip > /dev/null 2>&1; then
-            
-            hostname=$(getent hosts $ip | awk '{print $2}')
-            mac=$(ip neigh show $ip | awk '{print $5}')
-            vendor="Unknown"
+    # Ping to trigger ARP resolution (even if it drops ICMP echo)
+    ping -c 1 -W $PING_TIMEOUT $ip > /dev/null 2>&1
+    if [ $? -eq 0 ]; then
+        is_up=true
+    fi
 
-            if [[ -f "/usr/share/nmap/nmap-mac-prefixes" && -n "$mac" ]]; then
-                prefix=$(echo $mac | cut -d':' -f1-3 | tr '[:lower:]' '[:upper:]')
-                vendor=$(grep "^$prefix" /usr/share/nmap/nmap-mac-prefixes | cut -d' ' -f2-)
-            fi
+    # Check ARP cache as fallback (finds hosts blocking ping)
+    mac=$(ip neigh show $ip | grep -v "FAILED" | awk '{print $5}')
 
-            device_type=$(classify_device "$ip" "$vendor")
+    if [[ "$is_up" == true || -n "$mac" ]]; then
+        hostname=$(getent hosts $ip | awk '{print $2}')
+        vendor="Unknown"
 
-            echo "$ip,$hostname,$mac,$vendor,$device_type" >> "$TMP_FILE"
-            echo "Discovered: $ip ($device_type)" >> "$LOG_FILE"
-            return
+        if [[ -f "/usr/share/nmap/nmap-mac-prefixes" && -n "$mac" ]]; then
+            prefix=$(echo $mac | cut -d':' -f1-3 | tr '[:lower:]' '[:upper:]')
+            vendor=$(grep "^$prefix" /usr/share/nmap/nmap-mac-prefixes | cut -d' ' -f2-)
         fi
-    done
+        
+        # If MAC couldn't be resolved but ping worked (e.g., routed network)
+        if [[ -z "$mac" ]]; then mac="Unknown"; fi
+
+        device_type=$(classify_device "$ip" "$vendor")
+
+        echo "$ip,$hostname,$mac,$vendor,$device_type" >> "$TMP_FILE"
+        echo "Discovered: $ip ($device_type)" >> "$LOG_FILE"
+    fi
 }
 
 for i in $(seq $START_IP $END_IP); do

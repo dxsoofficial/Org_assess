@@ -48,56 +48,143 @@ $CSVFile = Join-Path $OutputDir "Host-Discovery.csv"
 $TXTFile = Join-Path $OutputDir "Host-Discovery.txt"
 $LOGFile = Join-Path $OutputDir "Scan.log"
 
-"IPAddress,HostName,DeviceType" | Out-File $CSVFile
+"IPAddress,HostName,MAC,Vendor,DeviceType" | Out-File $CSVFile
 
-$devices = @()
+# Compile SendARP C# Code
+$signature = @"
+[DllImport("iphlpapi.dll", ExactSpelling=true)]
+public static extern int SendARP(int DestIP, int SrcIP, byte[] pMacAddr, ref uint PhyAddrLen);
+"@
+Add-Type -MemberDefinition $signature -Name "ARP" -Namespace "NetworkAPI"
 
-function Test-Port {
-    param($ip, $port)
-    try {
-        $tcp = New-Object System.Net.Sockets.TcpClient
-        $async = $tcp.BeginConnect($ip, $port, $null, $null)
-        $wait = $async.AsyncWaitHandle.WaitOne(500)
-        if ($wait -and $tcp.Connected) {
-            $tcp.Close()
-            return $true
-        }
-    } catch {}
-    return $false
-}
+Write-Host "Starting multithreaded ARP scan on $Subnet.$StartIP - $Subnet.$EndIP..." -ForegroundColor Cyan
 
-function Get-DeviceType {
-    param($ip)
+# ScriptBlock for the Runspace
+$ScriptBlock = {
+    param($ip, $LogFile)
+    
+    # Static Vendor List (Common OUIs)
+    $Vendors = @{
+        "00:50:56" = "VMware"
+        "00:0C:29" = "VMware"
+        "00:15:5D" = "Microsoft"
+        "00:1C:42" = "Parallels"
+        "08:00:27" = "VirtualBox"
+        "B8:27:EB" = "Raspberry Pi"
+        "DC:A6:32" = "Raspberry Pi"
+        "00:1A:11" = "Google"
+        "3C:5A:B4" = "Google"
+        "00:24:E4" = "Withings"
+        "00:11:32" = "Synology"
+        "00:01:42" = "Cisco"
+        "00:0A:F3" = "Cisco"
+        "00:14:22" = "Dell"
+        "F8:DB:88" = "Dell"
+        "00:0B:CD" = "HP"
+        "94:18:82" = "HP"
+        "00:1C:B3" = "Apple"
+        "F0:99:BF" = "Apple"
+        "4C:E6:76" = "Apple"
+        "00:22:68" = "Lenovo"
+        "FC:4D:D4" = "Lenovo"
+        "C8:D9:D2" = "HP"
+    }
 
-    if (Test-Port $ip 3389) { return "Windows Endpoint" }
-    elseif (Test-Port $ip 22) { return "Linux Endpoint" }
-    elseif (Test-Port $ip 9100) { return "Printer" }
-    elseif (Test-Port $ip 554) { return "Camera" }
-    elseif (Test-Port $ip 80 -or Test-Port $ip 443) { return "Web Device" }
+    function Test-Port {
+        param($ip, $port)
+        try {
+            $tcp = New-Object System.Net.Sockets.TcpClient
+            $async = $tcp.BeginConnect($ip, $port, $null, $null)
+            $wait = $async.AsyncWaitHandle.WaitOne(300)
+            if ($wait -and $tcp.Connected) {
+                $tcp.Close()
+                return $true
+            }
+        } catch {}
+        return $false
+    }
 
-    return "Unknown"
-}
+    function Get-DeviceType {
+        param($ip)
+        if (Test-Port $ip 445) { return "Windows Endpoint" }
+        elseif (Test-Port $ip 3389) { return "Windows Endpoint" }
+        elseif (Test-Port $ip 22) { return "Linux Endpoint" }
+        elseif (Test-Port $ip 9100) { return "Printer" }
+        elseif (Test-Port $ip 554) { return "Camera" }
+        elseif (Test-Port $ip 80 -or Test-Port $ip 443) { return "Web Device" }
+        return "Unknown"
+    }
 
-for ($i = $StartIP; $i -le $EndIP; $i++) {
-    $ip = "$Subnet.$i"
+    $ipAddress = [System.Net.IPAddress]::Parse($ip)
+    $ipBytes = $ipAddress.GetAddressBytes()
+    $destIP = [BitConverter]::ToInt32($ipBytes, 0)
+    
+    $macAddr = New-Object byte[] 6
+    $macLen = [uint32]$macAddr.Length
 
-    if (Test-Connection $ip -Count 1 -Quiet -ErrorAction SilentlyContinue) {
+    # Perform ARP Ping (SendARP)
+    $ret = [NetworkAPI.ARP]::SendARP($destIP, 0, $macAddr, [ref]$macLen)
+
+    if ($ret -eq 0) {
+        $macString = ($macAddr | ForEach-Object { $_.ToString("X2") }) -join ":"
         
         $hostname = ""
         try { $hostname = ([System.Net.Dns]::GetHostEntry($ip)).HostName } catch {}
 
-        $type = Get-DeviceType $ip
-
-        $obj = [PSCustomObject]@{
-            IPAddress = $ip
-            HostName = $hostname
-            DeviceType = $type
+        $prefix = ($macString -split ":")[0..2] -join ":"
+        $vendor = "Unknown"
+        if ($Vendors.ContainsKey($prefix)) {
+            $vendor = $Vendors[$prefix]
         }
 
-        $devices += $obj
-        "$ip,$hostname,$type" | Out-File $CSVFile -Append
+        $type = Get-DeviceType $ip
+
+        Add-Content -Path $LogFile -Value "Discovered: $ip ($type)"
+
+        return [PSCustomObject]@{
+            IPAddress = $ip
+            HostName = $hostname
+            MAC = $macString
+            Vendor = $vendor
+            DeviceType = $type
+        }
     }
 }
+
+# Setup Runspace Pool
+$MaxThreads = 50
+$RunspacePool = [runspacefactory]::CreateRunspacePool(1, $MaxThreads)
+$RunspacePool.Open()
+$Jobs = @()
+
+for ($i = $StartIP; $i -le $EndIP; $i++) {
+    $ip = "$Subnet.$i"
+    $Pipeline = [powershell]::Create().AddScript($ScriptBlock).AddArgument($ip).AddArgument($LOGFile)
+    $Pipeline.RunspacePool = $RunspacePool
+    
+    $Jobs += [PSCustomObject]@{
+        Pipe = $Pipeline
+        Result = $Pipeline.BeginInvoke()
+        IP = $ip
+    }
+}
+
+Write-Host "Waiting for scans to complete..." -ForegroundColor Cyan
+
+$devices = @()
+foreach ($Job in $Jobs) {
+    $Job.Result.AsyncWaitHandle.WaitOne() | Out-Null
+    $result = $Job.Pipe.EndInvoke($Job.Result)
+    $Job.Pipe.Dispose()
+
+    if ($result) {
+        $devices += $result
+        "$($result.IPAddress),$($result.HostName),$($result.MAC),$($result.Vendor),$($result.DeviceType)" | Out-File $CSVFile -Append
+    }
+}
+
+$RunspacePool.Close()
+$RunspacePool.Dispose()
 
 $TOTAL = $devices.Count
 
@@ -123,14 +210,15 @@ foreach ($s in $summary) {
 
 $report += ""
 $report += "========== DEVICE DETAILS =========="
-$report += "{0,-15} {1,-30} {2,-20}" -f "IP Address", "HostName", "Device Type"
-$report += "---------------------------------------------------------------"
+$report += "{0,-15} {1,-30} {2,-20} {3,-25} {4,-20}" -f "IP Address", "HostName", "MAC", "Vendor", "Device Type"
+$report += "------------------------------------------------------------------------------------------------------------------"
 
 foreach ($d in $devices) {
-    $report += "{0,-15} {1,-30} {2,-20}" -f $d.IPAddress, $d.HostName, $d.DeviceType
+    $report += "{0,-15} {1,-30} {2,-20} {3,-25} {4,-20}" -f $d.IPAddress, $d.HostName, $d.MAC, $d.Vendor, $d.DeviceType
 }
 
 $report | Out-File $TXTFile
 
-Write-Host "Scan complete."
-Write-Host "Total Devices: $TOTAL"cd 
+Write-Host ""
+Write-Host "Scan complete." -ForegroundColor Green
+Write-Host "Total Devices: $TOTAL" -ForegroundColor Yellow
