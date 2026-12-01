@@ -1,227 +1,195 @@
-import os
-import sys
-import subprocess
 import argparse
-import shutil
 from datetime import datetime
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ASSESSMENT_FOCUS = [
+    "Encryption Protocol Assessment",
+    "Guest Network Configuration",
+    "Firewall Integration",
+    "Bandwidth and Traffic Monitoring",
+    "Authentication Mechanisms",
+]
+
 
 def setup_output_dir(scan_type="out_scan"):
     script_dir = os.path.dirname(os.path.abspath(__file__))
     base_out_dir = os.path.abspath(os.path.join(script_dir, "output", "Individual_Scan", scan_type))
-    os.makedirs(base_out_dir, exist_ok=True)
-    
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     out_dir = os.path.join(base_out_dir, f"results_{timestamp}")
     os.makedirs(out_dir, exist_ok=True)
-    try:
-        os.chmod(out_dir, 0o777)
-    except:
-        pass
     return out_dir
 
-ASSESSMENT_FOCUS = [
-    "Encryption Protocol Assessment", 
-    "Guest Network Configuration", 
-    "Firewall Integration", 
-    "Bandwidth and Traffic Monitoring", 
-    "Authentication Mechanisms"
-]
 
 def log(msg, level="INFO"):
-    colors = {
-        "INFO": "\033[94m",   # Blue
-        "SUCCESS": "\033[92m",# Green
-        "WARN": "\033[93m",   # Yellow
-        "ERROR": "\033[91m",  # Red
-        "RESET": "\033[0m"    # Reset
-    }
-    color = colors.get(level, colors["INFO"])
-    print(f"{color}[{level}] {msg}{colors['RESET']}")
+    colors = {"INFO": "\033[94m", "SUCCESS": "\033[92m", "WARN": "\033[93m", "ERROR": "\033[91m", "RESET": "\033[0m"}
+    print(f"{colors.get(level, colors['INFO'])}[{level}] {msg}{colors['RESET']}")
+
 
 def parse_tshark_pcap(out_dir, pcap_out):
     report_path = os.path.join(out_dir, "tshark_vulnerability_report.txt")
+    json_path = os.path.join(out_dir, "tshark_findings.json")
     findings = []
-    
-    log("Analyzing PCAP for vulnerabilities...", "INFO")
-    
-    # 1. Detect cleartext protocols (Telnet, FTP, HTTP)
-    try:
-        cleartext_cmd = ["tshark", "-r", pcap_out, "-Y", "telnet or ftp or http", "-T", "fields", "-e", "ip.src", "-e", "ip.dst", "-e", "_ws.col.Protocol"]
-        result = subprocess.run(cleartext_cmd, capture_output=True, text=True)
-        lines = set([line.strip() for line in result.stdout.split('\n') if line.strip()])
-        if lines:
-            protocols_found = set([line.split()[-1] for line in lines if len(line.split()) > 0])
-            findings.append((
-                "Cleartext Protocol Used", 
-                f"Unencrypted traffic detected: {', '.join(protocols_found)}", 
-                "High"
-            ))
-    except Exception as e:
-        log(f"Error checking cleartext protocols: {e}", "ERROR")
 
-    # 2. Detect WEP Data Frames
+    log("Analyzing PCAP for traffic vulnerabilities...", "INFO")
+
+    # 1. Cleartext protocols
     try:
-        wep_cmd = ["tshark", "-r", pcap_out, "-Y", "wlan.wep.iv", "-T", "fields", "-e", "wlan.sa"]
-        result = subprocess.run(wep_cmd, capture_output=True, text=True)
-        lines = set([line.strip() for line in result.stdout.split('\n') if line.strip()])
-        if lines:
-            findings.append((
-                "WEP Traffic Detected", 
-                f"Active WEP encrypted traffic from MACs: {', '.join(list(lines)[:5])}", 
-                "High"
-            ))
-    except Exception as e:
+        res = subprocess.run(
+            ["tshark", "-r", pcap_out, "-Y", "telnet or ftp or http", "-T", "fields", "-e", "_ws.col.Protocol"],
+            capture_output=True, text=True,
+        )
+        protos = sorted({l.strip() for l in res.stdout.splitlines() if l.strip()})
+        if protos:
+            findings.append({
+                "title": "Cleartext Application Protocol Traffic Observed",
+                "severity": "High",
+                "target": "Captured Segment",
+                "category": "Transport Encryption",
+                "evidence": f"Unencrypted protocols: {', '.join(protos)}",
+                "recommendation": "Enforce HTTPS/TLS, SSH, and SFTP; disable Telnet and FTP.",
+            })
+    except Exception:
         pass
 
-    # 3. Detect Deauthentication / Disassociation Frames (Possible WIDS / Attack)
+    # 2. WEP traffic
     try:
-        deauth_cmd = ["tshark", "-r", pcap_out, "-Y", "wlan.fc.type_subtype == 12 or wlan.fc.type_subtype == 10", "-T", "fields", "-e", "wlan.sa"]
-        result = subprocess.run(deauth_cmd, capture_output=True, text=True)
-        lines = list([line.strip() for line in result.stdout.split('\n') if line.strip()])
+        res = subprocess.run(["tshark", "-r", pcap_out, "-Y", "wlan.wep.iv", "-T", "fields", "-e", "wlan.sa"], capture_output=True, text=True)
+        macs = sorted({l.strip() for l in res.stdout.splitlines() if l.strip()})
+        if macs:
+            findings.append({
+                "title": "Active WEP Traffic Detected",
+                "severity": "Critical",
+                "target": ", ".join(macs[:5]),
+                "category": "Wireless Encryption",
+                "evidence": f"WEP IV frames observed from {len(macs)} transmitter(s).",
+                "recommendation": "Decommission WEP immediately and migrate to WPA2-AES or WPA3.",
+            })
+    except Exception:
+        pass
+
+    # 3. Deauth / Disassoc floods
+    try:
+        res = subprocess.run(
+            ["tshark", "-r", pcap_out, "-Y", "wlan.fc.type_subtype == 12 or wlan.fc.type_subtype == 10", "-T", "fields", "-e", "wlan.sa"],
+            capture_output=True, text=True,
+        )
+        lines = [l.strip() for l in res.stdout.splitlines() if l.strip()]
         if len(lines) > 50:
-            findings.append((
-                "Deauthentication Attack/Spike", 
-                "High volume of deauth/disassoc frames detected. Possible evil twin or DoS.", 
-                "Medium"
-            ))
-    except Exception as e:
+            findings.append({
+                "title": "Elevated Deauthentication / Disassociation Frame Volume",
+                "severity": "Medium",
+                "target": "Wireless Airspace",
+                "category": "WIDS/WIPS",
+                "evidence": f"Observed {len(lines)} deauth/disassoc management frames during capture.",
+                "recommendation": "Enable 802.11w Protected Management Frames (PMF) and check WIPS alerts.",
+            })
+    except Exception:
         pass
 
-    # 4. Authentication Mechanisms (Capture WPA Handshakes)
+    # 4. EAPOL without PMF / WPA3 note
     try:
-        eap_cmd = ["tshark", "-r", pcap_out, "-Y", "eapol", "-T", "fields", "-e", "wlan.bssid"]
-        result = subprocess.run(eap_cmd, capture_output=True, text=True)
-        lines = set([line.strip() for line in result.stdout.split('\n') if line.strip()])
-        if lines:
-            findings.append((
-                "WPA/WPA2 Authentication Handshakes", 
-                f"Captured EAPOL handshakes for {len(lines)} BSSIDs. These can be subjected to offline dictionary/brute-force attacks.", 
-                "Medium"
-            ))
-    except Exception as e:
+        res = subprocess.run(["tshark", "-r", pcap_out, "-Y", "eapol", "-T", "fields", "-e", "wlan.bssid"], capture_output=True, text=True)
+        bssids = sorted({l.strip() for l in res.stdout.splitlines() if l.strip()})
+        if bssids:
+            findings.append({
+                "title": "WPA/WPA2 EAPOL Key Exchanges Observed",
+                "severity": "Info",
+                "target": ", ".join(bssids[:5]),
+                "category": "Authentication Audit",
+                "evidence": f"Observed EAPOL handshakes on {len(bssids)} BSSID(s).",
+                "recommendation": "Ensure strong >=14-char passphrases or migrate to 802.1X / WPA3-SAE (resistant to offline dictionary attacks).",
+            })
+    except Exception:
         pass
 
-    # 5. Firewall Integration (Detect ICMP Unreachable / Drops)
+    # 5. Internal L2/L3 protocol bleed
     try:
-        fw_cmd = ["tshark", "-r", pcap_out, "-Y", "icmp.type == 3", "-T", "fields", "-e", "ip.src"]
-        result = subprocess.run(fw_cmd, capture_output=True, text=True)
-        lines = set([line.strip() for line in result.stdout.split('\n') if line.strip()])
-        if lines:
-            findings.append((
-                "Firewall / Filtering Behavior Detected", 
-                f"Captured ICMP Destination Unreachable packets from {len(lines)} hosts, indicating active firewall/filtering blocks.", 
-                "Low"
-            ))
-    except Exception as e:
+        res = subprocess.run(
+            ["tshark", "-r", pcap_out, "-Y", "udp.port == 5355 or udp.port == 1900 or udp.port == 5353 or stp", "-T", "fields", "-e", "ip.src"],
+            capture_output=True, text=True,
+        )
+        sources = sorted({l.strip() for l in res.stdout.splitlines() if l.strip()})
+        if sources:
+            findings.append({
+                "title": "Broadcast Name-Resolution / Discovery Protocol Bleed (LLMNR/mDNS/SSDP/STP)",
+                "severity": "Medium",
+                "target": "LAN / Wireless Segment",
+                "category": "Network Hardening",
+                "evidence": f"Observed broadcast discovery traffic from {len(sources)} source(s).",
+                "recommendation": "Disable LLMNR/NetBIOS where unused and enforce client isolation on Guest Wi-Fi.",
+            })
+    except Exception:
         pass
 
-    # 6. Guest Network Configuration (Detect L2/L3 Internal protocol bleed)
-    try:
-        bleed_cmd = ["tshark", "-r", pcap_out, "-Y", "udp.port == 5355 or udp.port == 1900 or stp", "-T", "fields", "-e", "wlan.sa"]
-        result = subprocess.run(bleed_cmd, capture_output=True, text=True)
-        lines = set([line.strip() for line in result.stdout.split('\n') if line.strip()])
-        if lines:
-            findings.append((
-                "Internal Protocol Bleed (Guest Isolation Risk)", 
-                "Captured internal discovery protocols (STP/LLMNR/SSDP). Validating guest/client isolation configurations is highly recommended.", 
-                "Medium"
-            ))
-    except Exception as e:
-        pass
+    sev_rank = {"Critical": 1, "High": 2, "Medium": 3, "Low": 4, "Info": 5}
+    findings.sort(key=lambda x: sev_rank.get(x["severity"], 9))
 
-    with open(report_path, "w") as f:
+    with open(report_path, "w", encoding="utf-8") as f:
         f.write("==========================================================\n")
         f.write("             TSHARK VULNERABILITY MAPPING REPORT          \n")
         f.write("==========================================================\n\n")
-        
         if not findings:
-            f.write("No specific traffic vulnerabilities (cleartext, WEP, attacks) identified in PCAP.\n")
+            f.write("No specific traffic vulnerabilities identified in PCAP.\n")
         else:
-            for issue, detail, severity in sorted(findings, key=lambda x: {"Critical": 1, "High": 2, "Medium": 3, "Low": 4}.get(x[2], 5)):
-                f.write(f"[{severity.upper()}] {issue}\n")
-                f.write(f"    Details: {detail}\n\n")
-                
-    log(f"TShark Vulnerability Report saved to: {report_path}", "SUCCESS")
+            for item in findings:
+                f.write(f"[{item['severity'].upper()}] {item['title']} -> {item['target']}\n")
+                f.write(f"    Evidence: {item['evidence']}\n")
+                f.write(f"    Fix     : {item['recommendation']}\n\n")
 
-def run_tshark(out_dir, interface, duration_hours):
-    duration_secs = int(duration_hours * 3600)
-    log(f"Starting TShark capture on {interface} for {duration_hours} hour(s)...", "INFO")
-    log(f"Assessment Focus: {', '.join(ASSESSMENT_FOCUS)}", "INFO")
-    
+    with open(json_path, "w", encoding="utf-8") as jf:
+        json.dump(findings, jf, indent=2)
+    log(f"TShark reports saved to {report_path} and {json_path}", "SUCCESS")
+    return findings
+
+
+def run_tshark(out_dir, interface, duration_hours, buffer_mb=32):
+    duration_secs = max(10, int(duration_hours * 3600))
+    log(f"Starting TShark capture on {interface} for {duration_hours} hour(s) (buffer={buffer_mb}MB)...", "INFO")
+
     pcap_out = os.path.join(out_dir, "capture.pcap")
     tshark_out = os.path.join(out_dir, "tshark_out.txt")
-    
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    tmp_pcap = f"/tmp/tshark_capture_{timestamp}.pcap"
-    
+    tmp_pcap = os.path.join(tempfile.gettempdir(), f"tshark_capture_{os.getpid()}.pcap")
+
     try:
-        tshark_proc = subprocess.run(["tshark", "-i", interface, "-a", f"duration:{duration_secs}", "-w", tmp_pcap], 
-                       capture_output=True, text=True)
-                       
+        proc = subprocess.run(
+            ["tshark", "-i", interface, "-B", str(buffer_mb), "-a", f"duration:{duration_secs}", "-w", tmp_pcap],
+            capture_output=True, text=True,
+        )
         if os.path.exists(tmp_pcap):
             shutil.move(tmp_pcap, pcap_out)
-        
-        if os.path.exists(pcap_out):
-            file_size = os.path.getsize(pcap_out)
-            if file_size < 100: # Standard empty pcap global header is usually 24 bytes
-                log(f"\n[CRITICAL WARNING] TShark captured exactly 0 packets (File size: {file_size} bytes).", "ERROR")
-                log("[CRITICAL WARNING] Your interface is either down, disconnected, or tuned to a completely empty channel!", "ERROR")
-                log("[CRITICAL WARNING] Please verify your network interface and retry.\n", "ERROR")
-                
-            # Protocol Hierarchy
-            analysis_phs = subprocess.run(["tshark", "-r", pcap_out, "-q", "-z", "io,phs"], 
-                                      capture_output=True, text=True)
-            # Deep Bandwidth & Traffic Metrics (10-second intervals)
-            analysis_stat = subprocess.run(["tshark", "-r", pcap_out, "-q", "-z", "io,stat,10"], 
-                                      capture_output=True, text=True)
-            
-            with open(tshark_out, "w") as f:
-                f.write("--- TSHARK PROTOCOL HIERARCHY ANALYSIS ---\n")
-                f.write(analysis_phs.stdout)
-                f.write("\n\n--- DEEP BANDWIDTH & TRAFFIC METRICS (10s INTERVALS) ---\n")
-                f.write(analysis_stat.stdout)
-                
-            log(f"TShark protocol hierarchy and bandwidth metrics saved to: {tshark_out}", "SUCCESS")
-            
-            # Deep parse PCAP into vulnerability report
-            parse_tshark_pcap(out_dir, pcap_out)
-        else:
-            log("TShark did not successfully generate a PCAP file.", "WARN")
-            if tshark_proc.stderr:
-                log(f"TShark Error Data:\n{tshark_proc.stderr.strip()}", "ERROR")
+
+        if os.path.exists(pcap_out) and os.path.getsize(pcap_out) > 24:
+            phs = subprocess.run(["tshark", "-r", pcap_out, "-q", "-z", "io,phs"], capture_output=True, text=True)
+            stat = subprocess.run(["tshark", "-r", pcap_out, "-q", "-z", "io,stat,10"], capture_output=True, text=True)
+            with open(tshark_out, "w", encoding="utf-8") as f:
+                f.write("--- TSHARK PROTOCOL HIERARCHY ---\n" + phs.stdout)
+                f.write("\n--- BANDWIDTH METRICS (10s) ---\n" + stat.stdout)
+            return parse_tshark_pcap(out_dir, pcap_out)
+        log("TShark captured no packets or failed: " + proc.stderr.strip(), "WARN")
     except FileNotFoundError:
         log("TShark is not installed. Skipping step.", "ERROR")
-    except Exception as e:
-        log(f"Error executing TShark: {e}", "ERROR")
+    except Exception as exc:
+        log(f"Error executing TShark: {exc}", "ERROR")
+    return []
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run TShark capture.")
-    parser.add_argument("--out-dir", required=False, help="Output directory (auto-generated if not provided)")
-    parser.add_argument("--interface", required=False, help="Monitor mode interface")
-    parser.add_argument("--duration-hours", type=float, required=False, help="Duration in hours")
-    
+    parser.add_argument("--out-dir", required=False)
+    parser.add_argument("--interface", required=False)
+    parser.add_argument("--duration-hours", type=float, default=0.1)
+    parser.add_argument("--buffer-mb", type=int, default=32)
     args = parser.parse_args()
-    
-    if len(sys.argv) == 1:
-        print("\n--- TShark Capture (Interactive Mode) ---")
-        args.interface = input("Enter the monitor mode interface (e.g., wlan0mon): ").strip()
-        if not args.interface:
-            log("Interface is required.", "ERROR")
-            sys.exit(1)
-            
-        try:
-            val = input("Enter hours of monitoring for TShark [default: 0.1]: ").strip()
-            args.duration_hours = float(val) if val else 0.1
-        except ValueError:
-            args.duration_hours = 0.1
-            log("Invalid input, defaulting to 0.1 hours.", "WARN")
-    else:
-        if not args.interface or args.duration_hours is None:
-            parser.error("--interface and --duration-hours are required when using command-line arguments.")
-            
-    if not args.out_dir:
-        args.out_dir = setup_output_dir(scan_type="out_wifi_tshark")
-    else:
-        os.makedirs(args.out_dir, exist_ok=True)
-        
-    run_tshark(args.out_dir, args.interface, args.duration_hours)
+
+    if not args.interface:
+        args.interface = input("Enter interface (e.g., wlan0mon or eth0): ").strip()
+    if not args.interface:
+        sys.exit(1)
+    out = args.out_dir or setup_output_dir("out_wifi_tshark")
+    os.makedirs(out, exist_ok=True)
+    run_tshark(out, args.interface, args.duration_hours, buffer_mb=args.buffer_mb)

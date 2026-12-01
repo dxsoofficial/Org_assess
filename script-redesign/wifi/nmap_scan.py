@@ -1,145 +1,157 @@
-import os
-import sys
-import subprocess
-import xml.etree.ElementTree as ET
 import argparse
 from datetime import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
 
 def setup_output_dir(scan_type="out_scan"):
     script_dir = os.path.dirname(os.path.abspath(__file__))
     base_out_dir = os.path.abspath(os.path.join(script_dir, "output", "Individual_Scan", scan_type))
-    os.makedirs(base_out_dir, exist_ok=True)
-    
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     out_dir = os.path.join(base_out_dir, f"results_{timestamp}")
     os.makedirs(out_dir, exist_ok=True)
-    try:
-        os.chmod(out_dir, 0o777)
-    except:
-        pass
     return out_dir
 
-ASSESSMENT_FOCUS = [
-    "CVE Discovery", 
-    "Default Credential Detection", 
-    "Insecure Service Configurations", 
-    "Vulnerability Scripting Engine (NSE) Probing"
-]
 
 def log(msg, level="INFO"):
-    colors = {
-        "INFO": "\033[94m",   # Blue
-        "SUCCESS": "\033[92m",# Green
-        "WARN": "\033[93m",   # Yellow
-        "ERROR": "\033[91m",  # Red
-        "RESET": "\033[0m"    # Reset
-    }
-    color = colors.get(level, colors["INFO"])
-    print(f"{color}[{level}] {msg}{colors['RESET']}")
+    colors = {"INFO": "\033[94m", "SUCCESS": "\033[92m", "WARN": "\033[93m", "ERROR": "\033[91m", "RESET": "\033[0m"}
+    print(f"{colors.get(level, colors['INFO'])}[{level}] {msg}{colors['RESET']}")
 
-def run_nmap(out_dir, target, max_hours, exclude_ips=None):
-    host_timeout = int(max_hours * 60)
-    log(f"Starting Phased Controlled Nmap Loop against: {target} (Max timeout: {host_timeout}m per host)...", "INFO")
-    if exclude_ips:
-        log(f"Excluding IPs: {exclude_ips}", "WARN")
-    
-    vuln_report = os.path.join(out_dir, "nmap_vulnerability_report.txt")
-    
+
+def parse_nmap_xml_findings(xml_path):
+    """Parse Nmap XML into structured JSON findings (ports, NSE script hits, CVEs)."""
+    if not os.path.exists(xml_path):
+        return []
     try:
-        with open(vuln_report, "w") as f_out:
+        root = ET.parse(xml_path).getroot()
+    except ET.ParseError:
+        return []
+
+    findings = []
+    for host in root.findall("host"):
+        ip = ""
+        for addr in host.findall("address"):
+            if addr.get("addrtype") == "ipv4":
+                ip = addr.get("addr", "")
+                break
+        if not ip:
+            continue
+
+        ports_elem = host.find("ports")
+        if ports_elem is None:
+            continue
+        for port in ports_elem.findall("port"):
+            state = port.find("state")
+            if state is None or state.get("state") != "open":
+                continue
+            portid = port.get("portid", "")
+            svc = port.find("service")
+            svc_name = svc.get("name", "") if svc is not None else ""
+            product = svc.get("product", "") if svc is not None else ""
+            version = svc.get("version", "") if svc is not None else ""
+
+            for script in port.findall("script"):
+                sid = script.get("id", "")
+                sout = script.get("output", "")
+                cves = sorted(set(re.findall(r"CVE-\d{4}-\d{4,7}", sout)))
+                if "VULNERABLE" in sout.upper() or cves:
+                    findings.append({
+                        "title": f"Nmap NSE Vulnerability ({sid}) on {svc_name or 'port ' + portid}",
+                        "severity": "High",
+                        "target": ip,
+                        "category": "Network Vulnerability",
+                        "cve": ", ".join(cves),
+                        "evidence": sout.strip()[:400],
+                        "recommendation": f"Patch/remediate {product} {version} on port {portid} or restrict access.",
+                    })
+    return findings
+
+
+def run_nmap(out_dir, target, max_hours, exclude_ips=None, mode="standard", net_tier="cat6"):
+    host_timeout = max(5, int(max_hours * 60))
+    max_rate = 2000 if net_tier == "fiber" else 300
+    timing = "T2" if mode == "ultra_safe" else ("T4" if net_tier == "fiber" else "T3")
+
+    log(f"Starting Nmap ({mode}/{net_tier}, max-rate={max_rate}) against: {target}", "INFO")
+
+    vuln_report = os.path.join(out_dir, "nmap_vulnerability_report.txt")
+    json_path = os.path.join(out_dir, "nmap_findings.json")
+    all_findings = []
+
+    try:
+        with open(vuln_report, "w", encoding="utf-8") as f_out:
             f_out.write("==========================================================\n")
-            f_out.write("             NMAP CONTROLLED LOOP RAW OUTPUT              \n")
+            f_out.write("             DXSO NMAP ASSESSMENT OUTPUT                  \n")
             f_out.write("==========================================================\n\n")
-            f_out.flush()
-            
-            # PHASE 1: Host Discovery
-            log("Phase 1/3: Running Ping Sweep Discovery...", "INFO")
-            discover_cmd = ["nmap", "-sn", "-T4", "-oG", "-", target]
+
+            # Phase 1: Host discovery
+            discover_cmd = ["nmap", "-sn", f"-{timing}", "--max-rate", str(max_rate), "-oG", "-", target]
             if exclude_ips:
                 discover_cmd.extend(["--exclude", exclude_ips])
-                
-            proc_discover = subprocess.run(discover_cmd, capture_output=True, text=True)
-            live_hosts = []
-            for line in proc_discover.stdout.split('\n'):
-                if "Status: Up" in line:
-                    parts = line.split()
-                    if len(parts) > 1 and parts[0] == "Host:":
-                        live_hosts.append(parts[1])
-                        
-            f_out.write(f"--- PHASE 1: HOST DISCOVERY ---\nDiscovered {len(live_hosts)} live hosts on the network.\n\n")
-            f_out.flush()
-            
+            proc = subprocess.run(discover_cmd, capture_output=True, text=True)
+            live_hosts = [
+                line.split()[1]
+                for line in proc.stdout.splitlines()
+                if "Status: Up" in line and len(line.split()) > 1
+            ]
+            f_out.write(f"Discovered {len(live_hosts)} live host(s).\n\n")
             if not live_hosts:
-                log("No live hosts discovered! Scan aborted.", "ERROR")
-                f_out.write("No live external/internal hosts visibly discovered. Aborting.\n")
-                return
-                
-            log(f"Discovered {len(live_hosts)} live target(s). Proceeding to safe scan.", "SUCCESS")
-            
-            # PHASE 2: Service & Safe Scan
-            log("Phase 2/3: Running Targeted Service & Safe Scan...", "INFO")
-            f_out.write("--- PHASE 2: SERVICE & SAFE SCAN ---\n")
-            f_out.flush()
-            
-            safe_cmd = ["nmap", "-T3", "-sV", "-sC", "-Pn", f"--host-timeout={host_timeout}m"] + live_hosts
-            subprocess.run(safe_cmd, stdout=f_out, stderr=subprocess.STDOUT)
-            
-            # PHASE 3: Isolated Vulnerability Loop
-            log(f"Phase 3/3: Running Isolated Vulnerability Loop on {len(live_hosts)} hosts...", "INFO")
-            f_out.write("\n\n--- PHASE 3: ISOLATED VULNERABILITY LOOP ---\n")
-            f_out.flush()
-            
-            for ip in live_hosts:
-                log(f"Scanning deep vulnerabilities exclusively on {ip}...", "INFO")
-                f_out.write(f"\n>>>> VULN SCAN: {ip} <<<<\n")
-                f_out.flush()
-                
-                vuln_cmd = ["nmap", "-T3", "--script", "vuln", "-Pn", f"--host-timeout={host_timeout}m", ip]
-                try:
-                    subprocess.run(vuln_cmd, stdout=f_out, stderr=subprocess.STDOUT)
-                except Exception as e:
-                    f_out.write(f"CRITICAL ERROR looping {ip}: {e}\n")
-                    f_out.flush()
-                    
-        log(f"Controlled Loop Completed! Raw output successfully appended to: {vuln_report}", "SUCCESS")
-            
+                log("No live hosts discovered.", "WARN")
+                return []
+
+            if mode == "ultra_safe":
+                log("Ultra-Safe mode: skipping active service/vuln NSE probing.", "INFO")
+                return []
+
+            # Phase 2: Service & safe scripts
+            svc_xml = os.path.join(out_dir, "nmap_services.xml")
+            svc_cmd = [
+                "nmap", f"-{timing}", "--max-rate", str(max_rate), "-sV", "-sC", "-Pn",
+                f"--host-timeout={host_timeout}m", "-oX", svc_xml,
+            ] + live_hosts
+            res_svc = subprocess.run(svc_cmd, capture_output=True, text=True)
+            f_out.write("--- SERVICE & SAFE SCAN ---\n" + res_svc.stdout + "\n")
+            all_findings.extend(parse_nmap_xml_findings(svc_xml))
+
+            # Phase 3: NSE vuln loop (deep mode only)
+            if mode == "deep":
+                for ip in live_hosts:
+                    vxml = os.path.join(out_dir, f"nmap_vuln_{ip}.xml")
+                    vcmd = [
+                        "nmap", f"-{timing}", "--max-rate", str(max_rate),
+                        "--script", "vuln", "-Pn", f"--host-timeout={host_timeout}m",
+                        "-oX", vxml, ip,
+                    ]
+                    rv = subprocess.run(vcmd, capture_output=True, text=True)
+                    f_out.write(f"\n>>>> VULN SCAN: {ip} <<<<\n" + rv.stdout)
+                    all_findings.extend(parse_nmap_xml_findings(vxml))
+
+        with open(json_path, "w", encoding="utf-8") as jf:
+            json.dump(all_findings, jf, indent=2)
+        log(f"Nmap completed. Reports saved to {vuln_report} and {json_path}", "SUCCESS")
     except FileNotFoundError:
         log("Nmap is not installed. Skipping step.", "ERROR")
-    except Exception as e:
-        log(f"Error executing Nmap loop: {e}", "ERROR")
+    except Exception as exc:
+        log(f"Error executing Nmap: {exc}", "ERROR")
+    return all_findings
+
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run Nmap vulnerability scan.")
-    parser.add_argument("--out-dir", required=False, help="Output directory (auto-generated if not provided)")
-    parser.add_argument("--target", required=False, help="Target IP or CIDR")
-    parser.add_argument("--exclude", required=False, help="IPs to exclude (comma separated)")
-    parser.add_argument("--max-hours", type=float, required=False, help="Max duration in hours per host timeout")
-    
+    parser = argparse.ArgumentParser(description="Run topology-aware Nmap vulnerability scan.")
+    parser.add_argument("--out-dir", required=False)
+    parser.add_argument("--target", required=False)
+    parser.add_argument("--exclude", required=False)
+    parser.add_argument("--max-hours", type=float, default=1.0)
+    parser.add_argument("--mode", default="standard", choices=["ultra_safe", "standard", "deep"])
+    parser.add_argument("--net-tier", default="cat6", choices=["cat6", "fiber"])
     args = parser.parse_args()
-    
-    if len(sys.argv) == 1:
-        print("\n--- Nmap Vulnerability Scan (Interactive Mode) ---")
-        val = input("Enter target IP or CIDR for Nmap (e.g., 192.168.1.0/24) [default: 192.168.1.0/24]: ").strip()
-        args.target = val if val else "192.168.1.0/24"
-        
-        excl = input("Enter any IPs to exclude (e.g., 192.168.1.112) or leave blank: ").strip()
-        args.exclude = excl if excl else None
-        
-        try:
-            val2 = input("Enter maximum hours of monitoring for Nmap scan [default: 1.0]: ").strip()
-            args.max_hours = float(val2) if val2 else 1.0
-        except ValueError:
-            args.max_hours = 1.0
-            log("Invalid input, defaulting to 1.0 hours.", "WARN")
-    else:
-        if not args.target:
-            parser.error("--target is required when using command-line arguments.")
-        if args.max_hours is None:
-            args.max_hours = 1.0
-            
-    if not args.out_dir:
-        args.out_dir = setup_output_dir(scan_type="out_wifi_nmap")
-    else:
-        os.makedirs(args.out_dir, exist_ok=True)
-        
-    run_nmap(args.out_dir, args.target, args.max_hours, args.exclude)
+
+    if not args.target:
+        args.target = input("Enter target IP or CIDR [default: 192.168.1.0/24]: ").strip() or "192.168.1.0/24"
+    out = args.out_dir or setup_output_dir("out_wifi_nmap")
+    os.makedirs(out, exist_ok=True)
+    run_nmap(out, args.target, args.max_hours, args.exclude, mode=args.mode, net_tier=args.net_tier)

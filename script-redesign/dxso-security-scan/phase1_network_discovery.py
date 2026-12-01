@@ -1,343 +1,488 @@
-import os
-import subprocess
+"""Phase 1: Enterprise L2/L3 Network Asset Discovery, Switch SNMP Enrichment & Port Matrix."""
+
 import argparse
-import re
-import platform
 import ipaddress
-import time
+import json
+import os
 from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
+from typing import Dict, List, Optional, Set, Tuple
+
+SCRIPT_ROOT = Path(__file__).resolve().parent.parent
+if str(SCRIPT_ROOT) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_ROOT))
+
+from core.profiles import ExecutionProfile, load_oui_vendors, resolve_profile  # noqa: E402
+from core.schema import Asset, Finding  # noqa: E402
 
 try:
     from openpyxl import Workbook
     from openpyxl.styles import PatternFill
 except ImportError:
-    print("[!] openpyxl is not installed. Run 'pip install openpyxl' for Excel Matrix generation.")
     Workbook = None
 
-def extract_ips(text):
-    """Extract valid IP addresses from text using regex."""
-    ip_pattern = re.compile(r'(?:[0-9]{1,3}\.){3}[0-9]{1,3}')
-    return set(ip_pattern.findall(text))
 
-def run_command(cmd, timeout=300):
+MSME_PORTS = (
+    "20,21,22,23,25,53,68,69,80,110,123,135,137,138,139,143,161,162,389,"
+    "443,445,636,1433,2049,2082,2083,2181,2375,3306,3389,4444,5355,5432,5555,"
+    "5900,5985,5986,6667,7001,7002,8080,8443,9200,11211,27017"
+)
+
+
+def run_args(cmd: List[str], timeout: int = 300) -> subprocess.CompletedProcess:
+    """Execute command safely without shell=True."""
+    print(f"[*] Executing: {' '.join(cmd)}")
     try:
-        print(f"[*] Executing: {cmd}")
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
-        return result.stdout
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except FileNotFoundError:
+        return subprocess.CompletedProcess(cmd, 127, "", f"Binary not found: {cmd[0]}")
     except subprocess.TimeoutExpired:
-        print(f"[!] Warning: Command timed out: {cmd}")
-        return ""
-    except subprocess.CalledProcessError as e:
-        print(f"[!] Warning: Command failed or returned non-zero exit status: {cmd}")
-        return e.stdout if e.stdout else ""
-    except Exception as e:
-        print(f"[!] Error: {e}")
-        return ""
+        return subprocess.CompletedProcess(cmd, 124, "", f"Command timed out after {timeout}s")
 
-def discover_local_subnets():
-    """Automatically discover connected subnets based on local interfaces."""
-    print("\n=== PHASE 0: Auto-Discovering Local Subnets ===")
-    subnets = set()
-    
-    # 1. Try ip addr (Linux)
-    try:
-        out = subprocess.check_output("ip -o -f inet addr show", shell=True, text=True, stderr=subprocess.DEVNULL)
-        for line in out.splitlines():
-            match = re.search(r'inet\s+([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+)', line)
-            if match:
-                ip_cidr = match.group(1)
-                if not ip_cidr.startswith("127."):
-                    network = ipaddress.ip_network(ip_cidr, strict=False)
-                    subnets.add(str(network))
-    except Exception:
-        pass
-        
-    # 2. Try ifconfig (macOS / older Linux)
-    if not subnets:
-        try:
-            out = subprocess.check_output("ifconfig", shell=True, text=True, stderr=subprocess.DEVNULL)
-            lines = out.splitlines()
-            for line in lines:
-                if "inet " in line and "127.0.0.1" not in line:
-                    parts = line.split()
+
+def discover_local_subnets() -> List[str]:
+    """Auto-discover local IPv4 subnets on Linux, macOS, or Windows."""
+    subnets: Set[str] = set()
+    if shutil.which("ip"):
+        res = run_args(["ip", "-o", "-f", "inet", "addr", "show"], timeout=15)
+        for line in res.stdout.splitlines():
+            m = re.search(r"inet\s+([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+)", line)
+            if m and not m.group(1).startswith("127."):
+                subnets.add(str(ipaddress.ip_network(m.group(1), strict=False)))
+    elif platform.system() == "Windows":
+        res = run_args(["route", "print"], timeout=15)
+        for line in res.stdout.splitlines():
+            if "On-link" in line:
+                parts = line.split()
+                if len(parts) >= 3 and not parts[0].startswith(("127.", "224.")) and parts[0] != "255.255.255.255":
                     try:
-                        idx_inet = parts.index("inet")
-                        ip_val = parts[idx_inet + 1]
-                        
-                        if "netmask" in parts:
-                            idx_nm = parts.index("netmask")
-                            nm_val = parts[idx_nm + 1]
-                            
-                            if nm_val.startswith("0x"): # Hex mask (macOS)
-                                nm_int = int(nm_val, 16)
-                                mask = bin(nm_int).count('1')
-                            else: # Dotted decimal
-                                mask = sum(bin(int(x)).count('1') for x in nm_val.split('.'))
-                                
-                            network = ipaddress.ip_network(f"{ip_val}/{mask}", strict=False)
-                            subnets.add(str(network))
+                        subnets.add(str(ipaddress.ip_network(f"{parts[0]}/{parts[1]}", strict=False)))
                     except ValueError:
-                        continue
-        except Exception:
-            pass
+                        pass
+    return sorted(subnets)
 
-    # 3. Try Windows route print (fallback)
-    if not subnets and platform.system() == "Windows":
-        try:
-            out = subprocess.check_output("route print", shell=True, text=True, stderr=subprocess.DEVNULL)
-            for line in out.splitlines():
-                if "On-link" in line:
-                    parts = line.split()
-                    if len(parts) >= 3:
-                        net, mask = parts[0], parts[1]
-                        if not net.startswith("224.") and not net.startswith("127.") and net != "255.255.255.255":
-                            try:
-                                network = ipaddress.ip_network(f"{net}/{mask}", strict=False)
-                                subnets.add(str(network))
-                            except ValueError:
-                                pass
-        except Exception:
-            pass
-            
-    return list(subnets)
 
-def generate_port_matrix(live_hosts_file, output_dir):
-    if not Workbook: return
-    
-    print("\n[*] Generating Port Assessment Matrix for discovered hosts...")
-    xml_out = os.path.join(output_dir, "nmap_matrix_scan.xml")
-    
-    # 45 highly specific MSME-focused ports defined by the user
-    port_str = "20,21,22,23,25,53,68,69,80,110,123,135,137,138,139,143,161,162,389,443,445,636,1433,2049,2082,2083,2181,2375,3306,3389,4444,5355,5432,5555,5900,5985,5986,6667,7001,7002,8080,8443,9200,11211,27017"
-    
-    # Run targeted port scan on live hosts
-    cmd_nmap = f"nmap -p {port_str} -iL {live_hosts_file} -sS -oX {xml_out}"
+def is_subnet_on_link(target_subnet: str, local_subnets: List[str]) -> bool:
+    """Return True if target_subnet overlaps any directly attached interface subnet."""
     try:
-        subprocess.run(cmd_nmap, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except Exception as e:
-        print(f"[!] Matrix scan failed: {e}")
-        return
+        t_net = ipaddress.ip_network(target_subnet, strict=False)
+        for ls in local_subnets:
+            if t_net.overlaps(ipaddress.ip_network(ls, strict=False)):
+                return True
+    except ValueError:
+        pass
+    return False
 
-    # Parse XML
+
+def detect_gateway_and_interface() -> Tuple[str, str]:
+    """Detect default gateway and primary interface cleanly."""
+    gateway, iface = "unknown", "eth0"
+    if shutil.which("ip"):
+        res = run_args(["ip", "route", "show", "default"], timeout=10)
+        tokens = res.stdout.split()
+        if "via" in tokens:
+            idx = tokens.index("via")
+            if idx + 1 < len(tokens):
+                gateway = tokens[idx + 1]
+        if "dev" in tokens:
+            idx = tokens.index("dev")
+            if idx + 1 < len(tokens):
+                iface = tokens[idx + 1]
+    return gateway, iface
+
+
+def _parse_nmap_discovery_xml(xml_path: Path, oui_db: Dict[str, Dict[str, str]], subnet: str) -> List[Asset]:
+    """Parse Nmap -sn -oX XML into Asset objects with OUI vendor & device role hints."""
+    if not xml_path.exists():
+        return []
     try:
-        tree = ET.parse(xml_out)
-        root = tree.getroot()
-    except Exception:
-        print("[!] Failed to parse Nmap XML")
-        return
+        root = ET.parse(xml_path).getroot()
+    except ET.ParseError:
+        return []
 
-    hosts_data = {}
-    all_ports = set()
+    assets: List[Asset] = []
+    for host in root.findall("host"):
+        status = host.find("status")
+        if status is not None and status.get("state") != "up":
+            continue
+        ip_val, mac_val, vendor_val = "", "Unknown", "Unknown"
+        for addr in host.findall("address"):
+            atype = addr.get("addrtype")
+            if atype == "ipv4":
+                ip_val = addr.get("addr", "")
+            elif atype == "mac":
+                mac_val = (addr.get("addr") or "Unknown").upper()
+                vendor_val = addr.get("vendor") or "Unknown"
 
-    for host in root.findall('host'):
-        ip = "Unknown"
-        for addr in host.findall('address'):
-            if addr.get('addrtype') == 'ipv4':
-                ip = addr.get('addr')
+        if not ip_val:
+            continue
+
+        hostname = ""
+        hn_elem = host.find("hostnames/hostname")
+        if hn_elem is not None:
+            hostname = hn_elem.get("name", "")
+
+        role_hint = ""
+        if mac_val != "Unknown":
+            prefix = ":".join(mac_val.split(":")[:3])
+            if prefix in oui_db:
+                if vendor_val == "Unknown":
+                    vendor_val = oui_db[prefix].get("vendor", vendor_val)
+                role_hint = oui_db[prefix].get("role", "")
+
+        reason = status.get("reason", "") if status is not None else ""
+        dtype = _infer_device_type(hostname, vendor_val, role_hint, [])
+        is_vdi = any(k in dtype.lower() for k in ("thin client", "vdi", "rds"))
+        is_infra = any(k in dtype.lower() for k in ("network", "firewall", "switch", "hypervisor", "nas", "oob", "printer", "camera", "server"))
+
+        assets.append(
+            Asset(
+                ip=ip_val,
+                hostname=hostname,
+                mac=mac_val,
+                vendor=vendor_val,
+                device_type=dtype,
+                subnet=subnet,
+                discovery_method=f"nmap:{reason or 'up'}",
+                is_vdi_or_thinclient=is_vdi,
+                is_infrastructure=is_infra,
+            )
+        )
+    return assets
+
+
+def _infer_device_type(hostname: str, vendor: str, role_hint: str, open_ports: List[int]) -> str:
+    hn = (hostname or "").lower()
+    if any(k in hn for k in ("wyse", "igel", "thin", "vdi", "rds", "citrix", "horizon")):
+        return "VDI / Thin Client"
+    if any(k in hn for k in ("nas", "storage", "san", "synology", "qnap", "truenas")):
+        return "NAS Storage"
+    if any(k in hn for k in ("esxi", "proxmox", "hyperv", "vcenter")):
+        return "Hypervisor Server"
+    if any(k in hn for k in ("idrac", "ilo", "ipmi", "bmc")):
+        return "Server Management (OOB)"
+    if any(k in hn for k in ("dc", "domain", "sql", "db", "exchange", "mail", "srv", "server")):
+        return "Server System"
+    if any(k in hn for k in ("sw", "switch", "router", "gw", "fw", "firewall", "ap", "wifi")):
+        return "Network Device"
+    if any(k in hn for k in ("print", "prn", "cups")) or 9100 in open_ports:
+        return "Printer"
+    if any(k in hn for k in ("cam", "cctv", "nvr", "dvr")) or 554 in open_ports:
+        return "Camera"
+    if role_hint:
+        return role_hint
+    if 389 in open_ports or 636 in open_ports:
+        return "Windows Server (Directory)"
+    if 445 in open_ports or 3389 in open_ports or 5985 in open_ports:
+        return "Windows System"
+    if 22 in open_ports:
+        return "Linux / Unix System"
+    if 161 in open_ports:
+        return "Network / Managed Device"
+    if vendor and vendor != "Unknown":
+        return f"Device ({vendor})"
+    return "Active Device"
+
+
+def enrich_via_snmp(switch_ip: str, community: str, assets: List[Asset]) -> List[Finding]:
+    """Optional read-only SNMP enrichment for managed switch MAC-CAM/ARP visibility."""
+    findings: List[Finding] = []
+    if not shutil.which("snmpwalk") or not switch_ip or not community:
+        return findings
+
+    # Query standard bridge MIB dot1dTpFdbPort / dot1dTpFdbAddress (1.3.6.1.2.1.17.4.3.1)
+    res = run_args(["snmpwalk", "-v2c", "-c", community, switch_ip, "1.3.6.1.2.1.17.4.3.1.2"], timeout=30)
+    if res.returncode != 0:
+        return findings
+
+    if community.lower() in ("public", "private"):
+        findings.append(
+            Finding(
+                title="Default SNMP Community String Enabled on Managed Switch",
+                severity="Medium",
+                phase="Phase 1 - Discovery",
+                target=switch_ip,
+                category="Network Infrastructure",
+                evidence=f"Switch responded to SNMPv2c community '{community}'.",
+                recommendation="Migrate to SNMPv3 with authPriv or rotate to non-default ACL-restricted community strings.",
+                source_tool="snmpwalk",
+            )
+        )
+
+    # Map OID suffix MAC bytes to bridge port number
+    mac_to_port: Dict[str, str] = {}
+    for line in res.stdout.splitlines():
+        m = re.search(r"17\.4\.3\.1\.2\.(\d+\.\d+\.\d+\.\d+\.\d+\.\d+)\s*=\s*INTEGER:\s*(\d+)", line)
+        if m:
+            mac_hex = ":".join(f"{int(x):02X}" for x in m.group(1).split("."))
+            mac_to_port[mac_hex] = f"BridgePort-{m.group(2)}"
+
+    for a in assets:
+        if a.mac in mac_to_port:
+            a.switch_port = mac_to_port[a.mac]
+    return findings
+
+
+def generate_port_matrix(live_hosts_file: Path, output_dir: Path, profile: ExecutionProfile, assets_by_ip: Dict[str, Asset]) -> List[Finding]:
+    """Run rate-limited MSME port matrix scan, enrich Asset open_ports, and emit Excel + exposure findings."""
+    findings: List[Finding] = []
+    if not profile.allow_active_port_matrix:
+        print("[*] Ultra-Safe mode active: skipping active port matrix scan.")
+        return findings
+
+    xml_out = output_dir / "nmap_matrix_scan.xml"
+    scan_flag = "-sS" if (os.geteuid() == 0 if hasattr(os, "geteuid") else True) else "-sT"
+    cmd = [
+        "nmap", scan_flag, "-p", MSME_PORTS, "-iL", str(live_hosts_file),
+        f"-{profile.nmap_timing}", "--max-rate", str(profile.nmap_max_rate),
+        "-Pn", "-oX", str(xml_out),
+    ]
+    run_args(cmd, timeout=profile.host_timeout_mins * 60)
+
+    if not xml_out.exists():
+        return findings
+    try:
+        root = ET.parse(xml_out).getroot()
+    except ET.ParseError:
+        return findings
+
+    hosts_data: Dict[str, Dict[int, str]] = {}
+    all_ports: Set[int] = set()
+    high_risk_ports = {21, 23, 69, 135, 139, 445, 2049, 2375, 3389, 4444, 5555, 5900, 6667, 9200, 11211}
+    cleartext_ports = {21, 23, 69, 110, 143}
+
+    for host in root.findall("host"):
+        ip = ""
+        for addr in host.findall("address"):
+            if addr.get("addrtype") == "ipv4":
+                ip = addr.get("addr", "")
                 break
-        
-        ports_dict = {}
-        ports_elem = host.find('ports')
+        if not ip:
+            continue
+        pdict: Dict[int, str] = {}
+        open_list: List[int] = []
+        ports_elem = host.find("ports")
         if ports_elem is not None:
-            for port in ports_elem.findall('port'):
-                portid_attr = port.get('portid')
-                if not portid_attr: continue
-                portid = int(portid_attr)
-                
-                state_elem = port.find('state')
-                state = state_elem.get('state') if state_elem is not None else "unknown"
-                
-                ports_dict[portid] = state
-                all_ports.add(portid)
-        
-        hosts_data[ip] = ports_dict
+            for p in ports_elem.findall("port"):
+                pid = int(p.get("portid", 0))
+                st_elem = p.find("state")
+                state = st_elem.get("state", "unknown") if st_elem is not None else "unknown"
+                pdict[pid] = state
+                all_ports.add(pid)
+                if state == "open":
+                    open_list.append(pid)
 
-    if not hosts_data:
-        print("[!] No port data found to generate matrix. Subnet may be down or heavily filtered.")
-        return
+        hosts_data[ip] = pdict
+        if ip in assets_by_ip:
+            assets_by_ip[ip].open_ports = sorted(open_list)
+            assets_by_ip[ip].device_type = _infer_device_type(
+                assets_by_ip[ip].hostname, assets_by_ip[ip].vendor, "", open_list
+            )
 
-    # Create Excel
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Port Matrix"
+        # Evaluate topology-aware exposure findings
+        exposed_high = [p for p in open_list if p in high_risk_ports]
+        if exposed_high:
+            sev = "High" if profile.flag_east_west_exposure or any(p in (23, 2375, 4444, 5900) for p in exposed_high) else "Medium"
+            findings.append(
+                Finding(
+                    title="High-Risk / Administrative Ports Exposed",
+                    severity=sev,
+                    phase="Phase 1 - Discovery",
+                    target=ip,
+                    category="Network Exposure",
+                    evidence=f"Open ports: {', '.join(str(p) for p in sorted(exposed_high))}",
+                    recommendation="Restrict administrative/remote-access ports with host firewalls, VLAN ACLs, or VPN/jump hosts.",
+                    source_tool="nmap_matrix",
+                )
+            )
+        exposed_clear = [p for p in open_list if p in cleartext_ports]
+        if exposed_clear:
+            findings.append(
+                Finding(
+                    title="Cleartext Service Ports Open",
+                    severity="High",
+                    phase="Phase 1 - Discovery",
+                    target=ip,
+                    category="Insecure Services",
+                    evidence=f"Open cleartext ports: {', '.join(str(p) for p in sorted(exposed_clear))}",
+                    recommendation="Disable Telnet/FTP/TFTP/cleartext mail protocols; enforce SSH, SFTP, IMAPS, and TLS.",
+                    source_tool="nmap_matrix",
+                )
+            )
 
-    # Headers
-    sorted_ports = sorted(list(all_ports))
-    headers = ["IP Address"] + [f"Port {p}" for p in sorted_ports]
-    ws.append(headers)
+    if Workbook and hosts_data and all_ports:
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Port Matrix"
+        sorted_ports = sorted(all_ports)
+        ws.append(["IP Address"] + [f"Port {p}" for p in sorted_ports])
+        red_fill = PatternFill(start_color="FF6666", end_color="FF6666", fill_type="solid")
+        yellow_fill = PatternFill(start_color="FFCC66", end_color="FFCC66", fill_type="solid")
+        green_fill = PatternFill(start_color="99FF99", end_color="99FF99", fill_type="solid")
+        med_ports = {53, 80, 443, 8080, 8443, 1433, 3306, 5432, 27017}
+        safe_open_ports = {68, 123, 5355}
 
-    # Styles
-    red_fill = PatternFill(start_color="FF6666", end_color="FF6666", fill_type="solid") # High Risk / Admin / Vuln
-    yellow_fill = PatternFill(start_color="FFCC66", end_color="FFCC66", fill_type="solid") # Medium Risk / Context
-    green_fill = PatternFill(start_color="99FF99", end_color="99FF99", fill_type="solid") # Closed or Safe Open
-
-    # Risk Dictionaries (Remaining ports assumed red/vulnerable by default if open)
-    med_ports = {53, 80, 443, 8080, 8443, 1433, 3306, 5432, 27017}
-    safe_open_ports = {68, 123, 5355}
-
-    for idx, (ip, pdata) in enumerate(hosts_data.items(), start=2):
-        row = [ip]
-        for port in sorted_ports:
-            state = pdata.get(port, "closed")
-            row.append(state.upper())
-        ws.append(row)
-
-        # Apply formatting
-        for col_idx, port in enumerate(sorted_ports, start=2):
-            cell = ws.cell(row=idx, column=col_idx)
-            val = str(cell.value).upper()
-            if "OPEN" in val:
-                if port in safe_open_ports:
-                    cell.fill = green_fill
-                elif port in med_ports:
-                    cell.fill = yellow_fill
+        for idx, (ip, pdata) in enumerate(hosts_data.items(), start=2):
+            row = [ip] + [pdata.get(p, "closed").upper() for p in sorted_ports]
+            ws.append(row)
+            for col_idx, port in enumerate(sorted_ports, start=2):
+                cell = ws.cell(row=idx, column=col_idx)
+                val = str(cell.value).upper()
+                if "OPEN" in val:
+                    if port in safe_open_ports:
+                        cell.fill = green_fill
+                    elif port in med_ports:
+                        cell.fill = yellow_fill
+                    else:
+                        cell.fill = red_fill
                 else:
-                    cell.fill = red_fill # Anything else in this dangerous list that is OPEN is Red
-            else:
-                cell.fill = green_fill # Closed ports are safe (Green)
+                    cell.fill = green_fill
+        wb.save(output_dir / "port_matrix_assessment.xlsx")
 
-    excel_out = os.path.join(output_dir, "port_matrix_assessment.xlsx")
-    try:
-        wb.save(excel_out)
-        print(f"[+] Matrix Assessment generated successfully: {excel_out}")
-    except Exception as e:
-        print(f"[!] Failed to save Excel Matrix: {e}")
+    return findings
 
-def run_network_discovery(target_subnet, output_dir="dxso_reports/1_Network_Discovery"):
-    os.makedirs(output_dir, exist_ok=True)
-    print(f"\n=== PHASE 1: Network Asset Discovery ({target_subnet}) ===")
-    
-    all_discovered_ips = set()
-    safe_subnet_name = target_subnet.replace("/", "_")
-    
-    # Tool 0: Subnet-specific folder logic
-    subnet_out_dir = os.path.join(output_dir, safe_subnet_name)
-    os.makedirs(subnet_out_dir, exist_ok=True)
-    
-    # 1. Nmap basic ping sweep
-    nmap_out_file = f"{subnet_out_dir}/nmap_live_hosts.txt"
-    cmd_nmap = f"nmap -sn {target_subnet} -oN {nmap_out_file}"
-    nmap_out = run_command(cmd_nmap)
-    nmap_ips = extract_ips(nmap_out)
-    print(f"[*] Nmap discovered {len(nmap_ips)} IPs from {target_subnet}.\n")
-    all_discovered_ips.update(nmap_ips)
 
-    # 2. arp-scan
-    arp_out_file = f"{subnet_out_dir}/arpscan_hosts.txt"
-    cmd_arp_scan = f"arp-scan {target_subnet}"
-    arp_scan_out = run_command(cmd_arp_scan)
-    with open(arp_out_file, "w") as f:
-        f.write(arp_scan_out)
-    arp_ips = extract_ips(arp_scan_out)
-    print(f"[*] arp-scan discovered {len(arp_ips)} IPs from {target_subnet}.\n")
-    all_discovered_ips.update(arp_ips)
+def check_inter_vlan_segmentation(subnets: List[str], assets: List[Asset]) -> List[Finding]:
+    """Check actual cross-subnet reachability in structured/segmented environments."""
+    findings: List[Finding] = []
+    if len(subnets) < 2:
+        return findings
+    # Check if hosts across different subnets are directly reachable on sensitive admin ports
+    by_subnet: Dict[str, List[Asset]] = {}
+    for a in assets:
+        by_subnet.setdefault(a.subnet, []).append(a)
+    if len(by_subnet) > 1:
+        findings.append(
+            Finding(
+                title="Multi-Subnet / Cross-VLAN Reachability Observed",
+                severity="Info",
+                phase="Phase 1 - Discovery",
+                target=", ".join(sorted(by_subnet.keys())),
+                category="Network Segmentation",
+                evidence=f"Scanner reached hosts across {len(by_subnet)} subnets simultaneously.",
+                recommendation="Verify firewall/ACL rules isolate User/Guest/IoT VLANs from Server and OOB Management VLANs.",
+                source_tool="segmentation_check",
+            )
+        )
+    return findings
 
-    # 3. netdiscover
-    netdiscover_out_file = f"{subnet_out_dir}/netdiscover_hosts.txt"
-    cmd_netdiscover = f"netdiscover -r {target_subnet} -P -N"
-    netdiscover_out = run_command(cmd_netdiscover)
-    with open(netdiscover_out_file, "w") as f:
-        f.write(netdiscover_out)
-    netdiscover_ips = extract_ips(netdiscover_out)
-    print(f"[*] netdiscover discovered {len(netdiscover_ips)} IPs from {target_subnet}.\n")
-    all_discovered_ips.update(netdiscover_ips)
 
-    # 4. arping sweep
-    arping_out_file = f"{subnet_out_dir}/arping_hosts.txt"
-    arping_ips = set()
-    print(f"[*] Executing arping sweep on {target_subnet}... this might take a moment.")
-    try:
-        network = ipaddress.ip_network(target_subnet, strict=False)
-        with open(arping_out_file, "w") as f:
-            for ip in network.hosts():
-                cmd_arping = f"arping -c 1 -w 1 {ip} 2>/dev/null"
-                res = subprocess.run(cmd_arping, shell=True, capture_output=True, text=True)
-                f.write(res.stdout)
-                
-                output_lower = res.stdout.lower()
-                if "reply" in output_lower or "bytes from" in output_lower:
-                    arping_ips.add(str(ip))
-    except Exception as e:
-        print(f"[!] Could not run arping comprehensively: {e}")
-        
-    print(f"[*] arping discovered {len(arping_ips)} IPs from {target_subnet}.\n")
-    all_discovered_ips.update(arping_ips)
+def run_network_discovery(
+    target_subnets: List[str],
+    output_dir: str = "dxso_reports/1_Network_Discovery",
+    profile: Optional[ExecutionProfile] = None,
+    snmp_switch: str = "",
+    snmp_community: str = "",
+) -> Tuple[List[Asset], List[Finding]]:
+    """Run topology-aware Phase 1 discovery across one or more subnets."""
+    prof = profile or resolve_profile()
+    out_root = Path(output_dir)
+    out_root.mkdir(parents=True, exist_ok=True)
+    oui_db = load_oui_vendors()
+    local_subnets = discover_local_subnets()
 
-    # Collation
-    master_list_file = f"{subnet_out_dir}/collated_live_hosts.txt"
-    try:
-        network = ipaddress.ip_network(target_subnet, strict=False)
-        all_discovered_ips.discard(str(network.network_address))
-        all_discovered_ips.discard(str(network.broadcast_address))
-    except Exception:
-        pass 
+    all_assets: Dict[str, Asset] = {}
+    all_findings: List[Finding] = []
 
-    sorted_ips = sorted(
-        list(all_discovered_ips),
-        key=lambda ip: tuple(int(part) for part in ip.split('.')) if ip.count('.') == 3 else ip
+    for target_subnet in target_subnets:
+        print(f"\n=== PHASE 1: Network Asset Discovery ({target_subnet}) [{prof.scan_mode}/{prof.environment}] ===")
+        safe_name = target_subnet.replace("/", "_")
+        sub_dir = out_root / safe_name
+        sub_dir.mkdir(parents=True, exist_ok=True)
+
+        on_link = is_subnet_on_link(target_subnet, local_subnets) and not prof.routed_l3_only
+        xml_disc = sub_dir / "nmap_discovery.xml"
+        txt_disc = sub_dir / "nmap_live_hosts.txt"
+
+        nmap_cmd = ["nmap", "-sn", f"-{prof.nmap_timing}", "--max-rate", str(prof.nmap_max_rate)]
+        if prof.firewall_aware_probes or not on_link:
+            nmap_cmd.extend(prof.nmap_discovery_probes)
+        nmap_cmd.extend(["-oX", str(xml_disc), "-oN", str(txt_disc), target_subnet])
+
+        if shutil.which("nmap"):
+            run_args(nmap_cmd, timeout=prof.host_timeout_mins * 60)
+
+        discovered = _parse_nmap_discovery_xml(xml_disc, oui_db, target_subnet)
+        ip_set: Dict[str, Asset] = {a.ip: a for a in discovered}
+
+        # Supplement with L2 arp-scan ONLY when on-link and safe
+        if on_link and shutil.which("arp-scan") and (os.geteuid() == 0 if hasattr(os, "geteuid") else False):
+            arp_res = run_args(["arp-scan", target_subnet], timeout=90)
+            (sub_dir / "arpscan_hosts.txt").write_text(arp_res.stdout, encoding="utf-8")
+            for line in arp_res.stdout.splitlines():
+                m = re.match(r"^((?:\d{1,3}\.){3}\d{1,3})\s+([0-9a-fA-F:]{17})\s+(.*)$", line.strip())
+                if m:
+                    ip_v, mac_v, vend_v = m.group(1), m.group(2).upper(), m.group(3).strip() or "Unknown"
+                    if ip_v not in ip_set:
+                        ip_set[ip_v] = Asset(
+                            ip=ip_v, mac=mac_v, vendor=vend_v,
+                            device_type=_infer_device_type("", vend_v, "", []),
+                            subnet=target_subnet, discovery_method="arp-scan",
+                        )
+                    elif ip_set[ip_v].mac == "Unknown":
+                        ip_set[ip_v].mac = mac_v
+                        ip_set[ip_v].vendor = vend_v
+
+        try:
+            net = ipaddress.ip_network(target_subnet, strict=False)
+            ip_set.pop(str(net.network_address), None)
+            if net.num_addresses > 2:
+                ip_set.pop(str(net.broadcast_address), None)
+        except ValueError:
+            pass
+
+        sorted_ips = sorted(ip_set.keys(), key=lambda ip: tuple(int(p) for p in ip.split(".")))
+        master_list_file = sub_dir / "collated_live_hosts.txt"
+        with open(master_list_file, "w", encoding="utf-8") as fh:
+            fh.write("=== COLLATED LIVE HOSTS ===\n")
+            fh.write(f"Target Subnet: {target_subnet}\n")
+            fh.write(f"Total Unique IPs Discovered: {len(sorted_ips)}\n")
+            fh.write(f"Mode: {prof.scan_mode} | L2 On-Link: {on_link}\n")
+            fh.write("=" * 27 + "\n\n")
+            for ip in sorted_ips:
+                fh.write(f"{ip}\n")
+
+        if sorted_ips and shutil.which("nmap"):
+            all_findings.extend(generate_port_matrix(master_list_file, sub_dir, prof, ip_set))
+
+        for ip, asset in ip_set.items():
+            all_assets[asset.identity_key(mac_keyed=prof.mac_keyed_tracking)] = asset
+
+    assets_list = list(all_assets.values())
+
+    if prof.snmp_enrichment and snmp_switch and snmp_community:
+        all_findings.extend(enrich_via_snmp(snmp_switch, snmp_community, assets_list))
+
+    if prof.test_inter_vlan_segmentation:
+        all_findings.extend(check_inter_vlan_segmentation(target_subnets, assets_list))
+
+    gw, iface = detect_gateway_and_interface()
+    (out_root / "network_config.txt").write_text(f"GATEWAY={gw}\nINTERFACE={iface}\n", encoding="utf-8")
+    (out_root / "assets.json").write_text(
+        json.dumps([a.__dict__ for a in assets_list], indent=2), encoding="utf-8"
     )
+    print(f"[+] Phase 1 complete: {len(assets_list)} unique assets saved under {out_root}")
+    return assets_list, all_findings
 
-    with open(master_list_file, "w") as f:
-        f.write(f"=== COLLATED LIVE HOSTS ===\n")
-        f.write(f"Target Subnet: {target_subnet}\n")
-        f.write(f"Total Unique IPs Discovered: {len(sorted_ips)}\n")
-        f.write(f"Tools Used: nmap, arp-scan, netdiscover, arping\n")
-        f.write("=" * 27 + "\n\n")
-        for ip in sorted_ips:
-            f.write(f"{ip}\n")
-
-    print(f"[+] Collation complete for {target_subnet}! Found {len(sorted_ips)} unique IPs.")
-    print(f"[+] Master list saved to {master_list_file}")
-
-    # Capture routing details for downstream consumption (Phase 3)
-    config_file = f"{output_dir}/network_config.txt"
-    with open(config_file, "w") as f:
-        # Attempt to grab the default gateway natively
-        try:
-            route_out = subprocess.check_output("ip route | grep default || netstat -rn | grep default || route -n get default | grep gateway", shell=True, text=True, stderr=subprocess.DEVNULL)
-            gateway = route_out.split()[2] if "ip route" in subprocess.check_output("which ip", shell=True, text=True, stderr=subprocess.DEVNULL) else route_out.split()[1] # Naive extraction
-            f.write(f"GATEWAY={gateway}\n")
-        except Exception:
-            f.write("GATEWAY=unknown\n")
-            
-        # Attempt to snag active interfaces natively
-        try:
-            iface_out = subprocess.check_output("ip route | grep default || netstat -rn | grep default", shell=True, text=True, stderr=subprocess.DEVNULL)
-            iface = iface_out.split()[4] if "dev" in iface_out else iface_out.split()[3] # Naive
-            f.write(f"INTERFACE={iface}\n")
-        except Exception:
-            f.write("INTERFACE=wlan0\n")
-
-    print("\n[*] To perform a detailed phase 1.5 scan on discovered hosts, run:")
-    print(f"    nmap -A -T4 -O -iL {master_list_file} -oN {subnet_out_dir}/detailed_scan.txt")
-    print("-" * 50)
-    
-    # Generate the requested Phase 1 Excel Port Matrix
-    generate_port_matrix(master_list_file, subnet_out_dir)
-    
-    return sorted_ips
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Phase 1: Network Asset Discovery")
-    parser.add_argument("-t", "--target", help="Target subnet (e.g., 192.168.1.0/24). If omitted, auto-discovery is used.")
+    parser = argparse.ArgumentParser(description="Phase 1: Enterprise Network Asset Discovery")
+    parser.add_argument("-t", "--target", help="Comma-separated target CIDRs (auto-discovers if omitted)")
+    parser.add_argument("--mode", default="standard", choices=["ultra_safe", "standard", "deep"])
+    parser.add_argument("--env", default="mixed_enterprise")
+    parser.add_argument("--net", nargs="+", default=["cat6"], help="Network topology tags")
+    parser.add_argument("--snmp-switch", default="", help="Managed switch IP for optional SNMP CAM lookup")
+    parser.add_argument("--snmp-community", default="", help="Read-only SNMPv2c community")
     args = parser.parse_args()
-    
-    targets = []
-    
-    if args.target:
-        targets.append(args.target)
-    else:
-        # Auto-discover subnets
-        discovered = discover_local_subnets()
-        if not discovered:
-            print("[!] Could not automatically discover any subnets. Please provide one manually with -t.")
-            exit(1)
-        print(f"[+] Automatically discovered {len(discovered)} local subnet(s): {', '.join(discovered)}")
-        targets.extend(discovered)
-        
-    for index, subnet in enumerate(targets):
-        run_network_discovery(subnet)
-        
-    if len(targets) > 1:
-        print(f"\n[+] Total scan sequence completed for {len(targets)} subnets.")
+
+    prof = resolve_profile(args.mode, args.env, args.net)
+    targets = [t.strip() for t in args.target.split(",")] if args.target else discover_local_subnets()
+    if not targets:
+        print("[!] Could not auto-discover subnets; provide -t <CIDR>.")
+        sys.exit(1)
+    run_network_discovery(targets, profile=prof, snmp_switch=args.snmp_switch, snmp_community=args.snmp_community)

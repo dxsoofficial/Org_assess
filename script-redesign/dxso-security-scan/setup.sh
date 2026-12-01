@@ -1,29 +1,28 @@
 #!/bin/bash
-# DXSO MSME Assessment - Kali Linux Setup Wizard
-# Ensure you run this with 'sudo ./setup.sh'
+# DXSO Enterprise Assessment - Linux Controller Setup (OpenVAS + Network + Endpoint Transports)
+# Run with: sudo ./setup.sh
 
-echo "[========= DXSO Framework Initial Setup =========]"
-echo "[*] Updating repositories..."
+set -e
+echo "[========= DXSO Framework Linux Controller Setup =========]"
 apt-get update -y
 
-echo "\n[*] Installing Phase 1 Tools (Network Discovery)..."
-apt-get install -y nmap arp-scan netdiscover arping
+echo "[*] Installing Phase 1 & SNMP Tools..."
+apt-get install -y nmap arp-scan snmp
 
-echo "\n[*] Installing Phase 2 Tools (Endpoint Audit / PsExec)..."
-apt-get install -y impacket-scripts python3-impacket
+echo "[*] Installing Phase 2 Remote Transports (Impacket + SSH)..."
+apt-get install -y impacket-scripts python3-impacket openssh-client
 
-echo "\n[*] Installing Phase 3 Tools (Wireless Assessment)..."
-apt-get install -y kismet aircrack-ng tshark john
+echo "[*] Installing Phase 3 & 4 Wireless/Traffic Tools..."
+apt-get install -y kismet aircrack-ng tshark zeek iw
 
-echo "\n[*] Installing Phase 4 Tools (Traffic Analysis)..."
-apt-get install -y zeek
+echo "[*] Installing Phase 6 & 7 Tools (OSINT, Web, OpenVAS/GVM)..."
+apt-get install -y dnsutils urlcrazy dnsrecon theharvester whatweb nikto nuclei gvm python3-pip
 
-echo "\n[*] Installing Python-based Tools (OSINT & Excel Matrices)..."
-apt-get install -y urlcrazy dnsrecon theharvester
-pip install openpyxl --break-system-packages 2>/dev/null || pip install openpyxl
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REQ_FILE="$SCRIPT_DIR/../requirements.txt"
+if [[ -f "$REQ_FILE" ]]; then
+    pip3 install -r "$REQ_FILE" --break-system-packages 2>/dev/null || pip3 install -r "$REQ_FILE"
+fi
 
-echo "\n[*] Installing Phase 7 Tools (Vulnerability Assessment)..."
-apt-get install -y whatweb nikto nuclei gvm metasploit-framework
-
-echo "\n[========= Setup Complete =========]"
-echo "You can now run 'python3 wrapper.py'!"
+echo "[========= Setup Complete =========]"
+echo "Run 'python3 wrapper.py' from dxso-security-scan/"

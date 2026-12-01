@@ -1,655 +1,428 @@
-# ================= CONFIG =================
+param (
+    [ValidateSet("Standalone", "USB", "GPO", "RemotePush")]
+    [string]$Mode = "Standalone",
+    [string]$OutputShare = "",
+    [string]$OutputDir = "",
+    [string]$JsonOutFile = "",
+    [switch]$EmitStdoutJson,
+    [switch]$InternalKmsExpected,
+    [switch]$SkipBrowserHistory
+)
 
+# =========================================================================
+# DXSO ENTERPRISE ENDPOINT & BROWSER SECURITY AUDIT (WINDOWS)
+# Modes:
+#   - Standalone / USB : Writes to script's output\ folder (workgroup / no server)
+#   - GPO              : Writes to central UNC -OutputShare (domain + file server)
+#                        with automatic fallback to %ProgramData%\DXSO_Audit
+#   - RemotePush       : Executed from Linux controller via WinRM / Impacket
+# =========================================================================
+
+$ErrorActionPreference = "SilentlyContinue"
 $hostname = $env:COMPUTERNAME
+$timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
 
-# Output folder (relative to script location on USB pendrive)
-$baseShare = Join-Path $PSScriptRoot "output"
-
-# Ensure output folder exists
-try {
-    if (!(Test-Path $baseShare)) {
-        New-Item -ItemType Directory -Path $baseShare -Force | Out-Null
+# Resolve output directory based on mode
+$targetDir = $OutputDir
+if ([string]::IsNullOrWhiteSpace($targetDir)) {
+    if ($Mode -eq "GPO" -and -not [string]::IsNullOrWhiteSpace($OutputShare)) {
+        if (Test-Path $OutputShare) {
+            $targetDir = $OutputShare
+        } else {
+            $targetDir = Join-Path $env:ProgramData "DXSO_Audit"
+        }
+    } else {
+        $baseRoot = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
+        $targetDir = Join-Path $baseRoot "output"
     }
 }
-catch {
-    exit
+
+if (-not $EmitStdoutJson -or -not [string]::IsNullOrWhiteSpace($OutputDir) -or -not [string]::IsNullOrWhiteSpace($OutputShare)) {
+    try {
+        if (-not (Test-Path $targetDir)) {
+            New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
+        }
+    } catch {
+        $targetDir = Join-Path $env:TEMP "DXSO_Audit"
+        New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
+    }
 }
 
-# Output file (ONLY file per system)
-$outputFile = Join-Path $baseShare "$hostname.txt"
+$outputFile = Join-Path $targetDir "${hostname}_${timestamp}.txt"
+if ([string]::IsNullOrWhiteSpace($JsonOutFile)) {
+    $JsonOutFile = Join-Path $targetDir "${hostname}_${timestamp}.json"
+}
 
-# ================= START =================
+$txtLines = New-Object System.Collections.Generic.List[string]
+function Add-Txt {
+    param([string]$Line)
+    $txtLines.Add($Line)
+}
 
-"==== VULNERABILITY AUDIT START ====" | Out-File $outputFile -Encoding UTF8
-"Hostname: $hostname" | Out-File $outputFile -Append -Encoding UTF8
-"Date: $(Get-Date)" | Out-File $outputFile -Append -Encoding UTF8
+Add-Txt "==== DXSO ENTERPRISE ENDPOINT AUDIT START ===="
+Add-Txt "Hostname  : $hostname"
+Add-Txt "Date      : $(Get-Date -Format 'o')"
+Add-Txt "Mode      : $Mode"
+Add-Txt "ExecUser  : $env:USERDOMAIN\$env:USERNAME"
 
-# ================= SYSTEM =================
+# ================= 1. SYSTEM, DOMAIN & VDI ROLE =================
+$osInfo   = Get-CimInstance Win32_OperatingSystem
+$compInfo = Get-CimInstance Win32_ComputerSystem
+$biosInfo = Get-CimInstance Win32_BIOS
 
-"==== SYSTEM INFO ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-ComputerInfo | Format-List | Out-String -Width 300 | Out-File $outputFile -Append -Encoding UTF8
+$isDomainJoined = [bool]$compInfo.PartOfDomain
+$domainName     = $compInfo.Domain
+$isVirtual      = ($compInfo.Manufacturer -match "VMware|Microsoft|QEMU|Xen|VirtualBox|Parallels|Nutanix") -or
+                  ($compInfo.Model -match "Virtual|VMware|HVM|KVM")
+$isServerOS     = ($osInfo.ProductType -ne 1)
+$termService    = Get-Service -Name "TermService"
+$vdiServices    = Get-Service | Where-Object { $_.Name -match "BrokerAgent|Citrix|Horizon|WSNM|pcoip|VDA" -and $_.Status -eq "Running" } | Select-Object -ExpandProperty Name
+$isVdiHost      = ($vdiServices.Count -gt 0) -or ($isServerOS -and $termService.Status -eq "Running")
 
-# ================= ACTIVATION STATUS =================
+$activeSessions = @()
+try {
+    $qOut = & qwinsta 2>$null
+    if ($qOut) { $activeSessions = @($qOut | Where-Object { $_ -match "Active|Disc" }) }
+} catch {}
 
-"==== ACTIVATION STATUS ====" | Out-File $outputFile -Append -Encoding UTF8
+Add-Txt ""
+Add-Txt "==== SYSTEM & ROLE ===="
+Add-Txt "OS           : $($osInfo.Caption) ($($osInfo.Version), $($osInfo.OSArchitecture))"
+Add-Txt "DomainJoined : $isDomainJoined ($domainName)"
+Add-Txt "Manufacturer : $($compInfo.Manufacturer) | Model: $($compInfo.Model) | Virtual: $isVirtual"
+Add-Txt "ServerOS     : $isServerOS | VDI/RDS Role: $isVdiHost ($($vdiServices -join ', '))"
+
+# ================= 2. ACTIVATION & KMS HYGIENE =================
+$winActivationStatus = "Unknown"
+$kmsHost = ""
+$isSuspiciousKms = $false
 
 try {
     $winProduct = Get-CimInstance SoftwareLicensingProduct | Where-Object { $_.PartialProductKey -and $_.Name -like "*Windows*" } | Select-Object -First 1
-    $kmsServer = (Get-CimInstance -ClassName SoftwareLicensingService).KeyManagementServiceMachine
-    
-    $windowsStatus = "Unknown"
-    $windowsDetails = ""
-    
+    $kmsHost = (Get-CimInstance SoftwareLicensingService).KeyManagementServiceMachine
     if ($winProduct) {
-        $licenseStatus = $winProduct.LicenseStatus
-        $isKMS = $false
-        if (![string]::IsNullOrEmpty($kmsServer)) {
-            $isKMS = $true
-        }
-        if ($winProduct.Description -like "*KMS*" -or $winProduct.Description -like "*VOLUME_KMS*") {
-            $isKMS = $true
-        }
-        
-        if ($licenseStatus -eq 1) {
-            if ($isKMS) {
-                $windowsStatus = "Pirated / Unofficial (KMS Activated)"
-            }
-            else {
-                $channel = "Original / Official"
-                if ($winProduct.Description -like "*OEM*") {
-                    $channel += " (OEM Channel)"
+        $isKms = (-not [string]::IsNullOrWhiteSpace($kmsHost)) -or ($winProduct.Description -like "*KMS*")
+        if ($winProduct.LicenseStatus -eq 1) {
+            if ($isKms) {
+                $isLoopbackOrPublic = ($kmsHost -match "^127\.|^0\.0\.0\.0|lotro|kms\d*\.")
+                if ($isLoopbackOrPublic -or (-not $InternalKmsExpected -and -not $isDomainJoined)) {
+                    $winActivationStatus = "Suspicious / Unverified KMS ($kmsHost)"
+                    $isSuspiciousKms = $true
+                } else {
+                    $winActivationStatus = "Enterprise KMS Activated ($kmsHost)"
                 }
-                elseif ($winProduct.Description -like "*RETAIL*") {
-                    $channel += " (Retail Channel)"
-                }
-                elseif ($winProduct.Description -like "*VOLUME_MAK*") {
-                    $channel += " (Volume MAK Channel)"
-                }
-                else {
-                    $channel += " (Official Channel)"
-                }
-                $windowsStatus = $channel
+            } else {
+                $winActivationStatus = "Licensed ($($winProduct.Description))"
             }
-        }
-        else {
-            $statusStr = switch ($licenseStatus) {
-                0 { "Unlicensed" }
-                2 { "OOB Grace Period" }
-                3 { "OOT Grace Period" }
-                4 { "Non-Genuine Grace Period" }
-                5 { "Notification / Action Required" }
-                default { "Unlicensed / Unactivated (Status: $licenseStatus)" }
-            }
-            if ($isKMS) {
-                $windowsStatus = "Pirated / Unofficial ($statusStr - KMS Configured)"
-            }
-            else {
-                $windowsStatus = "Unlicensed / Unactivated ($statusStr)"
-            }
-        }
-        
-        $windowsDetails = "Name: $($winProduct.Name)`r`nDescription: $($winProduct.Description)`r`nKMS Server: $(if ($kmsServer) { $kmsServer } else { 'None Detected' })`r`nPartial Product Key: $($winProduct.PartialProductKey)"
-    }
-    else {
-        $windowsStatus = "Not Found / Unable to retrieve"
-    }
-    
-    "Windows Activation Status:" | Out-File $outputFile -Append -Encoding UTF8
-    "Status: $windowsStatus" | Out-File $outputFile -Append -Encoding UTF8
-    if ($windowsDetails) {
-        "Details:`r`n$windowsDetails" | Out-File $outputFile -Append -Encoding UTF8
-    }
-}
-catch {
-    "Error retrieving Windows activation details: $_" | Out-File $outputFile -Append -Encoding UTF8
-}
-
-"----------------------------------------" | Out-File $outputFile -Append -Encoding UTF8
-
-"Office Activation Status:" | Out-File $outputFile -Append -Encoding UTF8
-
-try {
-    $candidates = @(
-        "$env:ProgramFiles\Microsoft Office\Office16",
-        "$env:ProgramFiles(x86)\Microsoft Office\Office16",
-        "$env:ProgramFiles\Microsoft Office\root\Office16",
-        "$env:ProgramFiles(x86)\Microsoft Office\root\Office16",
-        "$env:ProgramFiles\Microsoft Office\Office15",
-        "$env:ProgramFiles(x86)\Microsoft Office\Office15",
-        "$env:ProgramFiles\Microsoft Office\Office14",
-        "$env:ProgramFiles(x86)\Microsoft Office\Office14"
-    )
-    
-    $officeFound = $false
-    $officeStatusList = @()
-    
-    foreach ($path in $candidates) {
-        $osppPath = Join-Path $path "OSPP.VBS"
-        if (Test-Path $osppPath) {
-            $officeFound = $true
-            $output = & cscript.exe //NoLogo "$osppPath" /dstatus 2>&1
-            $outputStr = $output -join "`n"
-            $licenses = $outputStr -split "---------------------------------------"
-            
-            foreach ($lic in $licenses) {
-                if ($lic -match "LICENSE NAME:" -or $lic -match "PRODUCT ID:") {
-                    $prodId = ""
-                    $licName = ""
-                    $licDesc = ""
-                    $licStatus = ""
-                    
-                    if ($lic -match "PRODUCT ID:\s*(.*)") { $prodId = $Matches[1].Trim() }
-                    if ($lic -match "LICENSE NAME:\s*(.*)") { $licName = $Matches[1].Trim() }
-                    if ($lic -match "LICENSE DESCRIPTION:\s*(.*)") { $licDesc = $Matches[1].Trim() }
-                    if ($lic -match "LICENSE STATUS:\s*(.*)") { $licStatus = $Matches[1].Trim() }
-                    
-                    if ([string]::IsNullOrEmpty($licName) -and [string]::IsNullOrEmpty($licDesc)) {
-                        continue
-                    }
-                    
-                    $isKMS = $false
-                    if ($licName -like "*KMS*" -or $licDesc -like "*KMS*" -or $lic -match "KMS machine" -or $lic -match "Key Management Service") {
-                        $isKMS = $true
-                    }
-                    
-                    $statusSummary = "Unknown"
-                    if ($licStatus -like "*---LICENSED---*") {
-                        if ($isKMS) {
-                            $statusSummary = "Pirated / Unofficial (KMS Activated)"
-                        }
-                        else {
-                            if ($licDesc -like "*RETAIL*" -or $licDesc -like "*OEM*") {
-                                $statusSummary = "Original / Official (Retail/OEM Channel)"
-                            }
-                            elseif ($licDesc -like "*MAK*") {
-                                $statusSummary = "Original / Official (Volume MAK Channel)"
-                            }
-                            else {
-                                $statusSummary = "Original / Official"
-                            }
-                        }
-                    }
-                    elseif ($licStatus -like "*---UNLICENSED---*") {
-                        $statusSummary = "Unlicensed"
-                    }
-                    elseif ($licStatus -like "*---NOTIFICATIONS---*") {
-                        $statusSummary = "Grace Period / Notification Required"
-                    }
-                    else {
-                        $statusSummary = "Not Activated (Status: $licStatus)"
-                    }
-                    
-                    $officeStatusList += [PSCustomObject]@{
-                        ProductName = $licName
-                        Description = $licDesc
-                        ProductId   = $prodId
-                        Status      = $statusSummary
-                        RawStatus   = $licStatus
-                    }
-                }
-            }
+        } else {
+            $winActivationStatus = "Unlicensed / Grace (Status: $($winProduct.LicenseStatus))"
         }
     }
-    
-    if ($officeFound) {
-        if ($officeStatusList.Count -eq 0) {
-            "No Office licenses found." | Out-File $outputFile -Append -Encoding UTF8
-        }
-        else {
-            foreach ($off in $officeStatusList) {
-                "Product: $($off.ProductName)" | Out-File $outputFile -Append -Encoding UTF8
-                "Description: $($off.Description)" | Out-File $outputFile -Append -Encoding UTF8
-                "Product ID: $($off.ProductId)" | Out-File $outputFile -Append -Encoding UTF8
-                "Status: $($off.Status)" | Out-File $outputFile -Append -Encoding UTF8
-                "Raw Status: $($off.RawStatus)" | Out-File $outputFile -Append -Encoding UTF8
-                "---" | Out-File $outputFile -Append -Encoding UTF8
-            }
-        }
-    }
-    else {
-        "No MS Office installation folder with OSPP.VBS detected." | Out-File $outputFile -Append -Encoding UTF8
-    }
-}
-catch {
-    "Error retrieving Office activation details: $_" | Out-File $outputFile -Append -Encoding UTF8
-}
+} catch {}
 
-"----------------------------------------" | Out-File $outputFile -Append -Encoding UTF8
-
-
-# ================= PATCHES =================
-
-"==== PATCHES ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-HotFix | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= USERS =================
-
-"==== USERS ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-LocalUser | Out-File $outputFile -Append -Encoding UTF8
-
-"==== ADMINISTRATORS ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-LocalGroupMember -Group "Administrators" | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= FIREWALL =================
-
-"==== FIREWALL ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-NetFirewallProfile | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= DEFENDER =================
-
-"==== DEFENDER ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-MpComputerStatus | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= SOFTWARE =================
-
-"==== INSTALLED PROGRAMS ====" | Out-File $outputFile -Append -Encoding UTF8
-
-function Get-InstalledPrograms {
-    param($baseKey)
-
-    $results = @()
-
-    try {
-        foreach ($subKeyName in $baseKey.GetSubKeyNames()) {
-            try {
-                $subKey = $baseKey.OpenSubKey($subKeyName)
-                if ($subKey) {
-                    $name = $subKey.GetValue("DisplayName")
-                    if ($name -and $name.Trim() -ne "") {
-                        $results += [PSCustomObject]@{
-                            Name      = $name
-                            Version   = $subKey.GetValue("DisplayVersion")
-                            Publisher = $subKey.GetValue("Publisher")
-                        }
-                    }
-                }
-            }
-            catch {}
-        }
-    }
-    catch {}
-
-    return $results
-}
-
-$apps = @()
-
-$reg1 = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
-    [Microsoft.Win32.RegistryHive]::LocalMachine,
-    [Microsoft.Win32.RegistryView]::Registry64
-).OpenSubKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")
-
-if ($reg1) { $apps += Get-InstalledPrograms $reg1 }
-
-$reg2 = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
-    [Microsoft.Win32.RegistryHive]::LocalMachine,
-    [Microsoft.Win32.RegistryView]::Registry32
-).OpenSubKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")
-
-if ($reg2) { $apps += Get-InstalledPrograms $reg2 }
-
-$reg3 = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey(
-    "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+$officeLicenses = @()
+$c2rFound = Test-Path "HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration"
+$officeCandidates = @(
+    "$env:ProgramFiles\Microsoft Office\Office16",
+    "${env:ProgramFiles(x86)}\Microsoft Office\Office16",
+    "$env:ProgramFiles\Microsoft Office\root\Office16",
+    "${env:ProgramFiles(x86)}\Microsoft Office\root\Office16",
+    "$env:ProgramFiles\Microsoft Office\Office15",
+    "${env:ProgramFiles(x86)}\Microsoft Office\Office15"
 )
-
-if ($reg3) { $apps += Get-InstalledPrograms $reg3 }
-
-$apps = $apps | Sort-Object Name -Unique
-
-foreach ($app in $apps) {
-    "$($app.Name) | Version: $($app.Version) | Publisher: $($app.Publisher)" |
-    Out-File $outputFile -Append -Encoding UTF8
-}
-
-# ================= NETWORK =================
-
-"==== NETWORK CONFIG ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-NetIPConfiguration | Out-File $outputFile -Append -Encoding UTF8
-
-"==== ACTIVE CONNECTIONS ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-NetTCPConnection | Out-File $outputFile -Append -Encoding UTF8
-
-"==== WIFI PROFILES ====" | Out-File $outputFile -Append -Encoding UTF8
-try {
-    netsh wlan show profiles 2>&1 | Out-File $outputFile -Append -Encoding UTF8
-}
-catch {
-    "Error retrieving WiFi profiles: $_" | Out-File $outputFile -Append -Encoding UTF8
-}
-
-"==== NETWORK CONNECTION PROFILES ====" | Out-File $outputFile -Append -Encoding UTF8
-try {
-    Get-NetConnectionProfile | Format-Table Name, InterfaceAlias, NetworkCategory, IPv4Connectivity 2>&1 | Out-File $outputFile -Append -Encoding UTF8
-}
-catch {
-    "Error retrieving connection profiles: $_" | Out-File $outputFile -Append -Encoding UTF8
-}
-
-"==== ACTIVE NETWORK ADAPTERS ====" | Out-File $outputFile -Append -Encoding UTF8
-try {
-    Get-NetAdapter | Where-Object { $_.Status -eq "Up" } | Format-Table Name, InterfaceDescription, Status, LinkSpeed, MacAddress 2>&1 | Out-File $outputFile -Append -Encoding UTF8
-}
-catch {
-    "Error retrieving active network adapters: $_" | Out-File $outputFile -Append -Encoding UTF8
-}
-
-# ================= SERVICES =================
-
-"==== SERVICES ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-Service | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= STARTUP =================
-
-"==== STARTUP PROGRAMS ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-CimInstance Win32_StartupCommand | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= TASKS =================
-
-"==== SCHEDULED TASKS ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-ScheduledTask | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= SHARES =================
-
-"==== SHARED FOLDERS ====" | Out-File $outputFile -Append -Encoding UTF8
-Get-SmbShare | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= RDP =================
-
-"==== RDP STATUS ====" | Out-File $outputFile -Append -Encoding UTF8
-(Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server").fDenyTSConnections |
-Out-File $outputFile -Append -Encoding UTF8
-
-# ================= AUDIT POLICY =================
-
-"==== AUDIT POLICY ====" | Out-File $outputFile -Append -Encoding UTF8
-auditpol /get /category:* | Out-File $outputFile -Append -Encoding UTF8
-
-# ================= DOMAIN USAGE COUNT =================
-
-"==== DOMAIN USAGE COUNT ====" | Out-File $outputFile -Append -Encoding UTF8
-
-try {
-    $sqliteExe = Join-Path $PSScriptRoot "sqlite3.exe"
-    if (!(Test-Path $sqliteExe)) {
-        "sqlite3.exe not found. Domain analysis skipped." | Out-File $outputFile -Append -Encoding UTF8
-    }
-    else {
-        $Browsers = @(
-            @{
-                Name = "Chrome"
-                Path = "$env:LOCALAPPDATA\Google\Chrome\User Data"
-            },
-            @{
-                Name = "Edge"
-                Path = "$env:LOCALAPPDATA\Microsoft\Edge\User Data"
-            },
-            @{
-                Name = "Brave"
-                Path = "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data"
+foreach ($p in $officeCandidates) {
+    $ospp = Join-Path $p "OSPP.VBS"
+    if (Test-Path $ospp) {
+        $rawOspp = (& cscript.exe //NoLogo "$ospp" /dstatus 2>&1) -join "`n"
+        foreach ($block in ($rawOspp -split "---------------------------------------")) {
+            if ($block -match "LICENSE NAME:\s*(.*)") {
+                $ln = $Matches[1].Trim()
+                $ls = if ($block -match "LICENSE STATUS:\s*(.*)") { $Matches[1].Trim() } else { "Unknown" }
+                $officeLicenses += @{ name = $ln; status = $ls }
             }
-        )
+        }
+    }
+}
+if ($c2rFound -and $officeLicenses.Count -eq 0) {
+    $c2rProps = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration"
+    $officeLicenses += @{ name = "Microsoft 365 / Click-to-Run ($($c2rProps.ProductReleaseIds))"; status = "Version $($c2rProps.VersionToReport)" }
+}
 
-        $DomainCounts = @{}
+Add-Txt ""
+Add-Txt "==== ACTIVATION ===="
+Add-Txt "Windows : $winActivationStatus"
+Add-Txt "Office  : $(($officeLicenses | ForEach-Object { "$($_.name) [$($_.status)]" }) -join '; ')"
 
-        foreach ($browser in $Browsers) {
-            if (Test-Path $browser.Path) {
-                $profileDirs = Get-ChildItem $browser.Path -Directory -ErrorAction SilentlyContinue | Where-Object {
-                    $_.Name -eq "Default" -or $_.Name -like "Profile*"
-                }
+# ================= 3. SECURITY POSTURE (HARDENING) =================
+$fwProfiles = @(Get-NetFirewallProfile | ForEach-Object {
+    @{ name = $_.Name; enabled = [bool]$_.Enabled; default_inbound = [string]$_.DefaultInboundAction }
+})
+$defender = Get-MpComputerStatus
+$defenderState = if ($defender) {
+    @{
+        av_enabled          = [bool]$defender.AntivirusEnabled
+        realtime_protection = [bool]$defender.RealTimeProtectionEnabled
+        tamper_protection   = [bool]$defender.IsTamperProtected
+        sig_age_days        = [int]$defender.AntivirusSignatureAge
+    }
+} else { @{ av_enabled = $false; realtime_protection = $false; tamper_protection = $false; sig_age_days = -1 } }
 
-                foreach ($bProfile in $profileDirs) {
-                    $historyPath = Join-Path $bProfile.FullName "History"
-                    if (Test-Path $historyPath) {
+# BitLocker status
+$bitlockerVols = @()
+try {
+    if (Get-Command Get-BitLockerVolume -ErrorAction SilentlyContinue) {
+        $bitlockerVols = @(Get-BitLockerVolume | ForEach-Object {
+            @{ mount = $_.MountPoint; protection_status = [string]$_.ProtectionStatus; encryption_pct = $_.EncryptionPercentage }
+        })
+    } else {
+        $bde = (& manage-bde -status C: 2>$null) -join "`n"
+        $prot = if ($bde -match "Protection Status:\s*(.*)") { $Matches[1].Trim() } else { "Unknown" }
+        $bitlockerVols = @(@{ mount = "C:"; protection_status = $prot; encryption_pct = $null })
+    }
+} catch {}
+
+# TPM & Secure Boot
+$tpmPresent = $false; $tpmReady = $false
+try {
+    $tpm = Get-Tpm
+    if ($tpm) { $tpmPresent = [bool]$tpm.TpmPresent; $tpmReady = [bool]$tpm.TpmReady }
+} catch {}
+$secureBoot = $null
+try { $secureBoot = Confirm-SecureBootUEFI } catch {}
+
+# SMBv1 & SMB Signing
+$smbConfig = Get-SmbServerConfiguration
+$smb1Enabled = if ($smbConfig) { [bool]$smbConfig.EnableSMB1Protocol } else { $false }
+$smbSigningRequired = if ($smbConfig) { [bool]$smbConfig.RequireSecuritySignature } else { $false }
+
+# LLMNR, UAC, LAPS, Credential Guard, PowerShell Logging, RDP
+$llmnrVal = (Get-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient").EnableMulticast
+$llmnrDisabled = ($llmnrVal -eq 0)
+
+$uacVal = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System").EnableLUA
+$uacEnabled = ($uacVal -eq 1)
+
+$lapsInstalled = (Test-Path "$env:ProgramFiles\LAPS\CSE\AdmPwd.dll") -or
+                 ((Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS").BackupDirectory -ne $null)
+
+$credGuard = ((Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa").LsaCfgFlags -ge 1)
+$psLogging = ((Get-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging").EnableScriptBlockLogging -eq 1)
+$rdpDisabled = ((Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server").fDenyTSConnections -eq 1)
+$nlaRequired = ((Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp").UserAuthentication -eq 1)
+
+# Shares & risky ACLs
+$shares = @()
+foreach ($sh in (Get-SmbShare | Where-Object { $_.Name -notin @("IPC$") })) {
+    $accessList = @()
+    try {
+        $accessList = @(Get-SmbShareAccess -Name $sh.Name | ForEach-Object { "$($_.AccountName):$($_.AccessRight)" })
+    } catch {}
+    $riskyAcl = ($accessList -match "Everyone:(Full|Change)" -or $accessList -match "Authenticated Users:Full")
+    $shares += @{ name = $sh.Name; path = $sh.Path; access = $accessList; risky_acl = [bool]$riskyAcl }
+}
+
+# Unquoted service paths (excluding Windows/System32)
+$unquotedServices = @()
+Get-CimInstance Win32_Service | ForEach-Object {
+    $pn = $_.PathName
+    if ($pn -and -not $pn.StartsWith('"') -and $pn -notmatch "^C:\\Windows\\" -and $pn -match "^[A-Za-z]:\\[^\s]*\s+.*\.exe") {
+        $unquotedServices += @{ name = $_.Name; path = $pn; start_mode = $_.StartMode }
+    }
+}
+
+# Local users & administrators
+$localUsers = @(Get-LocalUser | ForEach-Object {
+    @{ name = $_.Name; enabled = [bool]$_.Enabled; password_required = [bool]$_.PasswordRequired; last_logon = if ($_.LastLogon) { $_.LastLogon.ToString("o") } else { $null } }
+})
+$localAdmins = @(Get-LocalGroupMember -Group "Administrators" | ForEach-Object { $_.Name })
+
+# Patches
+$hotfixes = @(Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 30 | ForEach-Object {
+    @{ id = $_.HotFixID; description = $_.Description; installed_on = if ($_.InstalledOn) { $_.InstalledOn.ToString("yyyy-MM-dd") } else { "" } }
+})
+
+# Installed Software (64-bit, 32-bit, HKCU)
+function Get-RegApps {
+    param($baseKey)
+    $list = @()
+    if (-not $baseKey) { return $list }
+    foreach ($subName in $baseKey.GetSubKeyNames()) {
+        try {
+            $sk = $baseKey.OpenSubKey($subName)
+            $dn = $sk.GetValue("DisplayName")
+            if ($dn -and $dn.Trim() -ne "") {
+                $list += @{ name = $dn.Trim(); version = [string]$sk.GetValue("DisplayVersion"); publisher = [string]$sk.GetValue("Publisher") }
+            }
+        } catch {}
+    }
+    return $list
+}
+$apps = @()
+$apps += Get-RegApps ([Microsoft.Win32.RegistryKey]::OpenBaseKey([Microsoft.Win32.RegistryHive]::LocalMachine, [Microsoft.Win32.RegistryView]::Registry64).OpenSubKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"))
+$apps += Get-RegApps ([Microsoft.Win32.RegistryKey]::OpenBaseKey([Microsoft.Win32.RegistryHive]::LocalMachine, [Microsoft.Win32.RegistryView]::Registry32).OpenSubKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"))
+$apps += Get-RegApps ([Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"))
+$apps = @($apps | Sort-Object { $_.name } -Unique)
+
+# ================= 4. NETWORK & PHASE 5 BROWSER SECURITY =================
+$dnsServers = @(Get-DnsClientServerAddress -AddressFamily IPv4 | Where-Object { $_.ServerAddresses.Count -gt 0 } | ForEach-Object {
+    @{ interface = $_.InterfaceAlias; servers = @($_.ServerAddresses) }
+})
+$wifiProfiles = @((& netsh wlan show profiles 2>$null) | Where-Object { $_ -match "All User Profile\s*:\s*(.+)" } | ForEach-Object { $Matches[1].Trim() })
+
+# Inspect ALL user profiles (critical when executed as SYSTEM via GPO/WinRM!)
+$browserData = @{
+    proxy_settings = @()
+    extensions     = @()
+    domain_counts  = @{}
+}
+$proxyProps = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
+if ($proxyProps) {
+    $browserData.proxy_settings += @{
+        user            = $env:USERNAME
+        proxy_enable    = [bool]$proxyProps.ProxyEnable
+        proxy_server    = [string]$proxyProps.ProxyServer
+        auto_config_url = [string]$proxyProps.AutoConfigURL
+    }
+}
+
+$userDirs = Get-ChildItem "C:\Users" -Directory | Where-Object { $_.Name -notin @("Public", "Default", "Default User", "All Users") }
+$sqliteExe = if ($PSScriptRoot) { Join-Path $PSScriptRoot "sqlite3.exe" } else { "" }
+
+foreach ($ud in $userDirs) {
+    $localApp = Join-Path $ud.FullName "AppData\Local"
+    $browserPaths = @(
+        @{ Name = "Chrome"; Path = Join-Path $localApp "Google\Chrome\User Data" },
+        @{ Name = "Edge";   Path = Join-Path $localApp "Microsoft\Edge\User Data" },
+        @{ Name = "Brave";  Path = Join-Path $localApp "BraveSoftware\Brave-Browser\User Data" }
+    )
+    foreach ($bp in $browserPaths) {
+        if (-not (Test-Path $bp.Path)) { continue }
+        $profDirs = Get-ChildItem $bp.Path -Directory | Where-Object { $_.Name -eq "Default" -or $_.Name -like "Profile*" }
+        foreach ($pd in $profDirs) {
+            # Extensions (pure PowerShell, no sqlite3.exe required!)
+            $extDir = Join-Path $pd.FullName "Extensions"
+            if (Test-Path $extDir) {
+                foreach ($ext in (Get-ChildItem $extDir -Directory)) {
+                    $extName = $ext.Name
+                    $manifest = Get-ChildItem $ext.FullName -Recurse -Filter "manifest.json" | Select-Object -First 1
+                    $perms = @()
+                    if ($manifest) {
                         try {
-                            $tempDb = Join-Path $env:TEMP "$($browser.Name)_History.db"
-                            Copy-Item $historyPath $tempDb -Force
-
-                            $query = @"
-SELECT url
-FROM urls;
-"@
-
-                            $urls = & $sqliteExe $tempDb $query 2>$null
-
-                            foreach ($url in $urls) {
-                                try {
-                                    if ($url -match "^https?://") {
-                                        $domain = ([System.Uri]$url).Host.ToLower()
-                                        $domain = $domain -replace "^www\.", ""
-
-                                        if ($DomainCounts.ContainsKey($domain)) {
-                                            $DomainCounts[$domain]++
-                                        } else {
-                                            $DomainCounts[$domain] = 1
-                                        }
-                                    }
-                                }
-                                catch {
-                                    continue
-                                }
-                            }
-
-                            Remove-Item $tempDb -Force -ErrorAction SilentlyContinue
-                        }
-                        catch {
-                            continue
-                        }
+                            $mj = Get-Content $manifest.FullName -Raw | ConvertFrom-Json
+                            if ($mj.name -and -not $mj.name.StartsWith("__MSG_")) { $extName = $mj.name }
+                            if ($mj.permissions) { $perms = @($mj.permissions) }
+                        } catch {}
+                    }
+                    $browserData.extensions += @{
+                        user = $ud.Name; browser = $bp.Name; profile = $pd.Name
+                        id = $ext.Name; name = $extName; permissions = $perms
                     }
                 }
             }
-        }
-
-        if ($DomainCounts.Count -gt 0) {
-            $Results = $DomainCounts.GetEnumerator() | Sort-Object Value -Descending | Select-Object `
-                @{Name="Domain";Expression={$_.Key}},
-                @{Name="VisitCount";Expression={$_.Value}}
-
-            $maxLen = 80
-            foreach ($res in $Results) {
-                if ($res.Domain.Length -gt $maxLen) {
-                    $maxLen = $res.Domain.Length
-                }
-            }
-            $tableWidth = $maxLen + 30
-
-            $Results | Format-Table -AutoSize | Out-String -Width $tableWidth | Out-File $outputFile -Append -Encoding UTF8
-        }
-        else {
-            "No domain usage data found." | Out-File $outputFile -Append -Encoding UTF8
-        }
-    }
-}
-catch {
-    "Error collecting domain usage statistics: $_" | Out-File $outputFile -Append -Encoding UTF8
-}
-
-# ================= BROWSER HISTORY =================
-
-"==== BROWSER HISTORY ====" | Out-File $outputFile -Append -Encoding UTF8
-
-try {
-    $sqliteExe = Join-Path $PSScriptRoot "sqlite3.exe"
-    if (!(Test-Path $sqliteExe)) {
-        "sqlite3.exe not found beside script. Browser history collection skipped." | Out-File $outputFile -Append -Encoding UTF8
-    }
-    else {
-        $Browsers = @(
-            @{
-                Name = "Chrome"
-                Path = "$env:LOCALAPPDATA\Google\Chrome\User Data"
-            },
-            @{
-                Name = "Edge"
-                Path = "$env:LOCALAPPDATA\Microsoft\Edge\User Data"
-            },
-            @{
-                Name = "Brave"
-                Path = "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data"
-            },
-            @{
-                Name = "Opera"
-                Path = "$env:APPDATA\Opera Software\Opera Stable"
-            }
-        )
-
-        foreach ($browser in $Browsers) {
-            if (Test-Path $browser.Path) {
-                "----------------------------------------" | Out-File $outputFile -Append -Encoding UTF8
-                "Browser: $($browser.Name)" | Out-File $outputFile -Append -Encoding UTF8
-
-                # Detect Profiles
-                $profiles = @()
-                if ($browser.Name -eq "Opera") {
-                    $profiles += @{
-                        Name = "Default"
-                        History = Join-Path $browser.Path "History"
-                    }
-                }
-                else {
-                    $profileDirs = Get-ChildItem $browser.Path -Directory -ErrorAction SilentlyContinue | Where-Object {
-                        $_.Name -eq "Default" -or $_.Name -like "Profile*"
-                    }
-                    foreach ($prof in $profileDirs) {
-                        $profiles += @{
-                            Name = $prof.Name
-                            History = Join-Path $prof.FullName "History"
-                        }
-                    }
-                }
-
-                foreach ($bProfile in $profiles) {
-                    if (Test-Path $bProfile.History) {
-                        try {
-                            $tempDb = Join-Path $env:TEMP "$($browser.Name)_$($bProfile.Name)_History.db"
-                            Copy-Item $bProfile.History $tempDb -Force
-
-                            "Profile: $($bProfile.Name)" | Out-File $outputFile -Append -Encoding UTF8
-
-                            $query = @"
-SELECT
-    url,
-    title,
-    datetime((last_visit_time/1000000)-11644473600,'unixepoch','localtime') as visit_time
-FROM urls
-ORDER BY last_visit_time DESC
-LIMIT 30;
-"@
-
-                            $results = & $sqliteExe $tempDb $query 2>$null
-
-                            if ($results) {
-                                foreach ($line in $results) {
-                                    $cleanLine = $line -replace '\|', ' | '
-                                    $cleanLine | Out-File $outputFile -Append -Encoding UTF8
-                                }
-                            }
-                            else {
-                                "No browser history entries found." | Out-File $outputFile -Append -Encoding UTF8
-                            }
-
-                            Remove-Item $tempDb -Force -ErrorAction SilentlyContinue
-                        }
-                        catch {
-                            "Failed to process profile: $($bProfile.Name)" | Out-File $outputFile -Append -Encoding UTF8
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-catch {
-    "Error collecting browser history: $_" | Out-File $outputFile -Append -Encoding UTF8
-}
-
-# ================= APPLICATION LAUNCH HISTORY =================
-
-"==== APPLICATION LAUNCH HISTORY ====" | Out-File $outputFile -Append -Encoding UTF8
-
-try {
-    $UserAssistPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist"
-    $Results = @()
-    $GUIDs = Get-ChildItem $UserAssistPath -ErrorAction SilentlyContinue
-
-    foreach ($guid in $GUIDs) {
-        $CountPath = Join-Path $guid.PSPath "Count"
-        if (Test-Path $CountPath) {
-            $Items = Get-ItemProperty $CountPath -ErrorAction SilentlyContinue
-            foreach ($item in $Items.PSObject.Properties) {
-                if ($item.Name -notmatch "^PS") {
+            # Optional browser history domain stats if sqlite3.exe is available
+            if (-not $SkipBrowserHistory -and $sqliteExe -and (Test-Path $sqliteExe)) {
+                $histDb = Join-Path $pd.FullName "History"
+                if (Test-Path $histDb) {
+                    $tmpDb = Join-Path $env:TEMP "dxso_hist_$($ud.Name)_$($bp.Name).db"
                     try {
-                        # ROT13 Decode
-                        $DecodedName = ($item.Name.ToCharArray() | ForEach-Object {
-                            if ($_ -match '[A-Za-z]') {
-                                $base = if ($_ -cmatch '[A-Z]') {
-                                    [byte][char]'A'
-                                } else {
-                                    [byte][char]'a'
-                                }
-                                [char]((([byte][char]$_ - $base + 13) % 26) + $base)
-                            } else {
-                                $_
-                            }
-                        }) -join ''
-
-                        # Ignore internal Windows telemetry entries
-                        if (
-                            $DecodedName -match "^UEME_" -or
-                            $DecodedName -match "^{.*}$" -or
-                            [string]::IsNullOrWhiteSpace($DecodedName)
-                        ) {
-                            continue
-                        }
-
-                        # Keep only useful execution artifacts
-                        if (
-                            $DecodedName -notmatch "\.exe" -and
-                            $DecodedName -notmatch "\.msc" -and
-                            $DecodedName -notmatch "\.bat" -and
-                            $DecodedName -notmatch "\.ps1" -and
-                            $DecodedName -notmatch "\.cmd"
-                        ) {
-                            continue
-                        }
-
-                        $Data = $item.Value
-                        if ($Data.Length -ge 68) {
-                            $RunCount = [BitConverter]::ToInt32($Data, 4)
-                            $LastRun = [DateTime]::FromFileTime([BitConverter]::ToInt64($Data, 60))
-
-                            $Results += [PSCustomObject]@{
-                                Application  = $DecodedName
-                                LaunchCount  = $RunCount
-                                LastRun      = $LastRun
+                        Copy-Item $histDb $tmpDb -Force
+                        $urls = & $sqliteExe $tmpDb "SELECT url FROM urls LIMIT 500;" 2>$null
+                        foreach ($u in $urls) {
+                            if ($u -match "^https?://([^/]+)") {
+                                $dom = $Matches[1].ToLower() -replace "^www\.", ""
+                                if ($browserData.domain_counts.ContainsKey($dom)) { $browserData.domain_counts[$dom]++ }
+                                else { $browserData.domain_counts[$dom] = 1 }
                             }
                         }
-                    }
-                    catch {
-                        continue
-                    }
+                    } catch {}
+                    finally { Remove-Item $tmpDb -Force -ErrorAction SilentlyContinue }
                 }
             }
         }
     }
-
-    if ($Results.Count -gt 0) {
-        $maxLen = 80
-        foreach ($res in $Results) {
-            if ($res.Application.Length -gt $maxLen) {
-                $maxLen = $res.Application.Length
-            }
-        }
-        $tableWidth = $maxLen + 40
-        $Results | Sort-Object LaunchCount -Descending | Format-Table -AutoSize | Out-String -Width $tableWidth | Out-File $outputFile -Append -Encoding UTF8
-    }
-    else {
-        "No application launch history found." | Out-File $outputFile -Append -Encoding UTF8
-    }
-}
-catch {
-    "Error collecting application launch history: $_" | Out-File $outputFile -Append -Encoding UTF8
 }
 
-# ================= END =================
+# ================= 5. ASSEMBLE STRUCTURED JSON =================
+$payload = @{
+    schema_version    = "2.0"
+    hostname          = $hostname
+    collected_at      = (Get-Date).ToString("o")
+    collection_mode   = $Mode
+    system            = @{
+        os                 = $osInfo.Caption
+        version            = $osInfo.Version
+        architecture       = $osInfo.OSArchitecture
+        domain_joined      = $isDomainJoined
+        domain             = $domainName
+        manufacturer       = $compInfo.Manufacturer
+        model              = $compInfo.Model
+        bios_version       = $biosInfo.SMBIOSBIOSVersion
+        is_virtual         = $isVirtual
+        is_server_os       = $isServerOS
+        is_vdi_or_rds      = $isVdiHost
+        vdi_services       = @($vdiServices)
+        active_sessions    = $activeSessions.Count
+    }
+    activation        = @{
+        windows_status    = $winActivationStatus
+        kms_host          = $kmsHost
+        suspicious_kms    = $isSuspiciousKms
+        office_licenses   = @($officeLicenses)
+    }
+    hardening         = @{
+        firewall_profiles     = $fwProfiles
+        defender              = $defenderState
+        bitlocker             = $bitlockerVols
+        tpm_present           = $tpmPresent
+        tpm_ready             = $tpmReady
+        secure_boot           = $secureBoot
+        smb1_enabled          = $smb1Enabled
+        smb_signing_required  = $smbSigningRequired
+        llmnr_disabled        = $llmnrDisabled
+        uac_enabled           = $uacEnabled
+        laps_installed        = $lapsInstalled
+        credential_guard      = $credGuard
+        ps_script_logging     = $psLogging
+        rdp_enabled           = (-not $rdpDisabled)
+        rdp_nla_required      = $nlaRequired
+    }
+    identity          = @{
+        local_users  = $localUsers
+        local_admins = $localAdmins
+    }
+    shares            = $shares
+    unquoted_services = $unquotedServices
+    recent_hotfixes   = $hotfixes
+    installed_apps    = $apps
+    network           = @{
+        dns_servers   = $dnsServers
+        wifi_profiles = $wifiProfiles
+    }
+    browser_security  = $browserData
+}
 
-"==== VULNERABILITY AUDIT END ====" | Out-File $outputFile -Append -Encoding UTF8
+Add-Txt ""
+Add-Txt "==== HARDENING SUMMARY ===="
+Add-Txt "Firewall      : $(($fwProfiles | ForEach-Object { "$($_.name)=$($_.enabled)" }) -join ', ')"
+Add-Txt "Defender RT   : $($defenderState.realtime_protection) (Tamper=$($defenderState.tamper_protection))"
+Add-Txt "BitLocker     : $(($bitlockerVols | ForEach-Object { "$($_.mount):$($_.protection_status)" }) -join ', ')"
+Add-Txt "SMBv1 Enabled : $smb1Enabled | SMB Signing Required: $smbSigningRequired"
+Add-Txt "LLMNR Disabled: $llmnrDisabled | UAC: $uacEnabled | LAPS: $lapsInstalled | CredGuard: $credGuard"
+Add-Txt "RDP Enabled   : $(-not $rdpDisabled) (NLA=$nlaRequired)"
+Add-Txt "Installed Apps: $($apps.Count) | Local Admins: $($localAdmins -join ', ')"
+Add-Txt "Browser Exts  : $($browserData.extensions.Count)"
+Add-Txt "==== DXSO ENTERPRISE ENDPOINT AUDIT END ===="
+
+$jsonText = $payload | ConvertTo-Json -Depth 6
+
+if ($EmitStdoutJson) {
+    Write-Output "@@@ DXSO_JSON_START @@@"
+    Write-Output $jsonText
+    Write-Output "@@@ DXSO_JSON_END @@@"
+} else {
+    $txtLines | Out-File -FilePath $outputFile -Encoding UTF8
+    $jsonText | Out-File -FilePath $JsonOutFile -Encoding UTF8
+    Write-Host "[+] Audit saved:" -ForegroundColor Green
+    Write-Host "    TXT : $outputFile"
+    Write-Host "    JSON: $JsonOutFile"
+}

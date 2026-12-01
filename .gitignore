@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Generated scan outputs (keep sample structure if explicitly tracked, ignore new runs)
+script-redesign/**/output/
+script-redesign/dxso-security-scan/dxso_reports/run_*/
+*.pcap
+*.pcapng
+*.kismet
+*.cap
+*.tmp
+*.log

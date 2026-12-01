@@ -1,0 +1,124 @@
+{
+  "scan_modes": {
+    "ultra_safe": {
+      "description": "Non-disruptive passive/L2 ARP + DNS + OUI discovery, credentialed host audit, passive Wi-Fi/traffic, OpenVAS Discovery only.",
+      "discovery_mode": "safe",
+      "nmap_timing": "T2",
+      "nmap_vuln_scripts": false,
+      "openvas_config_name": "Discovery",
+      "allow_active_port_matrix": false
+    },
+    "standard": {
+      "description": "Balanced enterprise assessment: L2/L3 discovery, targeted port matrix, credentialed endpoint audit, Wi-Fi & SPAN analysis, OpenVAS Full and fast.",
+      "discovery_mode": "active",
+      "nmap_timing": "T3",
+      "nmap_vuln_scripts": false,
+      "openvas_config_name": "Full and fast",
+      "allow_active_port_matrix": true
+    },
+    "deep": {
+      "description": "Comprehensive assessment: extended service/NSE vuln checks, Nuclei CVEs, OpenVAS Full and fast ultimate.",
+      "discovery_mode": "active",
+      "nmap_timing": "T4",
+      "nmap_vuln_scripts": true,
+      "openvas_config_name": "Full and fast",
+      "allow_active_port_matrix": true
+    }
+  },
+  "environments": {
+    "windows_workgroup": {
+      "description": "Windows environment without AD server or shared folder (workgroup / standalone).",
+      "transport_priority": ["winrm", "impacket", "usb_offline"],
+      "ad_expected": false,
+      "shared_folder_expected": false,
+      "vdi_dedup": false,
+      "kms_expected_internal": false
+    },
+    "windows_domain": {
+      "description": "Windows environment with Active Directory server and central shared folder.",
+      "transport_priority": ["winrm", "impacket", "gpo_share", "usb_offline"],
+      "ad_expected": true,
+      "shared_folder_expected": true,
+      "vdi_dedup": false,
+      "kms_expected_internal": true
+    },
+    "structured": {
+      "description": "Segmented VLAN/AD/IPAM enterprise infrastructure with defined zones.",
+      "transport_priority": ["winrm", "ssh", "impacket", "gpo_share"],
+      "ad_expected": true,
+      "shared_folder_expected": true,
+      "vdi_dedup": false,
+      "kms_expected_internal": true,
+      "test_inter_vlan_segmentation": true
+    },
+    "unstructured": {
+      "description": "Flat network with DHCP churn, BYOD, and unmanaged endpoints.",
+      "transport_priority": ["winrm", "impacket", "ssh", "usb_offline"],
+      "ad_expected": false,
+      "shared_folder_expected": false,
+      "vdi_dedup": false,
+      "kms_expected_internal": false,
+      "mac_keyed_tracking": true
+    },
+    "vdi_thinclient": {
+      "description": "V-Cloud / Thin-Client / VDI (RDS, Citrix, Horizon, Wyse, IGEL, NComputing).",
+      "transport_priority": ["winrm", "ssh", "impacket", "gpo_share"],
+      "ad_expected": true,
+      "shared_folder_expected": true,
+      "vdi_dedup": true,
+      "kms_expected_internal": true
+    },
+    "mixed_enterprise": {
+      "description": "Mixed Windows, Linux, NAS, Hypervisors, OOB management, and network infrastructure.",
+      "transport_priority": ["winrm", "ssh", "impacket", "gpo_share", "usb_offline"],
+      "ad_expected": true,
+      "shared_folder_expected": true,
+      "vdi_dedup": true,
+      "kms_expected_internal": true,
+      "test_inter_vlan_segmentation": true
+    }
+  },
+  "network_topologies": {
+    "no_firewall": {
+      "description": "Flat/unfirewalled internal network; emphasizes east-west exposure checks.",
+      "firewall_aware_probes": false,
+      "flag_east_west_exposure": true
+    },
+    "with_firewall": {
+      "description": "Stateful/NGFW or host firewalls filtering ICMP/SMB; uses multi-probe discovery and transport fallback.",
+      "firewall_aware_probes": true,
+      "nmap_discovery_probes": ["-PE", "-PP", "-PS22,80,443,445,3389,5985", "-PA80,443"]
+    },
+    "managed_unmanaged": {
+      "description": "Managed core switches + unmanaged access switches; supports SNMP CAM/LLDP + SPAN capture.",
+      "snmp_enrichment": true,
+      "capture_source": "span_preferred"
+    },
+    "unmanaged_switches": {
+      "description": "Unmanaged switches only (no SPAN/SNMP); uses passive broadcast/TAP + endpoint telemetry.",
+      "snmp_enrichment": false,
+      "capture_source": "passive_or_tap"
+    },
+    "hybrid": {
+      "description": "On-prem + routed VPN/cloud branches; enforces L3-safe routed discovery.",
+      "routed_l3_only": true,
+      "firewall_aware_probes": true
+    },
+    "cat6": {
+      "description": "Traditional 100M/1G Cat6 copper infrastructure with conservative packet rate limits.",
+      "nmap_max_rate": 300,
+      "nmap_timing_override": "T3",
+      "discovery_threads": 10,
+      "capture_buffer_mb": 32,
+      "host_timeout_mins": 30
+    },
+    "fiber": {
+      "description": "High-speed 10G/40G optical fiber backbone with higher throughput and capture buffers.",
+      "nmap_max_rate": 2500,
+      "nmap_timing_override": "T4",
+      "discovery_threads": 50,
+      "capture_buffer_mb": 256,
+      "host_timeout_mins": 15
+    }
+  }
+}
