@@ -2,8 +2,8 @@
 
 $hostname = $env:COMPUTERNAME
 
-# Central share + output folder
-$baseShare = "D:\Intern DXSO\vuln\assess V1\script-redesign\audit script\output"
+# Output folder (relative to script location on USB pendrive)
+$baseShare = Join-Path $PSScriptRoot "output"
 
 # Ensure output folder exists
 try {
